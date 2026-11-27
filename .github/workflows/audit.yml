@@ -122,3 +122,6 @@ jobs:
 
       - name: Learner audit repair and evidence provenance
         run: node tests/learner-repair.test.mjs
+
+      - name: Recorded science priorities and physics examples
+        run: node tests/science-school-priorities.test.mjs

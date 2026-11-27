@@ -2223,8 +2223,9 @@
   async function saveDailyTasks(){
     const form=document.getElementById("dailyTasks");if(!form)return;
     const d={note:document.getElementById("dayNote")?.value||"",updatedAt:now(),reportType:"SELF_REPORT"};
+    if(form.dataset?.scienceLesson)Object.assign(d,{scienceLessonId:form.dataset.scienceLesson,schoolTaskId:form.dataset.schoolTask,codingLessonId:form.dataset.codingLesson,planVersion:"2026-11-27-science"});
     for(const k of ['school','science','apply','coding','review'])d[k]=!!form.querySelector('[name="'+k+'"]')?.checked;
-    if(await writeHomework("save daily checklist",h=>{h.days[HOMEWORK.dateKey()]=d;}))render();
+    if(await writeHomework("save daily checklist",h=>{const day=HOMEWORK.dateKey();if(h.days[day]){if(!h.dayHistory)h.dayHistory={};h.dayHistory[day]=[...(h.dayHistory[day]||[]),JSON.parse(JSON.stringify(h.days[day]))];}h.days[day]=d;}))render();
   }
   async function saveHomeworkResource(id){
     const r=HOMEWORK.resources.find(r=>r.id===id);if(!r)return;
