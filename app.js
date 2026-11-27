@@ -529,7 +529,7 @@
   function setNarrationRate(value){const n=Number(value);if([.7,.9,1,1.15].includes(n)){narrationRate=n;speechControl("cancel");}}
   function speak(text){
     if(!speechControl("cancel"))return;
-    const plain=String(text).replaceAll("ΔT","delta T").replaceAll("×"," times ").replaceAll("÷"," divided by ").replaceAll("="," equals ").replaceAll("Ω"," ohms ").replaceAll("²"," squared ");
+    const plain=(window.LEVEL_UP_REPAIR?.spokenText(text)||String(text)).replaceAll("ΔT","delta T").replaceAll("×"," times ").replaceAll("÷"," divided by ").replaceAll("="," equals ").replaceAll("Ω"," ohms ").replaceAll("²"," squared ");
     const chunks=window.LEVEL_UP_REPAIR?.speechChunks(plain)||[plain];
     chunks.forEach((chunk,i)=>{
       const u=new SpeechSynthesisUtterance(chunk);u.rate=narrationRate;u.lang="en-US";
@@ -926,7 +926,7 @@
     const ok=await persistenceHealthCheck();renderSaveStatus();
     if(!ok){alert("The app cannot verify persistence, so the lesson will not start.");return}
     const session={id:`sess_${Date.now()}`,mode:"LESSON",track:"B",subject,lessonId:id,startedAt:now(),phase:"TEACH",instructionDelivered:lesson.stagedTeach===true,teachIndex:0,targetIds:[...(lesson.targetIds||[])],itemIndex:0,responses:[],access_policy:{allowed_access_conditions:[...ACCESS_CONDITIONS],extra_processing_available:true,parent_verbatim_available:true},teach_access_condition:null,teach_access_condition_source:"UNRECORDED",status:"ACTIVE"};
-    session.questionSnapshot=JSON.parse(JSON.stringify(lesson.checks));session.questionBankVersion="2026-11-18-review-r1";
+    session.questionSnapshot=JSON.parse(JSON.stringify(lesson.checks));session.questionBankVersion="2026-11-27-review-r3";
     state.activeSession=session;upsertSessionRecord(session);
     if(!await save("start lesson"))return;
     current={lesson,session};renderLessonTeach();
@@ -941,20 +941,31 @@
     const access=window.LEVEL_UP_REPAIR?'':`<label>How was this block accessed?</label><select id="teachAccess" onchange="window.MLUL.markAccessObserved(this)">${accessOptions(session.teach_access_condition)}</select>`;
     const response=last?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
     const next=last?'<button class="btn primary" onclick="window.MLUL.beginChecks()">Continue to supported practice</button>':`<button class="btn primary" onclick="window.MLUL.advanceScienceTeach()">${['Follow the example','Try the model','Explain what changed'][index]||'Continue'}</button>`;
-    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${model}${window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${access}${response}<div class="row">${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
+    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${model}${window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}<div class="row">${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
     renderSaveStatus();restoreDraftToUI();bindDraftAutosave();window.scrollTo({top:0,behavior:'smooth'});
   }
 
+  async function showAcademicHow(){
+    if(!current||current.session.phase!=="TEACH"||current.lesson.stagedTeach&&(current.session.teachIndex||0)!==2||!saveHealthy||!evidenceSessionAllowed())return false;
+    clearTimeout(draftSaveTimer);captureDraftFromUI();const session=current.session,previous=JSON.parse(JSON.stringify(session)),index=session.teachIndex||0;
+    let change;try{change=window.LEVEL_UP_ACADEMIC_ACTIVITIES.helpTransition(current.lesson,session);}catch(error){alert(error.message);return false;}
+    const old=session.studentExercise?.[index];if(old)session.studentExerciseArchive=[...(session.studentExerciseArchive||[]),{step:index,activity:JSON.parse(JSON.stringify(old)),archivedAt:now()}];
+    session.academicHelp=[...(session.academicHelp||[]),{...change.help,at:now()}];session.studentExercise={...(session.studentExercise||{}),[index]:change.next};
+    if(session.draft)delete session.draft.academicResponse;state.activeSession=session;upsertSessionRecord(session);
+    if(!await save("worked example and fresh supported retry")){if(current){current.session=previous;state.activeSession=previous;upsertSessionRecord(previous);}return false;}
+    renderLessonTeach();return true;
+  }
+
   async function respondAcademicActivity(response){
-    if(!current||current.session.phase!=="TEACH"||!saveHealthy||!evidenceSessionAllowed())return false;
-    const A=window.LEVEL_UP_ACADEMIC_ACTIVITIES,definition=A?.config(current.lesson);if(!definition)return false;
-    let outcome;try{outcome=A.evaluate(current.lesson,response);}catch(error){alert(error.message);return false;}
+    if(!current||current.session.phase!=="TEACH"||current.lesson.stagedTeach&&(current.session.teachIndex||0)!==2||!saveHealthy||!evidenceSessionAllowed())return false;
+    const A=window.LEVEL_UP_ACADEMIC_ACTIVITIES,definition=A?.config(current.lesson,current.session);if(!definition)return false;
+    let outcome;try{outcome=A.evaluate(current.lesson,response,current.session);}catch(error){alert(error.message);return false;}
     clearTimeout(draftSaveTimer);captureDraftFromUI();const session=current.session,index=session.teachIndex||0;
     const previous=session.studentExercise?JSON.parse(JSON.stringify(session.studentExercise)):null;
     const old=session.studentExercise?.[index],same=old?.activityId===definition.id;
     if(old&&!same)session.studentExerciseArchive=[...(session.studentExerciseArchive||[]),{step:index,activity:JSON.parse(JSON.stringify(old)),archivedAt:now()}];
-    const attempt={...outcome,at:now(),assistance_level:"GUIDED",instruction_exposure_status:"PRIOR_INSTRUCTION",interaction_purpose:"PRACTICE",masteryEvidence:false};
-    session.studentExercise={...(session.studentExercise||{}),[index]:{...outcome,attempts:[...(same?old.attempts||[]:[]),attempt],interaction_purpose:"PRACTICE",masteryEvidence:false}};
+    const attempt={...outcome,helpUsed:old?.helpUsed===true,at:now(),assistance_level:"GUIDED",instruction_exposure_status:"PRIOR_INSTRUCTION",interaction_purpose:"PRACTICE",masteryEvidence:false};
+    session.studentExercise={...(session.studentExercise||{}),[index]:{...outcome,variant:old?.variant||0,helpUsed:old?.helpUsed===true,attempts:[...(same?old.attempts||[]:[]),attempt],interaction_purpose:"PRACTICE",masteryEvidence:false}};
     state.activeSession=session;upsertSessionRecord(session);
     if(!await save("lesson-specific guided activity")){if(current?.session){if(previous)current.session.studentExercise=previous;else delete current.session.studentExercise;}return false;}
     const y=window.scrollY||0;renderLessonTeach();window.scrollTo({top:y,behavior:"instant"});return true;
@@ -1124,8 +1135,9 @@
     return {has:t=>seen.has(key(t))};
   }
   function buildReviewItems(review,session){
+    if(session.reviewItemsSnapshot)return JSON.parse(JSON.stringify(session.reviewItemsSnapshot));
     const seen=reviewSeenPrompts(review.skillId,session.startedAt);
-    return REVIEW_ENGINE.generateReview(review.skillId,review.window,review.id).map(q=>{const previouslySeen=seen.has(q.q);return {...q,previouslySeen,transfer:q.transfer===true&&!previouslySeen}});
+    return REVIEW_ENGINE.generateReview(review.skillId,review.window,review.id,{legacyWeight:!session.reviewContentVersion}).map(q=>{const previouslySeen=seen.has(q.q);return {...q,previouslySeen,transfer:q.transfer===true&&!previouslySeen}});
   }
 
   async function startReview(reviewId){
@@ -1138,7 +1150,7 @@
     const lesson=lessonById(review.skillId);if(!lesson)return;
     const ok=await persistenceHealthCheck();renderSaveStatus();if(!ok){alert("The app cannot verify persistence, so the review will not start.");return}
     const session={id:`review_sess_${Date.now()}`,mode:"REVIEW",track:"B",subject:review.subject,lessonId:review.skillId,reviewId:review.id,reviewWindow:review.window,startedAt:now(),phase:"RETRIEVAL",instructionDelivered:false,itemIndex:0,responses:[],access_policy:{allowed_access_conditions:[...ACCESS_CONDITIONS],extra_processing_available:true,parent_verbatim_available:true},status:"ACTIVE",draft:null};
-    const reviewItems=buildReviewItems(review,session);
+    session.reviewContentVersion="2026-11-27-r3";const reviewItems=buildReviewItems(review,session);session.reviewItemsSnapshot=JSON.parse(JSON.stringify(reviewItems));
     state.activeSession=session;upsertSessionRecord(session);if(!await save("start review"))return;
     current={lesson,session,review,reviewItems};renderReviewQuestion();
   }
@@ -1163,7 +1175,7 @@
     const confidence=document.querySelector("input[name=confidence]:checked")?.value||"not_recorded";
     const accessSelector=document.getElementById("itemAccessCondition");const accessCondition=validAccessCondition(accessSelector?.value??current.session.questionAccess?.[current.session.itemIndex]?.access_condition);const accessConditionSource=accessSelector?accessSourceFor(accessSelector,accessCondition):(current.session.questionAccess?.[current.session.itemIndex]?.access_condition_source||"UNRECORDED");
     const assistanceSelector=document.getElementById("itemAssistanceLevel");const assistance=ASSISTANCE_LEVELS.includes(assistanceSelector?.value)?assistanceSelector.value:null;
-    const ev={id:`review_ev_${current.session.id}_${current.session.itemIndex}`,createdAt:now(),studentId:"michael",track:"B",evidence_class:"INFORMAL_TRACK_B",instruction_exposure_status:"PRIOR_INSTRUCTION",evidenceType:"DELAYED_RETRIEVAL",subject:current.session.subject,skillId:current.review.skillId,itemId:q.id,prompt:q.q,rawResponse:raw,isCorrect:correct,confidence,self_report_no_help:document.getElementById("selfReportNoHelp")?.checked===true,self_report_source:document.getElementById("selfReportNoHelp")?.checked===true?"STUDENT_SELF_REPORT":null,assistance_condition_source:assistance?"USER_RECORDED":"UNRECORDED",review_window:current.review.window,transfer:q.transfer===true,previously_seen:q.previouslySeen===true,evidence_role:(q.previouslySeen===true||assistance!=="INDEPENDENT")?"PRACTICE":"RETENTION",assistance_level:assistance,access_condition:accessCondition,access_condition_source:accessConditionSource,access_observation:{access_condition:accessCondition,access_condition_source:accessConditionSource,extra_processing_available:true,parent_verbatim_available:true},interpretation:correct?"delayed retrieval correct":"delayed retrieval miss"};
+    const ev={id:`review_ev_${current.session.id}_${current.session.itemIndex}`,createdAt:now(),studentId:"michael",track:"B",evidence_class:"INFORMAL_TRACK_B",instruction_exposure_status:"PRIOR_INSTRUCTION",evidenceType:"DELAYED_RETRIEVAL",subject:current.session.subject,skillId:current.review.skillId,itemId:q.id,prompt:q.q,rawResponse:raw,isCorrect:correct,confidence,self_report_no_help:document.getElementById("selfReportNoHelp")?.checked===true,self_report_source:document.getElementById("selfReportNoHelp")?.checked===true?"STUDENT_SELF_REPORT":null,assistance_condition_source:assistance?"USER_RECORDED":"UNRECORDED",question_content_version:q.contentVersion||null,question_choices:q.choices?[...q.choices]:null,review_window:current.review.window,transfer:q.transfer===true,previously_seen:q.previouslySeen===true,evidence_role:(q.previouslySeen===true||assistance!=="INDEPENDENT")?"PRACTICE":"RETENTION",assistance_level:assistance,access_condition:accessCondition,access_condition_source:accessConditionSource,access_observation:{access_condition:accessCondition,access_condition_source:accessConditionSource,extra_processing_available:true,parent_verbatim_available:true},interpretation:correct?"delayed retrieval correct":"delayed retrieval miss"};
     pushEvidenceOnce(ev);pushSessionResponseOnce(current.session,ev);current.session.draft=null;state.activeSession=current.session;upsertSessionRecord(current.session);if(!await save("review answer"))return;
     current.session.itemIndex++;
     if(current.session.itemIndex<current.reviewItems.length){state.activeSession=current.session;upsertSessionRecord(current.session);if(!await save("review next question"))return;renderReviewQuestion();return}
@@ -1507,6 +1519,7 @@
     return shell(`<div class="grid"><div class="card c8"><h2>Parent View</h2><p class="muted">Michael's learning record separates school facts, teaching evidence, controlled evidence, lifecycle state, and memory strength. No one score gets to masquerade as the whole story.</p></div><div class="card c4"><div class="kpi"><div class="t">Track B evidence</div><div class="n">${informalCount}</div></div><div class="spacer"></div><div class="kpi"><div class="t">Track A evidence</div><div class="n">${formalCount}</div></div></div>
       ${window.LEVEL_UP_REPAIR?`<section class="card c12"><h3>Student reports of no help</h3><p>These are student reports, not adult-observed independence.</p><ul>${state.evidence.filter(e=>e.self_report_no_help===true).map(e=>`<li>${escapeHTML(e.skillId)} · ${escapeHTML(e.itemId)} · self-reported, not adult-confirmed</li>`).join("")||"<li>No student reports recorded.</li>"}</ul></section>`:""}
       ${window.LEVEL_UP_REPAIR?supportReviewSection():""}
+      <section class="card c12"><h3>Worked examples requested</h3><p>Show me how and its new retry are supported practice. They never certify independence or mastery.</p><ul>${(state.sessions||[]).flatMap(s=>(s.academicHelp||[]).map(h=>`<li>${escapeHTML(s.lessonId)} · ${escapeHTML(h.activityId)} · ${escapeHTML(h.source)} · guided help recorded</li>`)).join('')||'<li>No worked examples requested.</li>'}</ul></section>
       ${evidenceIntegritySection()}
       ${studyResultsSection()}
       ${scienceGapParentSection()}
@@ -2342,7 +2355,7 @@
     render();
   }
 
-  const appApi={recordSupportReview,respondAcademicActivity,setNarrationRate,reteachLesson,readCurrentPage,speechControl,changeTeachingModel,saveDailyTasks,saveHomeworkResource,addHomeworkTask,saveHomeworkTask,playHomeworkGame,homeworkGameHint,advanceScienceTeach,refreshPSATBridge,startScienceGap,submitScienceGapCold,submitScienceGapProbe,beginScienceGapTransfer,submitScienceGapTransfer,startNextScienceGapRetention,submitScienceGapRetention,exportScienceGapCSV,readSchoolPlan,refreshSchoolPlan,schoolQuestAccess,getSchoolQuestProgress,schoolQuestStudyContext,saveSchoolQuestProgress,beginSchoolQuestItems,recordSchoolQuestAttempt,recordSchoolQuestAccess,endSchoolQuestStudySession,startLesson,readTeach,beginChecks,readQuestion,submitAnswer,nextQuestion,startReview,readReviewQuestion,submitReviewAnswer,startTrackADiagnostic,readTrackAQuestion,submitTrackAAnswer,startTrackARepair,readTrackARepairTeach,beginTrackARepairChecks,readTrackARepairQuestion,submitTrackARepairAnswer,nextTrackARepairCheck,startTrackAVerification,readTrackAVerificationQuestion,submitTrackAVerificationAnswer,initializeTrackAMastery,startTrackAMasteryTask,readTrackAMasteryQuestion,submitTrackAMasteryAnswer,replaceTrackAMasteryTask,finalizeTrackAMastery,resumeTrackAPath,resumeTrackADiagnostic,saveAndExitTrackA,endTrackAPath,endTrackADiagnostic,manualSave,saveAndExit,resumeInterruptedSession,endPreservedSession,exportBackup,importBackup,checkPersistenceUI,requestPersistentStorage,connectLocalDurableFile,reconnectLocalDurableFile,syncLocalDurableFile,checkLocalDurableFileUI,checkSharedPersistenceUI,acknowledgeRedundancyOverride,createNewLearnerRecord,resolveMirrorAhead,restoreMirrorAsAuthoritative,markAccessObserved,__audit:{RUNTIME_ENABLED,STATE_KEY,PROBE_KEY,ASSISTANCE_LEVELS,ACCESS_CONDITIONS,isValidLearnerState,assistanceLevelForSession,validAccessCondition,accessSourceFor,recoverableSession,captureDraftFromUI,upsertSessionRecord,answersMatch,memoryStrengthForReview,reviewOutcomeFromScore,trackAPriorInstruction,trackAPromptIsFresh,trackAActiveRecoverable,trackARouteForSkill,ensureTrackAMasterySchedule,masteryRouteInfo,maybeFinalizeTrackAMastery,sameOriginRedundancyDegraded,runtimeGateStatus,studentRuntimeAllowed,runtimeBlockMessage,sharedPersistenceStatus:()=>sharedPersistenceStatus,localDurableStatus:()=>localDurableStatus}};
+  const appApi={showAcademicHow,recordSupportReview,respondAcademicActivity,setNarrationRate,reteachLesson,readCurrentPage,speechControl,changeTeachingModel,saveDailyTasks,saveHomeworkResource,addHomeworkTask,saveHomeworkTask,playHomeworkGame,homeworkGameHint,advanceScienceTeach,refreshPSATBridge,startScienceGap,submitScienceGapCold,submitScienceGapProbe,beginScienceGapTransfer,submitScienceGapTransfer,startNextScienceGapRetention,submitScienceGapRetention,exportScienceGapCSV,readSchoolPlan,refreshSchoolPlan,schoolQuestAccess,getSchoolQuestProgress,schoolQuestStudyContext,saveSchoolQuestProgress,beginSchoolQuestItems,recordSchoolQuestAttempt,recordSchoolQuestAccess,endSchoolQuestStudySession,startLesson,readTeach,beginChecks,readQuestion,submitAnswer,nextQuestion,startReview,readReviewQuestion,submitReviewAnswer,startTrackADiagnostic,readTrackAQuestion,submitTrackAAnswer,startTrackARepair,readTrackARepairTeach,beginTrackARepairChecks,readTrackARepairQuestion,submitTrackARepairAnswer,nextTrackARepairCheck,startTrackAVerification,readTrackAVerificationQuestion,submitTrackAVerificationAnswer,initializeTrackAMastery,startTrackAMasteryTask,readTrackAMasteryQuestion,submitTrackAMasteryAnswer,replaceTrackAMasteryTask,finalizeTrackAMastery,resumeTrackAPath,resumeTrackADiagnostic,saveAndExitTrackA,endTrackAPath,endTrackADiagnostic,manualSave,saveAndExit,resumeInterruptedSession,endPreservedSession,exportBackup,importBackup,checkPersistenceUI,requestPersistentStorage,connectLocalDurableFile,reconnectLocalDurableFile,syncLocalDurableFile,checkLocalDurableFileUI,checkSharedPersistenceUI,acknowledgeRedundancyOverride,createNewLearnerRecord,resolveMirrorAhead,restoreMirrorAsAuthoritative,markAccessObserved,__audit:{RUNTIME_ENABLED,STATE_KEY,PROBE_KEY,ASSISTANCE_LEVELS,ACCESS_CONDITIONS,isValidLearnerState,assistanceLevelForSession,validAccessCondition,accessSourceFor,recoverableSession,captureDraftFromUI,upsertSessionRecord,answersMatch,memoryStrengthForReview,reviewOutcomeFromScore,trackAPriorInstruction,trackAPromptIsFresh,trackAActiveRecoverable,trackARouteForSkill,ensureTrackAMasterySchedule,masteryRouteInfo,maybeFinalizeTrackAMastery,sameOriginRedundancyDegraded,runtimeGateStatus,studentRuntimeAllowed,runtimeBlockMessage,sharedPersistenceStatus:()=>sharedPersistenceStatus,localDurableStatus:()=>localDurableStatus}};
   window.LEVEL_UP_APP=appApi;
   window.MLUL=appApi; // compatibility alias for the current Michael pilot UI
   init();

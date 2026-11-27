@@ -1,4 +1,4 @@
-// Question-specific, snapshot-bound author revisions. See content-reviews/question-catalog-r2.json.
+// Snapshot-bound revisions. Earlier catalogs are archived unchanged.
 window.LEVEL_UP_QUESTION_REVISIONS={
   "sourceCommit": "546168f35ab49dbc9d59f121351ce4e1b090c37f",
   "status": "AUTHOR_REVIEW_ONLY_INDEPENDENT_REVIEW_REQUIRED",
@@ -180,14 +180,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "It remains constant because the signs match",
         "It increases",
-        "It must decrease"
+        "It decreases"
       ],
-      "id": "ACCELERATION-3.v20261118r2",
+      "id": "ACCELERATION-3.v20261127r1",
       "supersedesIds": [
-        "ACCELERATION-3"
+        "ACCELERATION-3",
+        "ACCELERATION-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses matching signs with constant speed or assumes negative acceleration always slows motion.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -362,16 +363,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Velocity becomes more negative on a downward-sloping segment below zero. What happens?",
       "choices": [
-        "Speed must decrease",
-        "Motion must reverse toward the positive direction",
+        "Speed decreases",
+        "Motion reverses toward the positive direction",
         "Speed increases in the negative direction"
       ],
-      "id": "VELOCITY_GRAPH-3.v20261118r2",
+      "id": "VELOCITY_GRAPH-3.v20261127r1",
       "supersedesIds": [
-        "VELOCITY_GRAPH-3"
+        "VELOCITY_GRAPH-3",
+        "VELOCITY_GRAPH-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses negative velocity/acceleration with slowing or reversing.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -458,12 +460,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Reaction forces happen later",
         "They act on different objects",
-        "Earth always exerts more force"
+        "Earth exerts a larger force because it is more massive"
       ],
-      "id": "FORCES-3",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "FORCES-3.v20261127r1",
+      "supersedesIds": [
+        "FORCES-3"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -546,12 +550,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Yes; mass alone gives impact force",
         "No; stopping time or stopping process also matters",
-        "Yes; impact force is always mg"
+        "Yes; impact force equals gravitational weight"
       ],
-      "id": "WEIGHT-3",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "WEIGHT-3.v20261127r1",
+      "supersedesIds": [
+        "WEIGHT-3"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -680,12 +686,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Time (s)",
         "Time with no units",
-        "Velocity (m/s) for every graph"
+        "Velocity (m/s) on the horizontal axis of a position-time graph"
       ],
-      "id": "LAB-1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "LAB-1.v20261127r1",
+      "supersedesIds": [
+        "LAB-1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -726,15 +734,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "An average speed and total trip time, without directions",
         "Its initial/final velocities and elapsed time",
-        "Only the maximum velocity, with no starting velocity"
+        "The maximum velocity divided by the final clock reading"
       ],
-      "id": "LAB-3.v20261118r2",
+      "id": "LAB-3.v20261127r1",
       "supersedesIds": [
         "LAB-3",
-        "LAB-3.v20261118r1"
+        "LAB-3.v20261118r1",
+        "LAB-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Neither provides the signed velocity change over the specific interval.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -848,15 +857,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "It stays lit because one battery terminal is still connected",
         "It goes out",
-        "It becomes dimmer but stays lit because a gap only reduces current"
+        "It becomes dimmer but stays lit because the gap adds resistance"
       ],
-      "id": "path-g.v20261118r2",
+      "id": "path-g.v20261127r1",
       "supersedesIds": [
         "path-g",
-        "path-g.v20261118r1"
+        "path-g.v20261118r1",
+        "path-g.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "One-terminal and gap-as-resistance misconceptions.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1175,16 +1185,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Two series bulbs share the only loop. One bulb breaks open. What happens?",
       "choices": [
-        "Only the broken bulb stops",
+        "The broken bulb stops while its series partner stays lit",
         "Both bulbs stop",
         "The unbroken bulb becomes brighter because total resistance decreases"
       ],
-      "id": "se-i.v20261118r2",
+      "id": "se-i.v20261127r1",
       "supersedesIds": [
-        "se-i"
+        "se-i",
+        "se-i.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses separate branches or removing a resistor with opening the only loop.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1222,13 +1233,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "A 20 Ω branch and a 40 Ω branch share an ideal 12 V source. Which gets more current?",
       "choices": [
         "The 40 Ω branch",
-        "They must get equal current",
+        "They get equal current because they share a voltage",
         "The 20 Ω branch"
       ],
-      "id": "pa-f",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "pa-f.v20261127r1",
+      "supersedesIds": [
+        "pa-f"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1245,12 +1258,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Voltage in the remaining branch is necessarily zero",
         "The other branch keeps working",
-        "Every branch must stop"
+        "The unbroken branch stops because the source current is interrupted"
       ],
-      "id": "pa-i",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "pa-i.v20261127r1",
+      "supersedesIds": [
+        "pa-i"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1315,14 +1330,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Across the resistor’s two ends",
         "In series with the resistor",
-        "Across only the connecting wire, bypassing the resistor"
+        "Across the connecting wire, bypassing the resistor"
       ],
-      "id": "mo-i.v20261118r2",
+      "id": "mo-i.v20261127r1",
       "supersedesIds": [
-        "mo-i"
+        "mo-i",
+        "mo-i.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses ammeter placement or measures the wrong pair of points.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1362,16 +1378,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "The motor also warms up and hums. What does this show?",
       "choices": [
-        "The useful motion accounts for all the battery’s energy",
+        "The useful motion accounts for the battery’s complete energy output",
         "Some current is used up to create the sound",
         "Some energy transfers as heat and sound"
       ],
-      "id": "mt-f.v20261118r2",
+      "id": "mt-f.v20261127r1",
       "supersedesIds": [
-        "mt-f"
+        "mt-f",
+        "mt-f.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Ignores thermal/sound outputs or confuses energy transfer with charge consumption.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1434,12 +1451,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Current falls as resistance rises",
         "Current rises with resistance",
-        "Current never changes"
+        "Current stays constant as resistance changes"
       ],
-      "id": "da-f",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "da-f.v20261127r1",
+      "supersedesIds": [
+        "da-f"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1527,15 +1546,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "Your practice example used 12 V but your actual lab used 9 V. Which belongs in the lab evidence?",
       "choices": [
         "The actual 9 V investigation with its results",
-        "Only the practice numbers",
+        "The practice numbers rather than the measured lab values",
         "The 12 V example scaled to 9 V and presented as observed measurements"
       ],
-      "id": "ce-i.v20261118r2",
+      "id": "ce-i.v20261127r1",
       "supersedesIds": [
-        "ce-i"
+        "ce-i",
+        "ce-i.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses a worked example or calculated prediction with actual lab observations.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1598,14 +1618,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Current being consumed",
         "Energy transformations",
-        "Only current direction, with no energy changes"
+        "Current direction rather than the device’s energy transfers"
       ],
-      "id": "mi-i.v20261118r2",
+      "id": "mi-i.v20261127r1",
       "supersedesIds": [
-        "mi-i"
+        "mi-i",
+        "mi-i.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses charge consumption or direction with an energy account.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1643,13 +1664,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "A spring has alternating crowded and spread-out coils. What type is modeled?",
       "choices": [
         "Transverse",
-        "Electromagnetic only",
+        "Electromagnetic",
         "Longitudinal"
       ],
-      "id": "waves-types-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "waves-types-2.v20261127r1",
+      "supersedesIds": [
+        "waves-types-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1776,12 +1799,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Interference",
         "Refraction",
-        "Reflection only"
+        "Reflection at the surface"
       ],
-      "id": "waves-behaviors-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "waves-behaviors-2.v20261127r1",
+      "supersedesIds": [
+        "waves-behaviors-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2018,14 +2043,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Which seismic wave arrives first?",
       "choices": [
-        "All arrive together",
+        "P and S arrive together",
         "P",
         "S"
       ],
-      "id": "waves-seismic-1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "waves-seismic-1.v20261127r1",
+      "supersedesIds": [
+        "waves-seismic-1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2086,14 +2113,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "A horn approaches a stationary listener. Heard pitch?",
       "choices": [
-        "Always unchanged",
+        "Unchanged because the source produces the same note",
         "Higher",
         "Lower"
       ],
-      "id": "waves-doppler-1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "waves-doppler-1.v20261127r1",
+      "supersedesIds": [
+        "waves-doppler-1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2506,14 +2535,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Two equal masses receive equal heat. Sample A changes temperature less. Which has higher specific heat?",
       "choices": [
-        "They must be equal",
+        "Equal specific heats because the heat inputs match",
         "Sample A",
         "Sample B"
       ],
-      "id": "s1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "s1.v20261127r1",
+      "supersedesIds": [
+        "s1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2886,16 +2917,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Can two different inputs in a function have the same output?",
       "choices": [
-        "No, every output must be unique",
+        "No, different inputs need different outputs",
         "Only if the shared output is zero",
         "Yes, if each input still has only one output"
       ],
-      "id": "FUNCTION-2.v20261118r2",
+      "id": "FUNCTION-2.v20261127r1",
       "supersedesIds": [
-        "FUNCTION-2"
+        "FUNCTION-2",
+        "FUNCTION-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses a function with a one-to-one function or treats zero as a special exception.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2910,14 +2942,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "A vertical line crosses a graph twice. What does that show?",
       "choices": [
-        "The graph must be proportional",
+        "The graph is proportional because it contains paired values",
         "One input has two outputs, so it is not a function",
-        "The slope must be zero"
+        "The slope is zero because the x-value repeats"
       ],
-      "id": "FUNCTION-3",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "FUNCTION-3.v20261127r1",
+      "supersedesIds": [
+        "FUNCTION-3"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2976,14 +3010,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "A filled line segment runs from (1,4) to (5,12). Which describes its domain?",
       "choices": [
-        "All real x without limits",
-        "All real x from 1 through 5",
-        "Only {1,5}"
+        "The real numbers, with no endpoint restrictions",
+        "Real x-values from 1 through 5, including the endpoints",
+        "The endpoint set {1,5}"
       ],
-      "id": "DOMAIN_RANGE-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "DOMAIN_RANGE-2.v20261127r1",
+      "supersedesIds": [
+        "DOMAIN_RANGE-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3000,14 +3036,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "No",
         "Yes",
-        "Only for a discrete domain"
+        "For a discrete domain rather than a continuous one"
       ],
-      "id": "DOMAIN_RANGE-3.v20261118r2",
+      "id": "DOMAIN_RANGE-3.v20261127r1",
       "supersedesIds": [
-        "DOMAIN_RANGE-3"
+        "DOMAIN_RANGE-3",
+        "DOMAIN_RANGE-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses open with closed endpoints or assumes the rule depends on domain type.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3089,15 +3126,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "Why compare Δy/Δx instead of Δy alone?",
       "choices": [
         "Input intervals may have different sizes",
-        "Equal-looking output changes always mean equal rates",
-        "The ratio y/x always gives slope, even with a nonzero intercept"
+        "Equal-looking output changes mean equal rates, even when input steps differ",
+        "The ratio y/x gives slope even when the intercept is nonzero"
       ],
-      "id": "LINEAR-3.v20261118r2",
+      "id": "LINEAR-3.v20261127r1",
       "supersedesIds": [
-        "LINEAR-3"
+        "LINEAR-3",
+        "LINEAR-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Ignores unequal input intervals or confuses proportional rate with slope.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3244,16 +3282,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Why is the first listed y value not always b?",
       "choices": [
-        "The first row always gives b regardless of x",
+        "Use the output in the first row, even when its input is nonzero",
         "The table may not start at x = 0",
         "The largest listed output is the starting value"
       ],
-      "id": "INTERCEPT-2.v20261118r2",
+      "id": "INTERCEPT-2.v20261127r1",
       "supersedesIds": [
-        "INTERCEPT-2"
+        "INTERCEPT-2",
+        "INTERCEPT-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses first listed or highest output with output at x=0.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3448,14 +3487,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Only if the graph is drawn as a continuous line",
         "No; the domain should use whole ticket counts",
-        "Yes; every linear context uses all real x"
+        "Yes; a linear equation permits fractional tickets in this context"
       ],
-      "id": "GRAPH-3.v20261118r2",
+      "id": "GRAPH-3.v20261127r1",
       "supersedesIds": [
-        "GRAPH-3"
+        "GRAPH-3",
+        "GRAPH-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Lets the drawing or algebraic form override the contextual domain.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3516,12 +3556,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Dollars per hour",
         "Hours per dollar",
-        "Dollars only"
+        "Dollars"
       ],
-      "id": "CONTEXT-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "CONTEXT-2.v20261127r1",
+      "supersedesIds": [
+        "CONTEXT-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3536,16 +3578,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "A fixed-rate model predicts a negative amount of water after the tank empties. What should change?",
       "choices": [
-        "Keep the rule valid for every future time",
+        "Extend the rule beyond the time the tank becomes empty",
         "Replace negative outputs by their absolute values",
         "Restrict the model to meaningful times"
       ],
-      "id": "CONTEXT-3.v20261118r2",
+      "id": "CONTEXT-3.v20261127r1",
       "supersedesIds": [
-        "CONTEXT-3"
+        "CONTEXT-3",
+        "CONTEXT-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Extrapolates beyond the model’s domain or alters outputs instead of restricting the model.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3562,12 +3605,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "0 ≤ t ≤ 20",
         "0 ≤ t ≤ 5",
-        "All real t"
+        "The real numbers without a time restriction"
       ],
-      "id": "CONTEXT_DOMAIN-0",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "CONTEXT_DOMAIN-0.v20261127r1",
+      "supersedesIds": [
+        "CONTEXT_DOMAIN-0"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3583,13 +3628,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "With $5 tickets and at most 2, including zero tickets, what is the range?",
       "choices": [
         "{0,5,10}",
-        "Every real value from 0 to 10",
+        "The real interval from 0 to 10",
         "{0,1,2}"
       ],
-      "id": "CONTEXT_DOMAIN-1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "CONTEXT_DOMAIN-1.v20261127r1",
+      "supersedesIds": [
+        "CONTEXT_DOMAIN-1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3628,14 +3675,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "The y-intercept is missing",
         "Only whole-number input values may be allowed",
-        "A constant rate forces every intermediate input to be allowed"
+        "A constant rate permits fractional inputs between the stated ticket counts"
       ],
-      "id": "CONTEXT_DOMAIN-3.v20261118r2",
+      "id": "CONTEXT_DOMAIN-3.v20261127r1",
       "supersedesIds": [
-        "CONTEXT_DOMAIN-3"
+        "CONTEXT_DOMAIN-3",
+        "CONTEXT_DOMAIN-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses intercept presence or linearity with discrete input constraints.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3698,14 +3746,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Two rising straight segments have different steepness on the same axes. Which has greater rate?",
       "choices": [
-        "The higher starting one in every case",
-        "They must have equal rate",
+        "The one with the higher starting value",
+        "They have equal rates because both rise",
         "The steeper one"
       ],
-      "id": "QUALITATIVE-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "QUALITATIVE-2.v20261127r1",
+      "supersedesIds": [
+        "QUALITATIVE-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3722,14 +3772,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Only if the graph crosses below the horizontal axis",
         "No; its output quantity may be decreasing",
-        "Yes; speed is always slope of every graph"
+        "Yes; slope represents speed whether the graph shows position or velocity"
       ],
-      "id": "QUALITATIVE-3.v20261118r2",
+      "id": "QUALITATIVE-3.v20261127r1",
       "supersedesIds": [
-        "QUALITATIVE-3"
+        "QUALITATIVE-3",
+        "QUALITATIVE-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses negative output, slope, velocity and nonnegative physical speed.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3746,14 +3797,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "It tells an entirely new story with no earlier source",
         "It reshapes an existing story for an audience",
-        "It changes only the title while preserving every word"
+        "It retitles the story but keeps the wording identical"
       ],
-      "id": "READ-0.v20261118r2",
+      "id": "READ-0.v20261127r1",
       "supersedesIds": [
-        "READ-0"
+        "READ-0",
+        "READ-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Distinguishes adaptation from an original story or a retitling.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3770,12 +3822,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Different tellers can emphasize or alter details",
         "Stories are copied from one book",
-        "Listeners memorize every line"
+        "Listeners preserve the exact wording rather than pass on variations"
       ],
-      "id": "READ-1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "READ-1.v20261127r1",
+      "supersedesIds": [
+        "READ-1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4179,15 +4233,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "A later detail challenges your first interpretation. What should you do?",
       "choices": [
         "Revise or qualify it using both details",
-        "Keep the first interpretation and use only its supporting details",
+        "Keep the first interpretation and set aside details that challenge it",
         "Replace the first interpretation without comparing earlier evidence"
       ],
-      "id": "ANNOTATE-3.v20261118r2",
+      "id": "ANNOTATE-3.v20261127r1",
       "supersedesIds": [
-        "ANNOTATE-3"
+        "ANNOTATE-3",
+        "ANNOTATE-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts selective evidence and uncritical replacement with weighing both details.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4248,14 +4303,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Which is the strongest word-choice explanation?",
       "choices": [
-        "Snatched means the same as received in every case",
+        "Snatched describes the object received rather than how it was taken",
         "Snatched suggests rough, hurried taking",
         "Snatched is a strong verb because it is long"
       ],
-      "id": "WORD_CHOICE-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "WORD_CHOICE-2.v20261127r1",
+      "supersedesIds": [
+        "WORD_CHOICE-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4294,14 +4351,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Which action most clearly suggests hubris?",
       "choices": [
-        "Checking all of the equipment twice before a climb",
+        "Checking equipment twice before a climb",
         "Asking an expert guide for advice about the route",
         "Ignoring a warning to prove he is the best"
       ],
-      "id": "CHARACTER-0",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "CHARACTER-0.v20261127r1",
+      "supersedesIds": [
+        "CHARACTER-0"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4316,14 +4375,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "How are hubris and hamartia related?",
       "choices": [
-        "They always mean ordinary courage",
+        "Hubris means courage, while hamartia means caution",
         "Hubris can be a form of hamartia",
-        "Every mistake is hubris"
+        "An accidental slip demonstrates hubris even without pride"
       ],
-      "id": "CHARACTER-1",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "CHARACTER-1.v20261127r1",
+      "supersedesIds": [
+        "CHARACTER-1"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4360,16 +4421,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Can one action suggest both courage and a risky flaw?",
       "choices": [
-        "No, a character has only one trait",
+        "No, a strength and a flaw cannot influence the same decision",
         "Only if the action ends successfully",
         "Yes, if the interpretation is supported by details"
       ],
-      "id": "CHARACTER-3.v20261118r2",
+      "id": "CHARACTER-3.v20261127r1",
       "supersedesIds": [
-        "CHARACTER-3"
+        "CHARACTER-3",
+        "CHARACTER-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts one-dimensional characterization and judging traits only by outcome.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4476,18 +4538,19 @@ window.LEVEL_UP_QUESTION_REVISIONS={
         "the storm made travel unsafe"
       ],
       "expectedAnswer": 2,
-      "prompt": "The storm made travel unsafe. Which ending gives a reason: Leo stayed inside because…",
+      "prompt": "Which ending gives a cause rather than a time detail: Leo stayed inside because…",
       "choices": [
         "he was still inside at noon",
         "he stayed at home throughout the storm",
         "the storm made travel unsafe"
       ],
-      "id": "SENTENCES-0.v20261118r2",
+      "id": "SENTENCES-0.v20261127r1",
       "supersedesIds": [
-        "SENTENCES-0"
+        "SENTENCES-0",
+        "SENTENCES-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts an actual cause with temporal detail or a restatement of the action.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4640,12 +4703,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Compare the evidence and explain where the readings differ",
         "Dismiss it because it is different from your own reading",
-        "Change every one of your claims without checking the text"
+        "Replace your claims with the classmate’s before comparing evidence"
       ],
-      "id": "EVIDENCE-3",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "EVIDENCE-3.v20261127r1",
+      "supersedesIds": [
+        "EVIDENCE-3"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4684,16 +4749,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "What should a first prototype do?",
       "choices": [
-        "Every feature at once",
+        "The complete feature list before the first playable prototype",
         "A polished menu before testing a playable action",
         "One small working mechanic"
       ],
-      "id": "PLAN-1.v20261118r2",
+      "id": "PLAN-1.v20261127r1",
       "supersedesIds": [
-        "PLAN-1"
+        "PLAN-1",
+        "PLAN-1.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets excessive scope and polishing before validating a core mechanic.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4710,14 +4776,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Change several blocks before retesting",
         "Compare expected and actual behavior",
-        "Check only that blocks fit together without running the game"
+        "Check that blocks fit together without running the game"
       ],
-      "id": "PLAN-2.v20261118r2",
+      "id": "PLAN-2.v20261127r1",
       "supersedesIds": [
-        "PLAN-2"
+        "PLAN-2",
+        "PLAN-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets uncontrolled changes and confusing syntax with behavior.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4758,14 +4825,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "on start",
         "Inside an overlap handler that may repeat",
-        "Inside every button-press handler"
+        "Inside a button-press handler so another sprite appears on each press"
       ],
-      "id": "SPRITES-0.v20261118r2",
+      "id": "SPRITES-0.v20261127r1",
       "supersedesIds": [
-        "SPRITES-0"
+        "SPRITES-0",
+        "SPRITES-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses one-time initialization with recurring events.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4854,14 +4922,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "A B-button event handler",
         "An A-button event handler",
-        "Only the on start code"
+        "The on start code, without an event handler"
       ],
-      "id": "EVENTS-0.v20261118r2",
+      "id": "EVENTS-0.v20261127r1",
       "supersedesIds": [
-        "EVENTS-0"
+        "EVENTS-0",
+        "EVENTS-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Distinguishes the triggering event from another event or setup.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4899,12 +4968,13 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "Each overlap event changes score by 1. One long touch adds several points. Which explanation fits?",
       "choices": [
         "The on start block runs once for every frame of the overlap",
-        "A button-press handler runs automatically whenever sprites touch",
+        "A button-press handler runs when sprites touch without a button press",
         "The overlap event can repeat while touching"
       ],
-      "id": "EVENTS-2.v20261118r2",
+      "id": "EVENTS-2.v20261127r1",
       "supersedesIds": [
-        "EVENTS-2"
+        "EVENTS-2",
+        "EVENTS-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
       "rationale": "Makes the event behavior specific and contrasts overlap with setup and button events.",
@@ -4922,16 +4992,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "What should happen at countdown end?",
       "choices": [
-        "Every countdown automatically declares a win regardless of its handler",
+        "The countdown declares a win even without a game-over handler",
         "The explicitly designed timer-end behavior",
-        "Every countdown automatically restarts the game regardless of its handler"
+        "The countdown restarts the game even without a restart handler"
       ],
-      "id": "EVENTS-3.v20261118r2",
+      "id": "EVENTS-3.v20261127r1",
       "supersedesIds": [
-        "EVENTS-3"
+        "EVENTS-3",
+        "EVENTS-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets assumptions about timer behavior instead of browser closure.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4972,14 +5043,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Change another feature before checking the first change",
         "Retest the behavior",
-        "Treat successful compilation as proof every behavior works"
+        "Treat successful compilation as evidence that the game behaves as intended"
       ],
-      "id": "DEBUG-1.v20261118r2",
+      "id": "DEBUG-1.v20261127r1",
       "supersedesIds": [
-        "DEBUG-1"
+        "DEBUG-1",
+        "DEBUG-1.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Tests retesting and behavior verification.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5019,15 +5091,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "A project link opens the wrong version. What should you do?",
       "choices": [
         "Change the visible title without updating its link",
-        "Assume the existing link always points to the newest saved version",
+        "Use the existing link without checking which saved version it opens",
         "Verify and replace it with the intended saved version"
       ],
-      "id": "DEBUG-3.v20261118r2",
+      "id": "DEBUG-3.v20261127r1",
       "supersedesIds": [
-        "DEBUG-3"
+        "DEBUG-3",
+        "DEBUG-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets cosmetic fixes and unverified version assumptions.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5302,16 +5375,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "A group of headings and paragraphs needs one shared style. Which is suitable?",
       "choices": [
-        "Give every element the same id",
+        "Give the heading and paragraph the same id",
         "A shared class",
-        "Use only an h1 tag selector for both headings and paragraphs"
+        "Use an h1 tag selector to target the heading and paragraph"
       ],
-      "id": "CSS-3.v20261118r2",
+      "id": "CSS-3.v20261127r1",
       "supersedesIds": [
-        "CSS-3"
+        "CSS-3",
+        "CSS-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Distinguishes reusable classes from duplicate IDs and a selector that misses part of the group.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5448,14 +5522,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Ask someone to find a named project and observe",
         "Tell the tester every click in advance",
-        "Inspect only the HTML source for correct destinations"
+        "Inspect the HTML destinations without observing a new user"
       ],
-      "id": "PORTFOLIO-1.v20261118r2",
+      "id": "PORTFOLIO-1.v20261127r1",
       "supersedesIds": [
-        "PORTFOLIO-1"
+        "PORTFOLIO-1",
+        "PORTFOLIO-1.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Distinguishes uncoached usability from coaching or source inspection.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5470,16 +5545,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "A link points to an old file. What needs checking?",
       "choices": [
-        "Only the link’s displayed text, not its destination",
-        "Only whether the filename looks similar to the new file",
+        "Check the displayed link text rather than its destination",
+        "Check whether the filenames look similar rather than opening the target",
         "Its destination and the intended saved version"
       ],
-      "id": "PORTFOLIO-2.v20261118r2",
+      "id": "PORTFOLIO-2.v20261127r1",
       "supersedesIds": [
-        "PORTFOLIO-2"
+        "PORTFOLIO-2",
+        "PORTFOLIO-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts visible labels and superficial similarity with the actual destination/version.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5494,16 +5570,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "What is a reasonable build sequence?",
       "choices": [
-        "Add every feature before any testing",
+        "Finish the complete feature list before testing",
         "Plan, prototype, test, improve, verify submission",
-        "Build, submit, then test only if the teacher reports a problem"
+        "Build and submit before testing the navigation"
       ],
-      "id": "PORTFOLIO-3.v20261118r2",
+      "id": "PORTFOLIO-3.v20261127r1",
       "supersedesIds": [
-        "PORTFOLIO-3"
+        "PORTFOLIO-3",
+        "PORTFOLIO-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets delayed testing rather than unrelated unsafe actions.",
+      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
       "independentReview": "REQUIRED"
     }
   ]

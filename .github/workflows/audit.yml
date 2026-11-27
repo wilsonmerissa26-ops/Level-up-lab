@@ -125,3 +125,6 @@ jobs:
 
       - name: Recorded science priorities and physics examples
         run: node tests/science-school-priorities.test.mjs
+
+      - name: Review three cue rates and fresh supported retries
+        run: node tests/review-three.test.mjs

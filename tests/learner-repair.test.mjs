@@ -11,7 +11,7 @@ ctx.LEVEL_UP_RUNTIME_GATE={evaluate:()=>({allowed:true,reason:'SYNTHETIC_TEST_ON
 
 const R=ctx.LEVEL_UP_REPAIR;
 const frozen=JSON.parse(read("docs/question-bank-before-repair.json"));assert.deepEqual(JSON.parse(JSON.stringify(R.legacyChecks)),frozen.lessons,"The pre-repair bank must remain immutable");
-for(const r of R.revisions){assert.notEqual(r.previous.id,r.current.id);assert(/\.v20261118r[12]$/.test(r.current.id));assert.equal(r.current.choices[r.current.answer],r.previous.choices[r.previous.answer]);assert.equal(new Set(r.current.choices).size,r.current.choices.length);assert.equal(R.legacyChecks[r.lessonId].find(q=>q.id===r.previous.id).choices.join('|'),r.previous.choices.join('|'));}
+for(const r of R.revisions){assert.notEqual(r.previous.id,r.current.id);assert(/\.v2026(?:1118r[12]|1127r1)$/.test(r.current.id));if(r.previous.id!=='DOMAIN_RANGE-2')assert.equal(r.current.choices[r.current.answer],r.previous.choices[r.previous.answer]);else assert.equal(r.current.choices[r.current.answer],'Real x-values from 1 through 5, including the endpoints');assert.equal(new Set(r.current.choices).size,r.current.choices.length);assert.equal(R.legacyChecks[r.lessonId].find(q=>q.id===r.previous.id).choices.join('|'),r.previous.choices.join('|'));}
 for(const [id,terms] of Object.entries({'SCI.CIRCUITS.PATH':['Copper','Rubber','insulator'],'SCI.SPS7A.ENERGY_FORMS':['kinetic','radiant','nuclear'],'SCI.WAVES.INTERFERENCE':['Transparent','Translucent','Opaque'],'SCI.WAVES.LIGHT':['dispersion'],'SCI.WAVES.SEISMIC':['epicenter'],'SCI.MOTION.FORCES':['third law']})){
  const l=C.science.find(l=>l.id===id),html=Array.from({length:4},(_,i)=>V.render(l,{teachIndex:i})).join(' ');for(const t of terms)assert(html.toLowerCase().includes(t.toLowerCase()),id+' must teach '+t);
 }
@@ -20,7 +20,7 @@ for(const text of ['A working circuit has a battery. Charge is already inside th
 assert.equal(R.speechChunks('One sentence.. Another sentence.').join(' '),'One sentence. Another sentence.');
 for(const route of ['dashboard','track-b','track-b-math','track-b-ela','track-b-coding','student-help']){ctx.location.hash='#'+route;const html=T.shell('<h2>Example mission</h2>');assert.equal((html.match(/onclick="location.hash=/g)||[]).length,6);assert(!html.includes('PRIOR_INSTRUCTION'));assert(!html.includes('Download backup'));}
 ctx.location.hash='#track-b';
-await ctx.MLUL.startLesson('SCI.MOTION.DISTANCE','science');assert(T.current().session.questionSnapshot);const pinned=JSON.stringify(T.current().session.questionSnapshot);assert(/\.v20261118r[12]/.test(pinned));
+await ctx.MLUL.startLesson('SCI.MOTION.DISTANCE','science');assert(T.current().session.questionSnapshot);const pinned=JSON.stringify(T.current().session.questionSnapshot);assert(/\.v2026(?:1118r[12]|1127r1)/.test(pinned));
 for(let i=0;i<3;i++)await ctx.MLUL.advanceScienceTeach();elements.set('sayBack',{value:''});elements.set('teachAccess',{value:'',dataset:{}});await ctx.MLUL.beginChecks();
 // No response to the help field must stay unrecorded on an independently posed item.
 T.current().session.itemIndex=2;const q=T.current().lesson.checks[2];ctx.document.querySelector=selector=>selector==='input[name=answer]:checked'?{value:String(q.answer)}:null;elements.set('itemAssistanceLevel',{value:''});elements.set('itemAccessCondition',{value:'SELF_READ_SILENT',dataset:{accessConditionSource:'USER_REPORTED'}});elements.set('selfReportNoHelp',{checked:true});elements.set('feedback',{});
@@ -34,7 +34,7 @@ console.log('Review repair: missing concepts, versioned options, sentence-safe n
 const A=ctx.LEVEL_UP_ACADEMIC_ACTIVITIES;
 assert.equal(R.revisionWarnings.length,0);
 assert.equal(JSON.parse(read('content-reviews/question-catalog-r2.json')).items.length,239);
-assert.equal(R.revisions.length,117);
+assert.equal(R.revisions.length,JSON.parse(read('content-reviews/question-catalog-r2.json')).items.filter(q=>q.id!==q.sourceId).length);
 assert.equal(Object.keys(A.configs).length,22);
 const stagedAcademic=[...C.math,...C.ela].filter(l=>l.stagedTeach);
 for(const l of stagedAcademic){
@@ -70,3 +70,10 @@ T.reset();ctx.location.hash='#dashboard';elements.set('dayNote',{value:'Syntheti
 await ctx.MLUL.saveDailyTasks();const day=ctx.LEVEL_UP_HOMEWORK.dateKey(),firstChecklist=JSON.stringify(T.state().schoolHomework.days[day]);assert.equal(T.state().schoolHomework.days[day].scienceLessonId,'SCI.MOTION.WEIGHT');
 form.dataset.scienceLesson='SCI.MOTION.GRAVITY';await ctx.MLUL.saveDailyTasks();assert.equal(T.state().schoolHomework.days[day].scienceLessonId,'SCI.MOTION.GRAVITY');assert.equal(JSON.stringify(T.state().schoolHomework.dayHistory[day][0]),firstChecklist);assert.equal(T.state().evidence.length,0);
 console.log('Daily checklist preserves prior lesson identity and archives the original report PASS');
+// Requested worked examples must persist help, discard stale drafts, and survive interruptions.
+T.reset();await ctx.MLUL.startLesson('MATH.SCHOOL.SLOPE','math');await ctx.MLUL.advanceScienceTeach();await ctx.MLUL.advanceScienceTeach();
+await ctx.MLUL.respondAcademicActivity('2');const beforeHelp=JSON.stringify(T.current().session.studentExercise[2]);elements.set('academicResponse',{value:'2'});
+await ctx.MLUL.showAcademicHow();assert.equal(T.current().session.academicHelp.length,1);assert.equal(T.current().session.academicHelp[0].source,'SHOW_ME_HOW');assert.equal(T.current().session.academicHelp[0].assistance_level,'GUIDED');assert.equal(T.current().session.studentExercise[2].response,null);assert.equal(JSON.stringify(T.current().session.studentExerciseArchive.at(-1).activity),beforeHelp);assert.equal(T.current().session.draft?.academicResponse,undefined);
+T.reload();const retry=A.config(T.current().lesson,T.current().session);assert.notEqual(retry.answer,-2);await ctx.MLUL.respondAcademicActivity(String(retry.answer));assert.equal(T.current().session.studentExercise[2].variant,1);assert.equal(T.current().session.studentExercise[2].attempts.at(-1).helpUsed,true);assert.equal(T.current().session.studentExercise[2].attempts.at(-1).assistance_level,'GUIDED');assert.equal(T.state().evidence.length,0);
+const helpSnapshot=()=>JSON.stringify([T.current().session.studentExercise,T.current().session.academicHelp,T.current().session.studentExerciseArchive]);const savedHelp=helpSnapshot();ctx.__fail=true;assert.equal(await ctx.MLUL.showAcademicHow(),false);assert.equal(helpSnapshot(),savedHelp);ctx.__fail=false;T.unlock();
+console.log('Show me how persists guided help and a different retry; restore and failed-save rollback PASS');
