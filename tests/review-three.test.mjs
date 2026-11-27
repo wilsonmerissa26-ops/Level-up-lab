@@ -18,3 +18,5 @@ const newReview=c.LEVEL_UP_REVIEW_ENGINE.generateReview('SCI.MOTION.WEIGHT','Day
 const legacyReview=c.LEVEL_UP_REVIEW_ENGINE.generateReview('SCI.MOTION.WEIGHT','Day 2','synthetic-r3',{legacyWeight:true});assert(legacyReview[2].q.includes('momentum'));assert(!legacyReview[2].id.includes('20261127'));
 assert(R.today({lessonState:{},schoolHomework:{days:{},tasks:[{id:'other',title:'Different saved work',status:'WORKING'}]}}).includes('>1. Open DLD #2'));
 assert(html.includes('<button type="button" class="btn primary"'));assert.equal(R.spokenText('slope m = 2'),'slope m  equals  2');
+// A balanced total must not conceal a different cue word predicting correctness.
+for(const word of ['only','always','never','forever','endless','every','all','nothing','must','automatically']){const re=new RegExp('\\b'+word+'\\b','i');let good=0,bad=0;for(const l of [...C.science,...C.math,...C.ela,...C.coding])for(const q of l.checks)if(q.choices)q.choices.forEach((t,i)=>{if(re.test(t)){if(i===q.answer)good++;else bad++;}});assert(Math.abs(good/cn-bad/wn)<=1/wn,word+' must not become an answer cue');}
