@@ -21,3 +21,7 @@ All 42 core test files pass. Tests include the explicit option counts/rates, ite
 The 70-lesson/297-question review matrix is regenerated. Spoken formula expansion creates longer sentences elsewhere in the matrix; do not interpret its keyword overlap as independent semantic approval.
 
 Actual sound quality, physical iPad/Safari/touch, and Michael's quiet try remain unverified. Neither PR should be approved until the reviewer has rechecked these fixes and Michael has been observed using a lesson without coaching.
+
+## Synthetic browser run on the stacked branch
+
+At 768 × 1024 iframe size, verified Today’s assignment-first order and Lesson 9 with the checklist on its teaching page. Completed all four teaching stages, moved the generator magnet, answered all four scored questions and submitted the explanation. The app saved 4/4 plus an explanation requiring review. Also ran the slope activity: wrong response, requested worked example, copied old answer rejected, different retry solved, page reloaded and resumed with the same retry and readiness. Parent View showed SHOW_ME_HOW as guided help. Checked the displayed gravity force wording and read-aloud status. No real student data was used. Actual sound, real iPad behavior, and Michael's quiet try remain unchecked. Generator read-aloud now includes the attached checklist; that added text is verified in the speech-text regression test.

@@ -1017,6 +1017,7 @@
     const blocks=current.lesson.stagedTeach?[current.lesson.teach[current.session.teachIndex||0]]:current.lesson.teach;
     let t=VISUAL_TEACHING?.supported(current.lesson)?VISUAL_TEACHING.readText(current.lesson,current.session.teachIndex||0,VISUAL_TEACHING.modelFor(current.lesson,current.session)):blocks.map(x=>x.join(" ")).join(" ");
     t+=" "+(window.LEVEL_UP_ACADEMIC_ACTIVITIES?.narration(current.lesson,current.session)||"");
+    if(current.lesson.id==="SCI.MOTION.MAGNETS")t+=" "+(window.LEVEL_UP_REPAIR?.schoolwork(false)||"").replace(/<[^>]*>/g," ").replaceAll("&amp;","&");
     current.session.teach_access_condition="SYSTEM_READ_ALOUD";
     current.session.teach_access_condition_source="OBSERVED";
     if(VISUAL_TEACHING?.supported(current.lesson)){
