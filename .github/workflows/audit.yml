@@ -131,3 +131,9 @@ jobs:
 
       - name: Full cue vocabulary and fourth-review fixes
         run: node tests/review-four.test.mjs
+
+      - name: Question content versions
+        run: node tests/question-content-versioning.test.mjs
+
+      - name: Required practice and fresh retry gate
+        run: node tests/learner-progression.test.mjs
