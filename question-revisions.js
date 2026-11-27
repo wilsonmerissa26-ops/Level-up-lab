@@ -1,4 +1,4 @@
-// Snapshot-bound revisions. Earlier catalogs are archived unchanged.
+// Snapshot-bound revisions; earlier catalogs remain archived unchanged.
 window.LEVEL_UP_QUESTION_REVISIONS={
   "sourceCommit": "546168f35ab49dbc9d59f121351ce4e1b090c37f",
   "status": "AUTHOR_REVIEW_ONLY_INDEPENDENT_REVIEW_REQUIRED",
@@ -709,15 +709,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "Your group forgot one measurement. What should you do?",
       "choices": [
         "Use nearby trials’ average and label it as the missing observation",
-        "Copy another group’s reading as if it were your own",
+        "Use another group’s reading and label it as your own measurement",
         "Ask how to recover or repeat it"
       ],
-      "id": "LAB-2.v20261118r2",
+      "id": "LAB-2.v20261127r2",
       "supersedesIds": [
-        "LAB-2"
+        "LAB-2",
+        "LAB-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses an estimate or another group’s data with an actual observation.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -732,18 +733,19 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Which evidence best supports a claim about an interval’s acceleration?",
       "choices": [
-        "An average speed and total trip time, without directions",
+        "Average speed multiplied by total trip time",
         "Its initial/final velocities and elapsed time",
         "The maximum velocity divided by the final clock reading"
       ],
-      "id": "LAB-3.v20261127r1",
+      "id": "LAB-3.v20261127r2",
       "supersedesIds": [
         "LAB-3",
         "LAB-3.v20261118r1",
-        "LAB-3.v20261118r2"
+        "LAB-3.v20261118r2",
+        "LAB-3.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -807,16 +809,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "A magnet remains still beside a stationary coil with no changing field. Is there sustained induced current?",
       "choices": [
-        "Yes, because a field is present even without a change",
+        "Yes, because the presence of a magnetic field produces current",
         "No",
-        "Yes, if the coil has more turns while the field remains unchanged"
+        "Yes, because adding turns produces current in a steady magnetic field"
       ],
-      "id": "MAGNETS-2.v20261118r2",
+      "id": "MAGNETS-2.v20261127r2",
       "supersedesIds": [
-        "MAGNETS-2"
+        "MAGNETS-2",
+        "MAGNETS-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses field presence or more turns with changing magnetic flux.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1474,15 +1477,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "A graph puts voltage on y and current on x. Which line represents the greatest resistance?",
       "choices": [
         "The flattest line",
-        "The line extending farthest right, regardless of slope",
+        "The line showing the greatest current at the same voltage",
         "The steepest line"
       ],
-      "id": "da-i.v20261118r2",
+      "id": "da-i.v20261127r2",
       "supersedesIds": [
-        "da-i"
+        "da-i",
+        "da-i.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Confuses inverse slope or graph extent with V/I.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2561,14 +2565,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "More energy for the same temperature change",
         "Less energy for the same temperature change",
-        "The same energy regardless of the material"
+        "Equal energy for equal temperature changes in different materials"
       ],
-      "id": "s2.v20261118r2",
+      "id": "s2.v20261127r2",
       "supersedesIds": [
-        "s2"
+        "s2",
+        "s2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Controls mass and contrasts reversed or ignored specific-heat dependence.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3605,14 +3610,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "0 ≤ t ≤ 20",
         "0 ≤ t ≤ 5",
-        "The real numbers without a time restriction"
+        "The real numbers, including negative times and times after the tank empties"
       ],
-      "id": "CONTEXT_DOMAIN-0.v20261127r1",
+      "id": "CONTEXT_DOMAIN-0.v20261127r2",
       "supersedesIds": [
-        "CONTEXT_DOMAIN-0"
+        "CONTEXT_DOMAIN-0",
+        "CONTEXT_DOMAIN-0.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3844,16 +3850,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Which note best helps trace a hero’s journey?",
       "choices": [
-        "Events in order without noting the hero’s choices",
-        "A list of the hero’s traits without their consequences",
+        "A timeline listing when and where the events occurred",
+        "A list naming the hero’s traits and physical appearance",
         "Goal → obstacle → choice → consequence"
       ],
-      "id": "READ-2.v20261118r2",
+      "id": "READ-2.v20261127r2",
       "supersedesIds": [
-        "READ-2"
+        "READ-2",
+        "READ-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts partial notes with a causal goal-obstacle-choice-consequence chain.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3870,14 +3877,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Details from another version because the main plot is similar",
         "Details from the assigned version",
-        "A remembered movie scene without checking the assigned version"
+        "Details from the movie version remembered most clearly"
       ],
-      "id": "READ-3.v20261118r2",
+      "id": "READ-3.v20261127r2",
       "supersedesIds": [
-        "READ-3"
+        "READ-3",
+        "READ-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets version and source verification.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4208,16 +4216,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "Why record the page with evidence?",
       "choices": [
-        "Because a page number proves an interpretation without reasoning",
+        "Because a page number establishes whether an interpretation is correct",
         "So the detail can be found and checked",
         "So later readers do not need to inspect the passage"
       ],
-      "id": "ANNOTATE-2.v20261118r2",
+      "id": "ANNOTATE-2.v20261127r2",
       "supersedesIds": [
-        "ANNOTATE-2"
+        "ANNOTATE-2",
+        "ANNOTATE-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets citation-as-proof and uncheckable evidence misconceptions.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4234,15 +4243,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Revise or qualify it using both details",
         "Keep the first interpretation and set aside details that challenge it",
-        "Replace the first interpretation without comparing earlier evidence"
+        "Use the newer detail in place of the earlier evidence"
       ],
-      "id": "ANNOTATE-3.v20261127r1",
+      "id": "ANNOTATE-3.v20261127r2",
       "supersedesIds": [
         "ANNOTATE-3",
-        "ANNOTATE-3.v20261118r2"
+        "ANNOTATE-3.v20261118r2",
+        "ANNOTATE-3.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4377,14 +4387,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Hubris means courage, while hamartia means caution",
         "Hubris can be a form of hamartia",
-        "An accidental slip demonstrates hubris even without pride"
+        "An accidental slip demonstrates hubris because it leads to failure"
       ],
-      "id": "CHARACTER-1.v20261127r1",
+      "id": "CHARACTER-1.v20261127r2",
       "supersedesIds": [
-        "CHARACTER-1"
+        "CHARACTER-1",
+        "CHARACTER-1.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4401,12 +4412,14 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Connecting a choice to its motive and consequence",
         "Labeling the character as good or bad in one word",
-        "Listing several page numbers without any details"
+        "Listing page numbers rather than explaining what they show"
       ],
-      "id": "CHARACTER-2",
-      "supersedesIds": [],
-      "authorDisposition": "RETAIN",
-      "rationale": "Retain the displayed alternatives: they test related concepts, symbolic roles, common calculation errors, or word forms. Independent reviewer should inspect the exact options.",
+      "id": "CHARACTER-2.v20261127r2",
+      "supersedesIds": [
+        "CHARACTER-2"
+      ],
+      "authorDisposition": "REWRITE",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4677,16 +4690,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "You remember an event but not its exact words. What should you do?",
       "choices": [
-        "Quote remembered wording without checking its exact words",
+        "Put the remembered wording in quotation marks",
         "Check the passage or paraphrase it with its location",
-        "Use a summary without giving its location"
+        "Present a summary from memory as a direct quotation"
       ],
-      "id": "EVIDENCE-2.v20261118r2",
+      "id": "EVIDENCE-2.v20261127r2",
       "supersedesIds": [
-        "EVIDENCE-2"
+        "EVIDENCE-2",
+        "EVIDENCE-2.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts unverifiable quoting and unlocated paraphrase with checked evidence.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4726,15 +4740,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "Which plan is most useful?",
       "choices": [
         "A goal, controls, rules, and win/loss conditions",
-        "Controls and graphics without a goal or ending rule",
-        "A feature list without describing player actions"
+        "A description of the controls and graphic style",
+        "A list of features arranged by how impressive they look"
       ],
-      "id": "PLAN-0.v20261118r2",
+      "id": "PLAN-0.v20261127r2",
       "supersedesIds": [
-        "PLAN-0"
+        "PLAN-0",
+        "PLAN-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Two common incomplete design plans.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4776,15 +4791,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Change several blocks before retesting",
         "Compare expected and actual behavior",
-        "Check that blocks fit together without running the game"
+        "Judge the game by whether its blocks fit together in the editor"
       ],
-      "id": "PLAN-2.v20261127r1",
+      "id": "PLAN-2.v20261127r2",
       "supersedesIds": [
         "PLAN-2",
-        "PLAN-2.v20261118r2"
+        "PLAN-2.v20261118r2",
+        "PLAN-2.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4800,15 +4816,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "What proves a school project is submitted?",
       "choices": [
         "The required link/file and school submission confirmation",
-        "A saved project link without checking school submission status",
-        "A simulator run without the required school upload"
+        "A saved project link in the browser’s bookmarks",
+        "A successful simulator run on the student’s device"
       ],
-      "id": "PLAN-3.v20261118r2",
+      "id": "PLAN-3.v20261127r2",
       "supersedesIds": [
-        "PLAN-3"
+        "PLAN-3",
+        "PLAN-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Distinguishes saved/running work from confirmed delivery.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4898,14 +4915,15 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "The variable used by the movement block",
         "The image asset name rather than the variable reference",
-        "The sprite’s appearance without checking the movement target"
+        "Edit the sprite’s image rather than the variable reference"
       ],
-      "id": "SPRITES-3.v20261118r2",
+      "id": "SPRITES-3.v20261127r2",
       "supersedesIds": [
-        "SPRITES-3"
+        "SPRITES-3",
+        "SPRITES-3.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts visual appearance/names with the referenced object.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4922,15 +4940,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "A B-button event handler",
         "An A-button event handler",
-        "The on start code, without an event handler"
+        "The on start code that initializes the game"
       ],
-      "id": "EVENTS-0.v20261127r1",
+      "id": "EVENTS-0.v20261127r2",
       "supersedesIds": [
         "EVENTS-0",
-        "EVENTS-0.v20261118r2"
+        "EVENTS-0.v20261118r2",
+        "EVENTS-0.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4968,16 +4987,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "prompt": "Each overlap event changes score by 1. One long touch adds several points. Which explanation fits?",
       "choices": [
         "The on start block runs once for every frame of the overlap",
-        "A button-press handler runs when sprites touch without a button press",
+        "The button-press event is triggered by sprite contact",
         "The overlap event can repeat while touching"
       ],
-      "id": "EVENTS-2.v20261127r1",
+      "id": "EVENTS-2.v20261127r2",
       "supersedesIds": [
         "EVENTS-2",
-        "EVENTS-2.v20261118r2"
+        "EVENTS-2.v20261118r2",
+        "EVENTS-2.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Makes the event behavior specific and contrasts overlap with setup and button events.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4992,17 +5012,18 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "What should happen at countdown end?",
       "choices": [
-        "The countdown declares a win even without a game-over handler",
+        "Reaching zero implies a win even when no win rule was programmed",
         "The explicitly designed timer-end behavior",
-        "The countdown restarts the game even without a restart handler"
+        "Reaching zero starts a new round even when no restart rule was programmed"
       ],
-      "id": "EVENTS-3.v20261127r1",
+      "id": "EVENTS-3.v20261127r2",
       "supersedesIds": [
         "EVENTS-3",
-        "EVENTS-3.v20261118r2"
+        "EVENTS-3.v20261118r2",
+        "EVENTS-3.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5017,16 +5038,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "Which bug report is clearest?",
       "choices": [
-        "The score is wrong, without saying what action caused it",
-        "Pressing A looks strange, without expected or actual results",
+        "The score calculation is wrong",
+        "Pressing A makes the game look strange",
         "Pressing A once adds 10 points instead of 1"
       ],
-      "id": "DEBUG-0.v20261118r2",
+      "id": "DEBUG-0.v20261127r2",
       "supersedesIds": [
-        "DEBUG-0"
+        "DEBUG-0",
+        "DEBUG-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Contrasts vague bug reports with reproducible action/expected/actual detail.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5090,17 +5112,18 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 2,
       "prompt": "A project link opens the wrong version. What should you do?",
       "choices": [
-        "Change the visible title without updating its link",
-        "Use the existing link without checking which saved version it opens",
+        "Rename the visible project title while retaining the existing destination",
+        "Reuse the existing link because its label matches the intended project",
         "Verify and replace it with the intended saved version"
       ],
-      "id": "DEBUG-3.v20261127r1",
+      "id": "DEBUG-3.v20261127r2",
       "supersedesIds": [
         "DEBUG-3",
-        "DEBUG-3.v20261118r2"
+        "DEBUG-3.v20261118r2",
+        "DEBUG-3.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5496,16 +5519,17 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "expectedAnswer": 1,
       "prompt": "What should define the required portfolio features?",
       "choices": [
-        "Features copied from a tutorial without checking the assignment",
+        "The feature list demonstrated by a tutorial",
         "The teacher’s requirements and rubric",
-        "Favorite features selected without checking the rubric"
+        "The student’s preferred features selected before reading the rubric"
       ],
-      "id": "PORTFOLIO-0.v20261118r2",
+      "id": "PORTFOLIO-0.v20261127r2",
       "supersedesIds": [
-        "PORTFOLIO-0"
+        "PORTFOLIO-0",
+        "PORTFOLIO-0.v20261118r2"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Targets attractive but unaligned project scope.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5522,15 +5546,16 @@ window.LEVEL_UP_QUESTION_REVISIONS={
       "choices": [
         "Ask someone to find a named project and observe",
         "Tell the tester every click in advance",
-        "Inspect the HTML destinations without observing a new user"
+        "Confirm that link destinations exist by inspecting HTML source"
       ],
-      "id": "PORTFOLIO-1.v20261127r1",
+      "id": "PORTFOLIO-1.v20261127r2",
       "supersedesIds": [
         "PORTFOLIO-1",
-        "PORTFOLIO-1.v20261118r2"
+        "PORTFOLIO-1.v20261118r2",
+        "PORTFOLIO-1.v20261127r1"
       ],
       "authorDisposition": "REWRITE",
-      "rationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "rationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {

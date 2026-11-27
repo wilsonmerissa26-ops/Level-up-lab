@@ -1,0 +1,13 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');const c={};c.window=c;
+for(const f of ['content.js','science-school.js','science-motion.js','school-coding.js','school-academics.js','question-revisions.js','academic-activities.js','learner-repair.js','visual-teaching.js'])vm.runInNewContext(read(f),c,{filename:f});
+const old=JSON.parse(read('content-reviews/question-catalog-20261127-r1.json')),now=JSON.parse(read('content-reviews/question-catalog-r2.json'));let changed=0,options=0;
+for(const a of now.items){const b=old.items.find(b=>b.lessonId===a.lessonId&&b.sourceId===a.sourceId);assert(b);if(JSON.stringify(a.choices)!==JSON.stringify(b.choices)){changed++;options+=a.choices.filter((t,i)=>t!==b.choices[i]).length;assert.notEqual(a.id,b.id);assert(a.supersedesIds.includes(b.id));assert.equal(a.expectedAnswer,b.expectedAnswer);assert.equal(a.choices[a.expectedAnswer],b.choices[b.expectedAnswer]);assert(a.id.endsWith('v20261127r2'));}}
+assert.equal(changed,24);assert.equal(options,33);
+const fullList=['only','always','never','forever','endless','every','all','nothing','must','automatically','without','regardless','as if'];const testSource=read('tests/review-three.test.mjs');for(const word of fullList)assert(testSource.includes(word));
+for(const word of ['without','regardless','as if']){const rx=new RegExp('\\b'+word+'\\b','i');assert.equal(now.items.flatMap(a=>a.choices).filter(t=>rx.test(t)).length,0);}
+const R=c.LEVEL_UP_REPAIR,V=c.LEVEL_UP_VISUAL_TEACHING,C=c.LEVEL_UP_CONTENT,A=c.LEVEL_UP_ACADEMIC_ACTIVITIES;
+for(const id of ['SCI.MOTION.WEIGHT','SCI.MOTION.GRAVITY']){const l=C.science.find(l=>l.id===id);for(let i=0;i<4;i++){const text=V.readText(l,i,V.initial(l,i));assert(!text.includes('F/m'));assert(!text.includes('1/center distance squared'));assert(!text.includes('1/r²'));}}
+assert.equal(R.spokenText('F/m'),'force divided by mass');assert.equal(R.spokenText('1/r²'),'one divided by center distance squared');assert.equal(R.spokenText(R.spokenText('1/r²')),'one divided by center distance squared');
+for(const l of [...C.math,...C.ela].filter(l=>l.stagedTeach)){const html=A.render(l,{teachIndex:2});assert(html.includes('id="academicExplanation"'));assert(html.includes('Save my explanation'));assert(html.includes('not automatically graded'));}
+const magnet=C.science.find(l=>l.id==='SCI.MOTION.MAGNETS'),html=V.render(magnet,{teachIndex:2});assert(html.includes('x="520" y="255"'));assert(!html.includes('x="405" y="195"'));
+console.log('Fourth review: full cue vocabulary, 24 new question versions, 33 neutral distractors, speech fixes and explanation inputs PASS');

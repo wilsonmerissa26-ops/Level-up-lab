@@ -592,11 +592,11 @@
         "support": null
       },
       "current": {
-        "id": "LAB-2.v20261118r2",
+        "id": "LAB-2.v20261127r2",
         "q": "Your group forgot one measurement. What should you do?",
         "choices": [
           "Use nearby trials’ average and label it as the missing observation",
-          "Copy another group’s reading as if it were your own",
+          "Use another group’s reading and label it as your own measurement",
           "Ask how to recover or repeat it"
         ],
         "answer": 2,
@@ -606,11 +606,12 @@
         "support": null,
         "previousItemId": "LAB-2",
         "supersedesItemIds": [
-          "LAB-2"
+          "LAB-2",
+          "LAB-2.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Confuses an estimate or another group’s data with an actual observation.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -630,10 +631,10 @@
         "support": null
       },
       "current": {
-        "id": "LAB-3.v20261127r1",
+        "id": "LAB-3.v20261127r2",
         "q": "Which evidence best supports a claim about an interval’s acceleration?",
         "choices": [
-          "An average speed and total trip time, without directions",
+          "Average speed multiplied by total trip time",
           "Its initial/final velocities and elapsed time",
           "The maximum velocity divided by the final clock reading"
         ],
@@ -646,11 +647,12 @@
         "supersedesItemIds": [
           "LAB-3",
           "LAB-3.v20261118r1",
-          "LAB-3.v20261118r2"
+          "LAB-3.v20261118r2",
+          "LAB-3.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -747,12 +749,12 @@
         "support": null
       },
       "current": {
-        "id": "MAGNETS-2.v20261118r2",
+        "id": "MAGNETS-2.v20261127r2",
         "q": "A magnet remains still beside a stationary coil with no changing field. Is there sustained induced current?",
         "choices": [
-          "Yes, because a field is present even without a change",
+          "Yes, because the presence of a magnetic field produces current",
           "No",
-          "Yes, if the coil has more turns while the field remains unchanged"
+          "Yes, because adding turns produces current in a steady magnetic field"
         ],
         "answer": 1,
         "why": "Induction requires changing magnetic flux.",
@@ -761,11 +763,12 @@
         "support": null,
         "previousItemId": "MAGNETS-2",
         "supersedesItemIds": [
-          "MAGNETS-2"
+          "MAGNETS-2",
+          "MAGNETS-2.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Confuses field presence or more turns with changing magnetic flux.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -1553,11 +1556,11 @@
         "support": null
       },
       "current": {
-        "id": "da-i.v20261118r2",
+        "id": "da-i.v20261127r2",
         "q": "A graph puts voltage on y and current on x. Which line represents the greatest resistance?",
         "choices": [
           "The flattest line",
-          "The line extending farthest right, regardless of slope",
+          "The line showing the greatest current at the same voltage",
           "The steepest line"
         ],
         "answer": 2,
@@ -1567,11 +1570,12 @@
         "support": null,
         "previousItemId": "da-i",
         "supersedesItemIds": [
-          "da-i"
+          "da-i",
+          "da-i.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Confuses inverse slope or graph extent with V/I.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2350,22 +2354,23 @@
         "why": "Specific heat measures energy needed per mass per degree."
       },
       "current": {
-        "id": "s2.v20261118r2",
+        "id": "s2.v20261127r2",
         "q": "For equal masses, high specific heat means a substance needs…",
         "choices": [
           "More energy for the same temperature change",
           "Less energy for the same temperature change",
-          "The same energy regardless of the material"
+          "Equal energy for equal temperature changes in different materials"
         ],
         "answer": 0,
         "why": "Specific heat measures energy needed per mass per degree.",
         "previousItemId": "s2",
         "supersedesItemIds": [
-          "s2"
+          "s2",
+          "s2.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Controls mass and contrasts reversed or ignored specific-heat dependence.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -2839,21 +2844,22 @@
         "choices": [
           "0 ≤ t ≤ 20",
           "0 ≤ t ≤ 5",
-          "The real numbers without a time restriction"
+          "The real numbers, including negative times and times after the tank empties"
         ],
         "answer": 1,
         "why": "Set V = 0: 20/4 = 5 minutes.",
-        "id": "CONTEXT_DOMAIN-0.v20261127r1",
+        "id": "CONTEXT_DOMAIN-0.v20261127r2",
         "stage": "GUIDED_PRACTICE",
         "performanceMode": "MATHEMATICAL_REASONING",
         "support": "Tickets cost $4 each and at most 3 can be bought. If buying zero is allowed, n is in {0,1,2,3}; cost is in {0,4,8,12}. A $6 cost does not occur in this model.",
         "previousItemId": "CONTEXT_DOMAIN-0",
         "supersedesItemIds": [
-          "CONTEXT_DOMAIN-0"
+          "CONTEXT_DOMAIN-0",
+          "CONTEXT_DOMAIN-0.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3182,23 +3188,24 @@
       "current": {
         "q": "Which note best helps trace a hero’s journey?",
         "choices": [
-          "Events in order without noting the hero’s choices",
-          "A list of the hero’s traits without their consequences",
+          "A timeline listing when and where the events occurred",
+          "A list naming the hero’s traits and physical appearance",
           "Goal → obstacle → choice → consequence"
         ],
         "answer": 2,
         "why": "The sequence links events with decisions and outcomes.",
-        "id": "READ-2.v20261118r2",
+        "id": "READ-2.v20261127r2",
         "stage": "INDEPENDENT_CHECK",
         "performanceMode": "TEXT_ANALYSIS",
         "support": null,
         "previousItemId": "READ-2",
         "supersedesItemIds": [
-          "READ-2"
+          "READ-2",
+          "READ-2.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Contrasts partial notes with a causal goal-obstacle-choice-consequence chain.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3222,21 +3229,22 @@
         "choices": [
           "Details from another version because the main plot is similar",
           "Details from the assigned version",
-          "A remembered movie scene without checking the assigned version"
+          "Details from the movie version remembered most clearly"
         ],
         "answer": 1,
         "why": "Use the text actually assigned.",
-        "id": "READ-3.v20261118r2",
+        "id": "READ-3.v20261127r2",
         "stage": "INDEPENDENT_CHECK",
         "performanceMode": "TEXT_ANALYSIS",
         "support": null,
         "previousItemId": "READ-3",
         "supersedesItemIds": [
-          "READ-3"
+          "READ-3",
+          "READ-3.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Targets version and source verification.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3410,23 +3418,24 @@
       "current": {
         "q": "Why record the page with evidence?",
         "choices": [
-          "Because a page number proves an interpretation without reasoning",
+          "Because a page number establishes whether an interpretation is correct",
           "So the detail can be found and checked",
           "So later readers do not need to inspect the passage"
         ],
         "answer": 1,
         "why": "A reference makes the support traceable.",
-        "id": "ANNOTATE-2.v20261118r2",
+        "id": "ANNOTATE-2.v20261127r2",
         "stage": "INDEPENDENT_CHECK",
         "performanceMode": "TEXT_ANALYSIS",
         "support": null,
         "previousItemId": "ANNOTATE-2",
         "supersedesItemIds": [
-          "ANNOTATE-2"
+          "ANNOTATE-2",
+          "ANNOTATE-2.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Targets citation-as-proof and uncheckable evidence misconceptions.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3450,22 +3459,23 @@
         "choices": [
           "Revise or qualify it using both details",
           "Keep the first interpretation and set aside details that challenge it",
-          "Replace the first interpretation without comparing earlier evidence"
+          "Use the newer detail in place of the earlier evidence"
         ],
         "answer": 0,
         "why": "Interpretations should respond to evidence.",
-        "id": "ANNOTATE-3.v20261127r1",
+        "id": "ANNOTATE-3.v20261127r2",
         "stage": "INDEPENDENT_CHECK",
         "performanceMode": "TEXT_ANALYSIS",
         "support": null,
         "previousItemId": "ANNOTATE-3",
         "supersedesItemIds": [
           "ANNOTATE-3",
-          "ANNOTATE-3.v20261118r2"
+          "ANNOTATE-3.v20261118r2",
+          "ANNOTATE-3.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3641,21 +3651,60 @@
         "choices": [
           "Hubris means courage, while hamartia means caution",
           "Hubris can be a form of hamartia",
-          "An accidental slip demonstrates hubris even without pride"
+          "An accidental slip demonstrates hubris because it leads to failure"
         ],
         "answer": 1,
         "why": "Hamartia is broader than excessive pride.",
-        "id": "CHARACTER-1.v20261127r1",
+        "id": "CHARACTER-1.v20261127r2",
         "stage": "FADE_HELP",
         "performanceMode": "TEXT_ANALYSIS",
         "support": "Use the method you just practiced. Explain the connection before choosing.",
         "previousItemId": "CHARACTER-1",
         "supersedesItemIds": [
-          "CHARACTER-1"
+          "CHARACTER-1",
+          "CHARACTER-1.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
+      "independentReview": "REQUIRED"
+    },
+    {
+      "lessonId": "ELA.ODYSSEUS.CHARACTER",
+      "previous": {
+        "q": "What makes a character analysis stronger?",
+        "choices": [
+          "Connecting a choice to its motive and consequence",
+          "Labeling the character as good or bad in one word",
+          "Listing several page numbers without any details"
+        ],
+        "answer": 0,
+        "why": "Analysis explains relationships, not just labels.",
+        "id": "CHARACTER-2",
+        "stage": "INDEPENDENT_CHECK",
+        "performanceMode": "TEXT_ANALYSIS",
+        "support": null
+      },
+      "current": {
+        "q": "What makes a character analysis stronger?",
+        "choices": [
+          "Connecting a choice to its motive and consequence",
+          "Labeling the character as good or bad in one word",
+          "Listing page numbers rather than explaining what they show"
+        ],
+        "answer": 0,
+        "why": "Analysis explains relationships, not just labels.",
+        "id": "CHARACTER-2.v20261127r2",
+        "stage": "INDEPENDENT_CHECK",
+        "performanceMode": "TEXT_ANALYSIS",
+        "support": null,
+        "previousItemId": "CHARACTER-2",
+        "supersedesItemIds": [
+          "CHARACTER-2"
+        ],
+        "contentVersion": "2026-11-27-r2"
+      },
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3907,23 +3956,24 @@
       "current": {
         "q": "You remember an event but not its exact words. What should you do?",
         "choices": [
-          "Quote remembered wording without checking its exact words",
+          "Put the remembered wording in quotation marks",
           "Check the passage or paraphrase it with its location",
-          "Use a summary without giving its location"
+          "Present a summary from memory as a direct quotation"
         ],
         "answer": 1,
         "why": "Direct quotations must be exact and verifiable.",
-        "id": "EVIDENCE-2.v20261118r2",
+        "id": "EVIDENCE-2.v20261127r2",
         "stage": "INDEPENDENT_CHECK",
         "performanceMode": "TEXT_ANALYSIS",
         "support": null,
         "previousItemId": "EVIDENCE-2",
         "supersedesItemIds": [
-          "EVIDENCE-2"
+          "EVIDENCE-2",
+          "EVIDENCE-2.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Contrasts unverifiable quoting and unlocated paraphrase with checked evidence.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -3981,12 +4031,12 @@
         "support": "First make one sprite appear and move. Then add one collectible and test scoring. Add a timer only after that works. Keep a test log: expected result, actual result, one change, retest."
       },
       "current": {
-        "id": "PLAN-0.v20261118r2",
+        "id": "PLAN-0.v20261127r2",
         "q": "Which plan is most useful?",
         "choices": [
           "A goal, controls, rules, and win/loss conditions",
-          "Controls and graphics without a goal or ending rule",
-          "A feature list without describing player actions"
+          "A description of the controls and graphic style",
+          "A list of features arranged by how impressive they look"
         ],
         "answer": 0,
         "why": "A playable design needs clear behavior.",
@@ -3995,11 +4045,12 @@
         "support": "First make one sprite appear and move. Then add one collectible and test scoring. Add a timer only after that works. Keep a test log: expected result, actual result, one change, retest.",
         "previousItemId": "PLAN-0",
         "supersedesItemIds": [
-          "PLAN-0"
+          "PLAN-0",
+          "PLAN-0.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Two common incomplete design plans.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4058,12 +4109,12 @@
         "support": null
       },
       "current": {
-        "id": "PLAN-2.v20261127r1",
+        "id": "PLAN-2.v20261127r2",
         "q": "A feature fails. What is a useful debugging step?",
         "choices": [
           "Change several blocks before retesting",
           "Compare expected and actual behavior",
-          "Check that blocks fit together without running the game"
+          "Judge the game by whether its blocks fit together in the editor"
         ],
         "answer": 1,
         "why": "Change one thing and retest.",
@@ -4073,11 +4124,12 @@
         "previousItemId": "PLAN-2",
         "supersedesItemIds": [
           "PLAN-2",
-          "PLAN-2.v20261118r2"
+          "PLAN-2.v20261118r2",
+          "PLAN-2.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4097,12 +4149,12 @@
         "support": null
       },
       "current": {
-        "id": "PLAN-3.v20261118r2",
+        "id": "PLAN-3.v20261127r2",
         "q": "What proves a school project is submitted?",
         "choices": [
           "The required link/file and school submission confirmation",
-          "A saved project link without checking school submission status",
-          "A simulator run without the required school upload"
+          "A saved project link in the browser’s bookmarks",
+          "A successful simulator run on the student’s device"
         ],
         "answer": 0,
         "why": "Follow the teacher’s submission instructions.",
@@ -4111,11 +4163,12 @@
         "support": null,
         "previousItemId": "PLAN-3",
         "supersedesItemIds": [
-          "PLAN-3"
+          "PLAN-3",
+          "PLAN-3.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Distinguishes saved/running work from confirmed delivery.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4250,12 +4303,12 @@
         "support": null
       },
       "current": {
-        "id": "SPRITES-3.v20261118r2",
+        "id": "SPRITES-3.v20261127r2",
         "q": "Movement refers to the wrong sprite variable. What should you check?",
         "choices": [
           "The variable used by the movement block",
           "The image asset name rather than the variable reference",
-          "The sprite’s appearance without checking the movement target"
+          "Edit the sprite’s image rather than the variable reference"
         ],
         "answer": 0,
         "why": "The movement block must control the intended sprite.",
@@ -4264,11 +4317,12 @@
         "support": null,
         "previousItemId": "SPRITES-3",
         "supersedesItemIds": [
-          "SPRITES-3"
+          "SPRITES-3",
+          "SPRITES-3.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Contrasts visual appearance/names with the referenced object.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4288,12 +4342,12 @@
         "support": "A countdown measures seconds remaining. Decide what happens when it reaches zero, and how that interacts with the score goal. Follow the particular tutorial’s blocks; some skillmaps use extensions with their own timer behavior."
       },
       "current": {
-        "id": "EVENTS-0.v20261127r1",
+        "id": "EVENTS-0.v20261127r2",
         "q": "Which code runs after each A-button press?",
         "choices": [
           "A B-button event handler",
           "An A-button event handler",
-          "The on start code, without an event handler"
+          "The on start code that initializes the game"
         ],
         "answer": 1,
         "why": "Events connect an action to a trigger.",
@@ -4303,11 +4357,12 @@
         "previousItemId": "EVENTS-0",
         "supersedesItemIds": [
           "EVENTS-0",
-          "EVENTS-0.v20261118r2"
+          "EVENTS-0.v20261118r2",
+          "EVENTS-0.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4327,11 +4382,11 @@
         "support": null
       },
       "current": {
-        "id": "EVENTS-2.v20261127r1",
+        "id": "EVENTS-2.v20261127r2",
         "q": "Each overlap event changes score by 1. One long touch adds several points. Which explanation fits?",
         "choices": [
           "The on start block runs once for every frame of the overlap",
-          "A button-press handler runs when sprites touch without a button press",
+          "The button-press event is triggered by sprite contact",
           "The overlap event can repeat while touching"
         ],
         "answer": 2,
@@ -4342,11 +4397,12 @@
         "previousItemId": "EVENTS-2",
         "supersedesItemIds": [
           "EVENTS-2",
-          "EVENTS-2.v20261118r2"
+          "EVENTS-2.v20261118r2",
+          "EVENTS-2.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Makes the event behavior specific and contrasts overlap with setup and button events.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4366,12 +4422,12 @@
         "support": null
       },
       "current": {
-        "id": "EVENTS-3.v20261127r1",
+        "id": "EVENTS-3.v20261127r2",
         "q": "What should happen at countdown end?",
         "choices": [
-          "The countdown declares a win even without a game-over handler",
+          "Reaching zero implies a win even when no win rule was programmed",
           "The explicitly designed timer-end behavior",
-          "The countdown restarts the game even without a restart handler"
+          "Reaching zero starts a new round even when no restart rule was programmed"
         ],
         "answer": 1,
         "why": "Define and test the end condition for this project.",
@@ -4381,11 +4437,12 @@
         "previousItemId": "EVENTS-3",
         "supersedesItemIds": [
           "EVENTS-3",
-          "EVENTS-3.v20261118r2"
+          "EVENTS-3.v20261118r2",
+          "EVENTS-3.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4405,11 +4462,11 @@
         "support": "After a fix, restart and test normal play, repeated actions, edge cases, and win/loss. Keep versions or exports as supported by the school tool so you can recover your work."
       },
       "current": {
-        "id": "DEBUG-0.v20261118r2",
+        "id": "DEBUG-0.v20261127r2",
         "q": "Which bug report is clearest?",
         "choices": [
-          "The score is wrong, without saying what action caused it",
-          "Pressing A looks strange, without expected or actual results",
+          "The score calculation is wrong",
+          "Pressing A makes the game look strange",
           "Pressing A once adds 10 points instead of 1"
         ],
         "answer": 2,
@@ -4419,11 +4476,12 @@
         "support": "After a fix, restart and test normal play, repeated actions, edge cases, and win/loss. Keep versions or exports as supported by the school tool so you can recover your work.",
         "previousItemId": "DEBUG-0",
         "supersedesItemIds": [
-          "DEBUG-0"
+          "DEBUG-0",
+          "DEBUG-0.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Contrasts vague bug reports with reproducible action/expected/actual detail.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -4520,11 +4578,11 @@
         "support": null
       },
       "current": {
-        "id": "DEBUG-3.v20261127r1",
+        "id": "DEBUG-3.v20261127r2",
         "q": "A project link opens the wrong version. What should you do?",
         "choices": [
-          "Change the visible title without updating its link",
-          "Use the existing link without checking which saved version it opens",
+          "Rename the visible project title while retaining the existing destination",
+          "Reuse the existing link because its label matches the intended project",
           "Verify and replace it with the intended saved version"
         ],
         "answer": 2,
@@ -4535,11 +4593,12 @@
         "previousItemId": "DEBUG-3",
         "supersedesItemIds": [
           "DEBUG-3",
-          "DEBUG-3.v20261118r2"
+          "DEBUG-3.v20261118r2",
+          "DEBUG-3.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5092,12 +5151,12 @@
         "support": "Ask someone to perform a task, such as finding a project. Observe without doing it for them. Record where they get stuck, revise one issue, and retest. Check links, images, headings, readability, and keyboard access."
       },
       "current": {
-        "id": "PORTFOLIO-0.v20261118r2",
+        "id": "PORTFOLIO-0.v20261127r2",
         "q": "What should define the required portfolio features?",
         "choices": [
-          "Features copied from a tutorial without checking the assignment",
+          "The feature list demonstrated by a tutorial",
           "The teacher’s requirements and rubric",
-          "Favorite features selected without checking the rubric"
+          "The student’s preferred features selected before reading the rubric"
         ],
         "answer": 1,
         "why": "Start from the actual assignment.",
@@ -5106,11 +5165,12 @@
         "support": "Ask someone to perform a task, such as finding a project. Observe without doing it for them. Record where they get stuck, revise one issue, and retest. Check links, images, headings, readability, and keyboard access.",
         "previousItemId": "PORTFOLIO-0",
         "supersedesItemIds": [
-          "PORTFOLIO-0"
+          "PORTFOLIO-0",
+          "PORTFOLIO-0.v20261118r2"
         ],
-        "contentVersion": "2026-11-18-r2"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Targets attractive but unaligned project scope.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5130,12 +5190,12 @@
         "support": null
       },
       "current": {
-        "id": "PORTFOLIO-1.v20261127r1",
+        "id": "PORTFOLIO-1.v20261127r2",
         "q": "Which test best checks whether navigation is understandable to a new user?",
         "choices": [
           "Ask someone to find a named project and observe",
           "Tell the tester every click in advance",
-          "Inspect the HTML destinations without observing a new user"
+          "Confirm that link destinations exist by inspecting HTML source"
         ],
         "answer": 0,
         "why": "Observe whether the site supports a real task.",
@@ -5145,11 +5205,12 @@
         "previousItemId": "PORTFOLIO-1",
         "supersedesItemIds": [
           "PORTFOLIO-1",
-          "PORTFOLIO-1.v20261118r2"
+          "PORTFOLIO-1.v20261118r2",
+          "PORTFOLIO-1.v20261127r1"
         ],
-        "contentVersion": "2026-11-27-r1"
+        "contentVersion": "2026-11-27-r2"
       },
-      "authorRationale": "Question-specific revision: test the misconception without a predictable absolute-word cue; preserve the keyed concept.",
+      "authorRationale": "Question-specific fourth-review revision: contrasts a genuine misconception or incomplete method using neutral wording; preserves the keyed answer.",
       "independentReview": "REQUIRED"
     },
     {
@@ -5770,7 +5831,7 @@
       "teaching": [
         {
           "step": 1,
-          "text": "I show · meet the idea. Pack for a Moon mission. Keep mass, gravitational weight, contact force, and falling motion separate. Mass. A measure of inertia, in kilograms.. Weight. Gravitational force: W  equals  mg, in newtons.. Free fall. Motion under gravity alone; this model ignores air resistance. Separate mass from force. Mass is measured in kilograms and describes inertia. Weight is the gravitational force on an object, measured in newtons: W  equals  mg. Changing location can change weight without changing mass. g  equals  9.8 meters per second squared. The 2 kilograms weight is 19.6 newtons; the 4 kilograms weight is 39.2 newtons. Both objects are ready to drop. Without air resistance, they will fall together. Mass stays the same on either world. Weight is gravitational force, W  equals  mg. The heavier object has more force and more mass, so F/m gives the same g. Arrows show weight; no support force acts during free fall "
+          "text": "I show · meet the idea. Pack for a Moon mission. Keep mass, gravitational weight, contact force, and falling motion separate. Mass. A measure of inertia, in kilograms.. Weight. Gravitational force: W  equals  mg, in newtons.. Free fall. Motion under gravity alone; this model ignores air resistance. Separate mass from force. Mass is measured in kilograms and describes inertia. Weight is the gravitational force on an object, measured in newtons: W  equals  mg. Changing location can change weight without changing mass. g  equals  9.8 meters per second squared. The 2 kilograms weight is 19.6 newtons; the 4 kilograms weight is 39.2 newtons. Both objects are ready to drop. Without air resistance, they will fall together. Mass stays the same on either world. Weight is gravitational force, W  equals  mg. The heavier object has more force and more mass, so force divided by mass gives the same g. Arrows show weight; no support force acts during free fall "
         },
         {
           "step": 2,
@@ -5886,7 +5947,7 @@
       "teaching": [
         {
           "step": 1,
-          "text": "I show · meet the idea. Investigate invisible pulls. Change mass or center separation while controlling the other factor. Attraction. Gravity pulls masses toward each other.. Center separation r. Distance between the objects’ centers, not the empty gap between their surfaces.. Inverse square. At fixed masses, force is proportional to 1/center distance squared in this model. Identify the two factors. Gravity depends on both masses and the distance between their centers. We model small objects or round, evenly layered objects. The relationship is F  equals  the gravitational constant times mass one times mass two, divided by center distance squared. Everyday objects attract each other weakly. Each force is about 2.6 billionths of a newton, which is tiny. The force is the same as the starting force. Both objects pull toward each other with equal force. Doubling one mass doubles force; doubling both multiplies it by four. Doubling center separation divides force by four. Force arrows are schematic; not to scale "
+          "text": "I show · meet the idea. Investigate invisible pulls. Change mass or center separation while controlling the other factor. Attraction. Gravity pulls masses toward each other.. Center separation r. Distance between the objects’ centers, not the empty gap between their surfaces.. Inverse square. At fixed masses, force is proportional to one divided by center distance squared in this model. Identify the two factors. Gravity depends on both masses and the distance between their centers. We model small objects or round, evenly layered objects. The relationship is F  equals  the gravitational constant times mass one times mass two, divided by center distance squared. Everyday objects attract each other weakly. Each force is about 2.6 billionths of a newton, which is tiny. The force is the same as the starting force. Both objects pull toward each other with equal force. Doubling one mass doubles force; doubling both multiplies it by four. Doubling center separation divides force by four. Force arrows are schematic; not to scale "
         },
         {
           "step": 2,
@@ -6047,12 +6108,12 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "LAB-2.v20261118r2",
+          "id": "LAB-2.v20261127r2",
           "previousItemId": "LAB-2",
           "prompt": "Your group forgot one measurement. What should you do?",
           "choices": [
             "Use nearby trials’ average and label it as the missing observation",
-            "Copy another group’s reading as if it were your own",
+            "Use another group’s reading and label it as your own measurement",
             "Ask how to recover or repeat it"
           ],
           "key": "Ask how to recover or repeat it",
@@ -6063,11 +6124,11 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "LAB-3.v20261127r1",
+          "id": "LAB-3.v20261127r2",
           "previousItemId": "LAB-3",
           "prompt": "Which evidence best supports a claim about an interval’s acceleration?",
           "choices": [
-            "An average speed and total trip time, without directions",
+            "Average speed multiplied by total trip time",
             "Its initial/final velocities and elapsed time",
             "The maximum velocity divided by the final clock reading"
           ],
@@ -6161,13 +6222,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "MAGNETS-2.v20261118r2",
+          "id": "MAGNETS-2.v20261127r2",
           "previousItemId": "MAGNETS-2",
           "prompt": "A magnet remains still beside a stationary coil with no changing field. Is there sustained induced current?",
           "choices": [
-            "Yes, because a field is present even without a change",
+            "Yes, because the presence of a magnetic field produces current",
             "No",
-            "Yes, if the coil has more turns while the field remains unchanged"
+            "Yes, because adding turns produces current in a steady magnetic field"
           ],
           "key": "No",
           "rubric": null,
@@ -6991,12 +7052,12 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "da-i.v20261118r2",
+          "id": "da-i.v20261127r2",
           "previousItemId": "da-i",
           "prompt": "A graph puts voltage on y and current on x. Which line represents the greatest resistance?",
           "choices": [
             "The flattest line",
-            "The line extending farthest right, regardless of slope",
+            "The line showing the greatest current at the same voltage",
             "The steepest line"
           ],
           "key": "The steepest line",
@@ -8239,13 +8300,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "s2.v20261118r2",
+          "id": "s2.v20261127r2",
           "previousItemId": "s2",
           "prompt": "For equal masses, high specific heat means a substance needs…",
           "choices": [
             "More energy for the same temperature change",
             "Less energy for the same temperature change",
-            "The same energy regardless of the material"
+            "Equal energy for equal temperature changes in different materials"
           ],
           "key": "More energy for the same temperature change",
           "rubric": null,
@@ -9720,13 +9781,13 @@
       ],
       "questions": [
         {
-          "id": "CONTEXT_DOMAIN-0.v20261127r1",
+          "id": "CONTEXT_DOMAIN-0.v20261127r2",
           "previousItemId": "CONTEXT_DOMAIN-0",
           "prompt": "V = 20 − 4t models draining from full to empty. What time domain fits?",
           "choices": [
             "0 ≤ t ≤ 20",
             "0 ≤ t ≤ 5",
-            "The real numbers without a time restriction"
+            "The real numbers, including negative times and times after the tank empties"
           ],
           "key": "0 ≤ t ≤ 5",
           "rubric": null,
@@ -9992,12 +10053,12 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "READ-2.v20261118r2",
+          "id": "READ-2.v20261127r2",
           "previousItemId": "READ-2",
           "prompt": "Which note best helps trace a hero’s journey?",
           "choices": [
-            "Events in order without noting the hero’s choices",
-            "A list of the hero’s traits without their consequences",
+            "A timeline listing when and where the events occurred",
+            "A list naming the hero’s traits and physical appearance",
             "Goal → obstacle → choice → consequence"
           ],
           "key": "Goal → obstacle → choice → consequence",
@@ -10012,13 +10073,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "READ-3.v20261118r2",
+          "id": "READ-3.v20261127r2",
           "previousItemId": "READ-3",
           "prompt": "A modern retelling differs from another version. Which evidence should you use for class?",
           "choices": [
             "Details from another version because the main plot is similar",
             "Details from the assigned version",
-            "A remembered movie scene without checking the assigned version"
+            "Details from the movie version remembered most clearly"
           ],
           "key": "Details from the assigned version",
           "rubric": null,
@@ -10472,11 +10533,11 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "ANNOTATE-2.v20261118r2",
+          "id": "ANNOTATE-2.v20261127r2",
           "previousItemId": "ANNOTATE-2",
           "prompt": "Why record the page with evidence?",
           "choices": [
-            "Because a page number proves an interpretation without reasoning",
+            "Because a page number establishes whether an interpretation is correct",
             "So the detail can be found and checked",
             "So later readers do not need to inspect the passage"
           ],
@@ -10490,13 +10551,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "ANNOTATE-3.v20261127r1",
+          "id": "ANNOTATE-3.v20261127r2",
           "previousItemId": "ANNOTATE-3",
           "prompt": "A later detail challenges your first interpretation. What should you do?",
           "choices": [
             "Revise or qualify it using both details",
             "Keep the first interpretation and set aside details that challenge it",
-            "Replace the first interpretation without comparing earlier evidence"
+            "Use the newer detail in place of the earlier evidence"
           ],
           "key": "Revise or qualify it using both details",
           "rubric": null,
@@ -10703,13 +10764,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "CHARACTER-1.v20261127r1",
+          "id": "CHARACTER-1.v20261127r2",
           "previousItemId": "CHARACTER-1",
           "prompt": "How are hubris and hamartia related?",
           "choices": [
             "Hubris means courage, while hamartia means caution",
             "Hubris can be a form of hamartia",
-            "An accidental slip demonstrates hubris even without pride"
+            "An accidental slip demonstrates hubris because it leads to failure"
           ],
           "key": "Hubris can be a form of hamartia",
           "rubric": null,
@@ -10719,13 +10780,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "CHARACTER-2",
-          "previousItemId": null,
+          "id": "CHARACTER-2.v20261127r2",
+          "previousItemId": "CHARACTER-2",
           "prompt": "What makes a character analysis stronger?",
           "choices": [
             "Connecting a choice to its motive and consequence",
             "Labeling the character as good or bad in one word",
-            "Listing several page numbers without any details"
+            "Listing page numbers rather than explaining what they show"
           ],
           "key": "Connecting a choice to its motive and consequence",
           "rubric": null,
@@ -11096,13 +11157,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "EVIDENCE-2.v20261118r2",
+          "id": "EVIDENCE-2.v20261127r2",
           "previousItemId": "EVIDENCE-2",
           "prompt": "You remember an event but not its exact words. What should you do?",
           "choices": [
-            "Quote remembered wording without checking its exact words",
+            "Put the remembered wording in quotation marks",
             "Check the passage or paraphrase it with its location",
-            "Use a summary without giving its location"
+            "Present a summary from memory as a direct quotation"
           ],
           "key": "Check the passage or paraphrase it with its location",
           "rubric": null,
@@ -11190,13 +11251,13 @@
       ],
       "questions": [
         {
-          "id": "PLAN-0.v20261118r2",
+          "id": "PLAN-0.v20261127r2",
           "previousItemId": "PLAN-0",
           "prompt": "Which plan is most useful?",
           "choices": [
             "A goal, controls, rules, and win/loss conditions",
-            "Controls and graphics without a goal or ending rule",
-            "A feature list without describing player actions"
+            "A description of the controls and graphic style",
+            "A list of features arranged by how impressive they look"
           ],
           "key": "A goal, controls, rules, and win/loss conditions",
           "rubric": null,
@@ -11225,13 +11286,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "PLAN-2.v20261127r1",
+          "id": "PLAN-2.v20261127r2",
           "previousItemId": "PLAN-2",
           "prompt": "A feature fails. What is a useful debugging step?",
           "choices": [
             "Change several blocks before retesting",
             "Compare expected and actual behavior",
-            "Check that blocks fit together without running the game"
+            "Judge the game by whether its blocks fit together in the editor"
           ],
           "key": "Compare expected and actual behavior",
           "rubric": null,
@@ -11245,13 +11306,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "PLAN-3.v20261118r2",
+          "id": "PLAN-3.v20261127r2",
           "previousItemId": "PLAN-3",
           "prompt": "What proves a school project is submitted?",
           "choices": [
             "The required link/file and school submission confirmation",
-            "A saved project link without checking school submission status",
-            "A simulator run without the required school upload"
+            "A saved project link in the browser’s bookmarks",
+            "A successful simulator run on the student’s device"
           ],
           "key": "The required link/file and school submission confirmation",
           "rubric": null,
@@ -11355,13 +11416,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "SPRITES-3.v20261118r2",
+          "id": "SPRITES-3.v20261127r2",
           "previousItemId": "SPRITES-3",
           "prompt": "Movement refers to the wrong sprite variable. What should you check?",
           "choices": [
             "The variable used by the movement block",
             "The image asset name rather than the variable reference",
-            "The sprite’s appearance without checking the movement target"
+            "Edit the sprite’s image rather than the variable reference"
           ],
           "key": "The variable used by the movement block",
           "rubric": null,
@@ -11412,13 +11473,13 @@
       ],
       "questions": [
         {
-          "id": "EVENTS-0.v20261127r1",
+          "id": "EVENTS-0.v20261127r2",
           "previousItemId": "EVENTS-0",
           "prompt": "Which code runs after each A-button press?",
           "choices": [
             "A B-button event handler",
             "An A-button event handler",
-            "The on start code, without an event handler"
+            "The on start code that initializes the game"
           ],
           "key": "An A-button event handler",
           "rubric": null,
@@ -11442,12 +11503,12 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "EVENTS-2.v20261127r1",
+          "id": "EVENTS-2.v20261127r2",
           "previousItemId": "EVENTS-2",
           "prompt": "Each overlap event changes score by 1. One long touch adds several points. Which explanation fits?",
           "choices": [
             "The on start block runs once for every frame of the overlap",
-            "A button-press handler runs when sprites touch without a button press",
+            "The button-press event is triggered by sprite contact",
             "The overlap event can repeat while touching"
           ],
           "key": "The overlap event can repeat while touching",
@@ -11460,13 +11521,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "EVENTS-3.v20261127r1",
+          "id": "EVENTS-3.v20261127r2",
           "previousItemId": "EVENTS-3",
           "prompt": "What should happen at countdown end?",
           "choices": [
-            "The countdown declares a win even without a game-over handler",
+            "Reaching zero implies a win even when no win rule was programmed",
             "The explicitly designed timer-end behavior",
-            "The countdown restarts the game even without a restart handler"
+            "Reaching zero starts a new round even when no restart rule was programmed"
           ],
           "key": "The explicitly designed timer-end behavior",
           "rubric": null,
@@ -11523,12 +11584,12 @@
       ],
       "questions": [
         {
-          "id": "DEBUG-0.v20261118r2",
+          "id": "DEBUG-0.v20261127r2",
           "previousItemId": "DEBUG-0",
           "prompt": "Which bug report is clearest?",
           "choices": [
-            "The score is wrong, without saying what action caused it",
-            "Pressing A looks strange, without expected or actual results",
+            "The score calculation is wrong",
+            "Pressing A makes the game look strange",
             "Pressing A once adds 10 points instead of 1"
           ],
           "key": "Pressing A once adds 10 points instead of 1",
@@ -11583,12 +11644,12 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "DEBUG-3.v20261127r1",
+          "id": "DEBUG-3.v20261127r2",
           "previousItemId": "DEBUG-3",
           "prompt": "A project link opens the wrong version. What should you do?",
           "choices": [
-            "Change the visible title without updating its link",
-            "Use the existing link without checking which saved version it opens",
+            "Rename the visible project title while retaining the existing destination",
+            "Reuse the existing link because its label matches the intended project",
             "Verify and replace it with the intended saved version"
           ],
           "key": "Verify and replace it with the intended saved version",
@@ -12090,13 +12151,13 @@
       ],
       "questions": [
         {
-          "id": "PORTFOLIO-0.v20261118r2",
+          "id": "PORTFOLIO-0.v20261127r2",
           "previousItemId": "PORTFOLIO-0",
           "prompt": "What should define the required portfolio features?",
           "choices": [
-            "Features copied from a tutorial without checking the assignment",
+            "The feature list demonstrated by a tutorial",
             "The teacher’s requirements and rubric",
-            "Favorite features selected without checking the rubric"
+            "The student’s preferred features selected before reading the rubric"
           ],
           "key": "The teacher’s requirements and rubric",
           "rubric": null,
@@ -12106,13 +12167,13 @@
           "reviewStatus": "REQUIRES_CONCEPT_AND_WORKED_EXAMPLE_CHECK"
         },
         {
-          "id": "PORTFOLIO-1.v20261127r1",
+          "id": "PORTFOLIO-1.v20261127r2",
           "previousItemId": "PORTFOLIO-1",
           "prompt": "Which test best checks whether navigation is understandable to a new user?",
           "choices": [
             "Ask someone to find a named project and observe",
             "Tell the tester every click in advance",
-            "Inspect the HTML destinations without observing a new user"
+            "Confirm that link destinations exist by inspecting HTML source"
           ],
           "key": "Ask someone to find a named project and observe",
           "rubric": null,

@@ -2,7 +2,7 @@ import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:asser
 for(const f of ['content.js','science-school.js','science-motion.js','school-coding.js','school-academics.js','question-revisions.js','academic-activities.js','learner-repair.js','visual-teaching.js','review-engine.js','school-homework.js'])vm.runInNewContext(read(f),c,{filename:f});
 const C=c.LEVEL_UP_CONTENT,R=c.LEVEL_UP_REPAIR,A=c.LEVEL_UP_ACADEMIC_ACTIVITIES,V=c.LEVEL_UP_VISUAL_TEACHING;
 // Count options, not raw word occurrences. Compare rates, since there are twice as many wrong options.
-const cue=/\b(only|always|never|forever|endless|every|all|nothing|must|automatically)\b/i;let correct=0,wrong=0,cn=0,wn=0;
+const cue=/\b(only|always|never|forever|endless|every|all|nothing|must|automatically|without|regardless|as if)\b/i;let correct=0,wrong=0,cn=0,wn=0;
 for(const l of [...C.science,...C.math,...C.ela,...C.coding])for(const q of l.checks)if(q.choices)q.choices.forEach((t,i)=>{if(i===q.answer){cn++;if(cue.test(t))correct++;}else{wn++;if(cue.test(t))wrong++;}});
 assert.equal(cn,239);assert.equal(wn,478);assert.equal(correct,3);assert.equal(wrong,6);assert(Math.abs(correct/cn-wrong/wn)<=1/wn);console.log({cueWords:cue.source,correct,correctOptions:cn,wrong,wrongOptions:wn});
 const sentences=C.ela.find(l=>l.id==='ELA.ODYSSEUS.SENTENCES').checks[0];assert(!sentences.q.includes(sentences.choices[sentences.answer]));assert(sentences.id.endsWith('v20261127r1'));
@@ -19,4 +19,4 @@ const legacyReview=c.LEVEL_UP_REVIEW_ENGINE.generateReview('SCI.MOTION.WEIGHT','
 assert(R.today({lessonState:{},schoolHomework:{days:{},tasks:[{id:'other',title:'Different saved work',status:'WORKING'}]}}).includes('>1. Open DLD #2'));
 assert(html.includes('<button type="button" class="btn primary"'));assert.equal(R.spokenText('slope m = 2'),'slope m  equals  2');
 // A balanced total must not conceal a different cue word predicting correctness.
-for(const word of ['only','always','never','forever','endless','every','all','nothing','must','automatically']){const re=new RegExp('\\b'+word+'\\b','i');let good=0,bad=0;for(const l of [...C.science,...C.math,...C.ela,...C.coding])for(const q of l.checks)if(q.choices)q.choices.forEach((t,i)=>{if(re.test(t)){if(i===q.answer)good++;else bad++;}});assert(Math.abs(good/cn-bad/wn)<=1/wn,word+' must not become an answer cue');}
+for(const word of ['only','always','never','forever','endless','every','all','nothing','must','automatically','without','regardless','as if']){const re=new RegExp('\\b'+word+'\\b','i');let good=0,bad=0;for(const l of [...C.science,...C.math,...C.ela,...C.coding])for(const q of l.checks)if(q.choices)q.choices.forEach((t,i)=>{if(re.test(t)){if(i===q.answer)good++;else bad++;}});assert(Math.abs(good/cn-bad/wn)<=1/wn,word+' must not become an answer cue');}

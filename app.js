@@ -343,6 +343,9 @@
       const teachAccess=document.getElementById("teachAccess");
       draft.sayBack=document.getElementById("sayBack")?.value??"";
       const academic=document.getElementById("academicResponse");if(academic)draft.academicResponse=academic.value;
+      const explanation=document.getElementById("academicExplanation"),activity=window.LEVEL_UP_ACADEMIC_ACTIVITIES?.config(current.lesson,session);
+      if(explanation&&activity){const raw=explanation.value.slice(0,2000);draft.academicExplanation=raw;draft.academicExplanationActivityId=activity.id;session.academicExplanations={...(session.academicExplanations||{}),[activity.id]:{rawResponse:raw,activityId:activity.id,assistance_level:"GUIDED",requires_review:true,masteryEvidence:false}};}
+
       const code=document.getElementById("teachingCode");
       if(code){draft.teachingCode=code.value;draft.teachIndex=session.teachIndex||0;}
       draft.access_condition=validAccessCondition(teachAccess?.value??session.teach_access_condition);
@@ -373,6 +376,9 @@
     if(d.phase!==current.session.phase || d.itemIndex!==current.session.itemIndex)return;
     if(current.session.phase==="TEACH"){
       const academic=document.getElementById("academicResponse");if(academic&&typeof d.academicResponse==="string")academic.value=d.academicResponse;
+      const explanation=document.getElementById("academicExplanation"),activity=window.LEVEL_UP_ACADEMIC_ACTIVITIES?.config(current.lesson,current.session);
+      if(explanation&&activity&&d.academicExplanationActivityId===activity.id&&typeof d.academicExplanation==="string")explanation.value=d.academicExplanation;
+
       const sayBack=document.getElementById("sayBack");if(sayBack)sayBack.value=d.sayBack??"";
       const code=document.getElementById("teachingCode");if(code&&d.teachIndex===(current.session.teachIndex||0)&&typeof d.teachingCode==="string")code.value=d.teachingCode;
       const access=document.getElementById("teachAccess");if(access){access.value=d.access_condition??"";access.dataset.accessConditionSource=d.access_condition_source||"UNRECORDED"}
@@ -388,7 +394,7 @@
 
   function bindDraftAutosave(){
     if(!current)return;
-    const selectors=["#academicResponse","#selfReportNoHelp","#teachingCode","#sayBack","#teachAccess","#freeAnswer","#itemAccessCondition","#itemAssistanceLevel","input[name=answer]","input[name=confidence]"];
+    const selectors=["#academicExplanation","#academicResponse","#selfReportNoHelp","#teachingCode","#sayBack","#teachAccess","#freeAnswer","#itemAccessCondition","#itemAssistanceLevel","input[name=answer]","input[name=confidence]"];
     document.querySelectorAll(selectors.join(",")).forEach(el=>{
       const isTyping=el.tagName==="INPUT" && el.type==="text" || el.tagName==="TEXTAREA";
       const event=isTyping?"input":"change";
