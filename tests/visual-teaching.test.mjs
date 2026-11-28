@@ -35,6 +35,12 @@ assert.throws(()=>V.reduce(path,0,s,'r1',0));assert.throws(()=>V.reduce(path,0,s
 const velocity=C.science.find(l=>l.id==='SCI.MOTION.VELOCITY_GRAPH');let vel=V.reduce(velocity,2,V.initial(velocity),'pattern','negative');assert.equal(V.results('velocityGraph',vel).acceleration,-2);assert.match(V.render(velocity,{teachIndex:2,teachingLab:{steps:{2:vel}}}),/−?2|\-2/);
 const base=V.initial('SCI.MOTION.GRAVITY');const g=V.results('gravity',base);assert.equal(V.results('gravity',{...base,r:8}).force,g.force/4);assert.equal(V.results('gravity',{...base,m1:50,m2:50}).force,g.force*4);
 for(const mass of [1,3,6])for(const right of [0,10,24])for(const left of [0,4,24]){const r=V.results('forces',{mass,right,left});assert.equal(r.acceleration,(right-left)/mass);}
+const garage=ctx.LEVEL_UP_CONTENT.science.find(lesson=>lesson.id==='SCI.MOTION.FORCES');
+const garageReadout=(right,left)=>V.render(garage,{teachIndex:2,teachingLab:{steps:{2:{mass:3,right,left}}}});
+assert.match(garageReadout(10,4),/At 3 kg, acceleration = 2 m\/s² right\. At 6 kg under the same horizontal pushes, acceleration = 1 m\/s² right/);
+assert.match(garageReadout(4,10),/At 3 kg, acceleration = 2 m\/s² left\. At 6 kg under the same horizontal pushes, acceleration = 1 m\/s² left/);
+assert.match(garageReadout(4,4),/At 3 kg, acceleration = 0 m\/s²\. At 6 kg under the same horizontal pushes, acceleration = 0 m\/s²/);
+
 for(const friction of [false,true])for(const rampStep of [0,1,2]){const r=V.results('mechanical',{friction,rampStep});assert(Math.abs(r.pe+r.ke+r.thermal-98)<1e-10);assert(r.ke>=0&&r.thermal>=0);}
 for(const finalTemp of [10,20,35,70])for(const sampleMass of [10,20,50]){const r=V.results('calorimetry',{finalTemp,initialTemp:20,sampleMass,specificHeat:4});assert.equal(r.Q,sampleMass*4*(finalTemp-20));}
 for(const frequency of [1,2,3,4]){const r=V.results('wave',{frequency});assert.equal(r.wavelength*frequency,12);}

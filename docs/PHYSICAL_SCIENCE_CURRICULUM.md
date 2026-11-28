@@ -107,3 +107,19 @@ Future Science Track A must:
 8. Add curriculum-level Parent View progress by performance dimension
 
 No existing Michael evidence should be reset during these additions.
+
+## Teaching and learning plan for Motion & Forces
+
+Use the observed class sequence to guide the original, reusable lesson catalog. The class used distance and velocity graphs, a wind-up toy investigation, force diagrams, free fall, and Newton's laws. The standards spine above remains the Grade 8 curriculum. Course-specific equation depth and lab directions belong with the school extension.
+
+| Order | Teach and model | Independent performance |
+| --- | --- | --- |
+| 1. Motion quantities and graphs | Show the same trip as a route, table, distance or position plot, and velocity plot. Model axes, interval length and direction before introducing rate calculations. | Label a new graph, work out the slope over an interval and explain what it represents with units. |
+| 2. Racing Garage | Select one object, label its forces, find signed net force, and compare two masses under the same pushes. Change the push separately. Contrast constant velocity with acceleration. Teach third-law pairs across two objects. | Draw a force diagram for a supply sled, find both accelerations and explain the controlled comparison. Use later review for fresh force and acceleration contexts. |
+| 3. Mass, weight, free fall and gravity | Keep mass fixed while changing local gravity. Compare weights and fall accelerations. Explore mass and center separation one factor at a time. | Explain why two different masses in the same ideal free fall share an acceleration and defend a prediction from a new model. |
+| 4. Lab evidence | Model repeat trials, axes and units, mean, elapsed time, claim, evidence and limitation. | Use an unfamiliar dataset to show a calculation and connect a claim to specific values. Classroom lab work uses the learner's own observations. |
+| 5. Cumulative review | Retrieve energy transformations, circuits and generator induction, then waves and boundary behavior. Keep matter on the permanent course map. Check local scope before prioritizing machines and work. | Identify the relationship that applies in a different situation, explain the decision, and revisit the skill after a delay. |
+
+Use I Show, We Try and independent application within the existing lesson. If placement is unclear, use the existing Science Gap checks with a fresh, uncoached task before instruction and keep the supported response separate. Existing instruction and practice records retain their evidence status. Record the support and task type in the learner profile. Video quiz scores and interactive model changes support instruction planning. Independent explanation, unfamiliar application and delayed retention are separate evidence.
+
+Keep class-specific assignment links and records in the schoolwork workflow. Reusable workshop content uses fictional contexts and original numbers. Local videos, student scores, names, and assignment records are excluded from the new lesson content. Version changed assessment items so earlier answers retain their original meaning.
