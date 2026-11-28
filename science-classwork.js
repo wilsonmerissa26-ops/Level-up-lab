@@ -34,10 +34,12 @@
     id:second,title:'Newton’s Second Law: Find Force or Mass',schoolTag:'Motion & Forces',stagedTeach:true,
     targetIds:['SCI.S8P3C.FORCE_MASS_ACCELERATION_EVIDENCE'],
     teach:[
-      ['Name the quantities','Net force is the combined force on one object, in newtons (N). Mass is measured in kilograms (kg). Acceleration is the change in velocity per second, in m/s². In F = ma, F means net force.'],
-      ['I show · find force','A 20,000 kg truck accelerates east at 4 m/s². Multiply F = 20,000 × 4 to get 80,000 N east.'],
-      ['We try · find mass','Divide both sides of F = ma by a. A truck with 120,000 N of net force and 6 m/s² of acceleration has mass 120,000 ÷ 6 = 20,000 kg.'],
-      ['You explain · choose the operation','If force is missing, multiply m × a. If mass is missing, divide F ÷ a using a nonzero acceleration. Force and acceleration point in the same direction. Mass is a positive quantity.']
+      ['Name the quantities','In F = ma, F means net force.'],
+      ['Find force','Multiply mass by acceleration.'],
+      ['Find mass','Divide both sides by acceleration.'],
+      ['Bigger numbers · force','Choose the missing quantity.'],
+      ['Bigger numbers · mass','Choose what to divide by.'],
+      ['Choose the operation','Identify the unknown. Then choose the operation.']
     ],
     checks:[
       example('NEWTON2-F-guided-v1','A 4 kg buggy accelerates at 3 m/s². Enter the magnitude of net force in newtons.','12','F = 4 × 3 = 12 N.','GUIDED_PRACTICE'),
@@ -108,11 +110,20 @@
   }
   function diagram(id,index){
     if(id===second){
-      const findMass=index===2;
-      return `<figure class="motion-figure"><svg width="560" height="180" viewBox="0 0 560 180" role="img" aria-label="${findMass?'The truck has unknown mass. Net force is 120,000 newtons east and acceleration is 6 meters per second squared east.':'The truck has a mass of 20,000 kilograms. Acceleration is 4 meters per second squared east.'}"><rect x="75" y="70" width="205" height="62" rx="8" fill="#0e7490"/><path d="M280 92h42l25 22v18h-67Z" fill="#0e7490"/><circle cx="116" cy="139" r="13" fill="#475569"/><circle cx="307" cy="139" r="13" fill="#475569"/><text x="178" y="108" fill="white" text-anchor="middle">${findMass?'Mass ?':'20,000 kg'}</text><g fill="none" stroke="currentColor" stroke-width="4"><path d="M350 107h155m-15-10l15 10-15 10"/><path d="M345 53h155m-15-10l15 10-15 10"/></g><g fill="currentColor" text-anchor="middle"><text x="420" y="34">${findMass?'a = 6 m/s²':'a = 4 m/s²'}</text><text x="425" y="89">${findMass?'F = 120,000 N':'Net force ?'}</text></g></svg></figure>`;
+      const findMass=index===2||index===4;
+      const big=index>=3;
+      return `<figure class="motion-figure"><svg width="560" height="180" viewBox="0 0 560 180" role="img" aria-label="${!big?(findMass?'Unknown mass, 24 newtons east and 3 meters per second squared east.':'5 kilograms and 2 meters per second squared east.'):findMass?'The truck has unknown mass. Net force is 120,000 newtons east and acceleration is 6 meters per second squared east.':'The truck has a mass of 20,000 kilograms. Acceleration is 4 meters per second squared east.'}"><rect x="75" y="70" width="205" height="62" rx="8" fill="#0e7490"/><path d="M280 92h42l25 22v18h-67Z" fill="#0e7490"/><circle cx="116" cy="139" r="13" fill="#475569"/><circle cx="307" cy="139" r="13" fill="#475569"/><text x="178" y="108" fill="white" text-anchor="middle">${findMass?'Mass ?':big?'20,000 kg':'5 kg'}</text><g fill="none" stroke="currentColor" stroke-width="4"><path d="M350 107h155m-15-10l15 10-15 10"/><path d="M345 53h155m-15-10l15 10-15 10"/></g><g fill="currentColor" text-anchor="middle"><text x="420" y="34">${findMass?big?'a = 6 m/s²':'a = 3 m/s²':big?'a = 4 m/s²':'a = 2 m/s²'}</text><text x="425" y="89">${findMass?big?'F = 120,000 N':'F = 24 N':'Net force ?'}</text></g></svg></figure>`;
     }
     if(id===third)return '<figure class="motion-figure"><svg viewBox="0 0 450 120" role="img" aria-label="The wall pushes the skater left. The skater pushes the wall right. The arrows have equal lengths and act on different objects."><g fill="currentColor" text-anchor="middle"><text x="110" y="95">Skater</text><text x="340" y="95">Wall</text></g><path d="M150 50H60m16-12L60 50l16 12M300 50h90m-16-12l16 12-16 12" stroke="currentColor" fill="none" stroke-width="5"/></svg><figcaption>Equal-length arrows. The receiving object is named below each arrow.</figcaption></figure>';
     return '';
   }
-  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram};
+  const results=['Net force (N) · Mass (kg) · Acceleration (m/s²)',
+    'F = 5 × 2 = 10 N east','F ÷ a = m. 24 ÷ 3 = 8 kg. Check: 8 × 3 = 24 N.',
+    'F = 20,000 × 4 = 80,000 N','120,000 ÷ 6 = 20,000 kg. Check: 20,000 × 6 = 120,000 N.',
+    'Find force: multiply m × a. Find mass: divide F ÷ a.'];
+  function secondLawScreen(index,revealed){
+    const picture=index>0&&index<5?diagram(second,index):'';
+    return picture+(revealed||index===0||index===5?`<p class="model-result">${results[index]}</p>`:'');
+  }
+  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram,secondLawScreen};
 })();

@@ -348,13 +348,14 @@
   const compare=index===2, revealed=s.revealed>1, balanced=net===0;
   const x=compare?160:320;
   const vertical=arrow(x,105,x,48)+text(x+13,55,'Normal',18)+arrow(x,163,x,220)+text(x+13,218,'Weight',18);
-  const picture=cart(x,s.mass)+(compare?cart(480,s.mass*2):vertical);
+  const pair=(cx,length)=>arrow(cx,105,cx,105-length)+text(cx+10,98-length,'Normal',15)+arrow(cx,163,cx,163+length)+text(cx+10,171+length,'Weight',15);
+  const picture=cart(x,s.mass)+(compare?pair(x,27)+cart(480,s.mass*2)+pair(480,54):vertical);
   const direction=net<0?' left':net>0?' right':'';
   const result=compare&&revealed?`At ${s.mass} kg, acceleration = ${f(Math.abs(net/s.mass))} m/s²${direction}. At ${s.mass*2} kg under the same horizontal pushes, acceleration = ${f(Math.abs(net/(s.mass*2)))} m/s²${direction}.`:'';
   const displayed=compare&&revealed?`Acceleration: ${signed(net/s.mass)} and ${signed(net/(s.mass*2))} m/s²`:'';
   const prompt=['Choose the cart as your object. Each arrow shows a force on it.','Right is positive. Add the rightward and leftward pushes.','Which cart accelerates more under the same pushes? Make a prediction before you compare.','The cart is already rolling. Make the opposing pushes equal.'][index];
-  const outcome=index===1&&revealed?`+${s.right} − ${s.left} = ${signed(net)} N`:displayed||(index===3&&balanced?'0 N net force. The cart keeps rolling at constant velocity.':'');
-  const controls=index===1&&!revealed?button('Show net force','reveal',null):compare&&!revealed?button('Compare accelerations','reveal',null):index===3&&!balanced?button('Balance the pushes','left',s.right):'';
+  const outcome=index===1&&revealed?`+${s.right} − ${s.left} = ${signed(net)} N`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration · +4 m/s velocity before and after.':'');
+  const controls=index===1&&!revealed?button('Show net force','reveal',null):compare&&!revealed?button('Predict 3 kg','reveal',null)+button('Predict 6 kg','reveal',null):index===3&&!balanced?button('Balance the pushes','left',s.right):'';
   return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p><svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${outcome?note(outcome):''}${controls}</section>`;
  }
  function render(lesson,session){const c=config(lesson);if(!c)return '';const index=Math.min(session.teachIndex||0,3),s=modelFor(lesson,session);
