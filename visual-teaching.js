@@ -343,6 +343,61 @@
   return {picture:svg('Star collector game: score '+s.score+', target '+s.goal+'.',b),summary:`Event trace: ${s.trace.join(' → ')}. On collect: ${s.rule==='add'?'change score by 1':'set score to 1'}. ${s.score>=s.goal?'The goal condition is true.':'The goal condition is not yet true.'}`,controls:button('★ Collect a star','collect',null)+button('Restart game','restart',null)+choice('Choose the event rule','rule',[['add','Change score by 1'],['set','Set score to 1']],s)+slider('Goal score','goal',s,3,8,1),explanation:'Setup sets score to zero once. The collection handler runs each time the event happens. “Change by 1” uses the previous value; “set to 1” overwrites it. Real sprite overlap events may repeat while touching—remove or separate the collectible to prevent duplicate scoring.'};
  }
  function view(c,s){if(c.family==='circuit')return circuitView(s,c);if(['positionGraph','velocityGraph'].includes(c.family))return graphView(c.family,s);if(['trip','acceleration','forces','weight','gravity','magnet'].includes(c.family))return motionView(c.family,s);if(['energy','mechanical','heatTransfer','particles','calorimetry'].includes(c.family))return energyView(c.family,s);if(['codeGame','sprite','web'].includes(c.family))return codingView(c.family,s);return waveView(c.family,s);}
+ function cartRace(lightMass=3,netForce=9,afterRun=""){
+  return `<section class="cart-race" data-light-mass="${lightMass}" data-net-force="${netForce}" aria-label="Cart motion experiment">
+   <h3>Same net force. Different loads.</h3>
+   <p>Both carts start at rest. Each gets ${f(Math.abs(netForce))} N${netForce<0?' to the left':netForce>0?' to the right':''}.</p>
+   <p>Time <output data-race-time>0 s</output></p>
+   ${[lightMass,lightMass*2].map(mass=>`<div class="race-lane">
+     <div>${mass} kg <output data-race-speed>0 m/s</output></div>
+     <div class="race-track"><span class="race-cart" aria-hidden="true"></span></div>
+   </div>`).join('')}
+   <div class="row"><button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Run both carts</button>
+   <button type="button" class="btn" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,true)">Step one second</button></div>
+   <p data-race-meaning aria-live="polite"></p>
+   ${afterRun?`<div data-race-after hidden>${afterRun}</div>`:""}
+   </section>`;
+ }
+ const raceRuns=new WeakMap();
+ function runCartRace(button,step=false){
+  const panel=button.closest('.cart-race');
+  const previous=raceRuns.get(panel);
+  if(previous?.frame)cancelAnimationFrame(previous.frame);
+  const lastTick=Math.floor(previous?.time||0);
+  const run={time:step?(lastTick%4)+1:0};
+  raceRuns.set(panel,run);
+  const acceleration=Number(panel.dataset.netForce)/Number(panel.dataset.lightMass);
+  const carts=panel.querySelectorAll('.race-cart');
+  const speeds=panel.querySelectorAll('[data-race-speed]');
+  const clock=panel.querySelector('[data-race-time]');
+  const meaning=panel.querySelector('[data-race-meaning]');
+  const draw=(seconds,announce=false)=>{
+   run.time=seconds;
+   const tick=Math.floor(seconds);
+   clock.textContent=tick+' s';
+   carts.forEach((cart,index)=>{
+    const a=acceleration/(index+1);
+    const distanceFraction=(seconds/4)**2/(index+1);
+    cart.style.left=(a<0?88*(1-distanceFraction):a>0?88*distanceFraction:0)+'%';
+    speeds[index].textContent=f(a*tick)+' m/s';
+   });
+   const after=panel.querySelector('[data-race-after]');
+   if(tick===4&&after)after.hidden=false;
+   if(announce)meaning.textContent='At '+tick+' s: '+speeds[0].textContent+' and '+speeds[1].textContent+'. '+(acceleration===0?'Neither cart changes velocity.':f(acceleration)+' m/s² means the lighter cart’s velocity changes by '+f(acceleration)+' m/s every second.');
+  };
+  meaning.textContent='';
+  if(step){draw(run.time,true);return;}
+  draw(0);
+  const start=performance.now();
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const animate=now=>{
+   if(!panel.isConnected)return;
+   const seconds=Math.min(4,(now-start)/1000);
+   draw(reduced?Math.floor(seconds):seconds,seconds===4);
+   if(seconds<4)run.frame=requestAnimationFrame(animate);
+  };
+  run.frame=requestAnimationFrame(animate);
+ }
  function garageScreen(index,s){
   const net=s.right-s.left, signed=n=>n>0?'+'+f(n):f(n);
   const cart=(x,m)=>`<rect x="${x-45}" y="105" width="90" height="58" rx="10" fill="#9bd5dc" stroke="#334155" stroke-width="3"/>`+
@@ -367,7 +422,7 @@
   const detail=index===0?'Gravity pulls down (weight). The floor pushes up (normal force). Those two balance, so we can focus on the sideways pushes.':index===1?`Start with the ${s.right} N rightward push. Subtract the ${s.left} N leftward push. A negative answer points left. A positive answer points right.`:index===2?'Both carts get the same pushes. Predict which cart’s speed will change more quickly.':balanced?'':'This cart is already moving right at 4 m/s. Make the pushes equal to see what happens.';
   const outcome=index===1?`+${s.right} − ${s.left} = ${signed(net)} N. ${net===0?'The pushes balance.':`The net force points${direction}.`}`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration. The cart keeps rolling right at 4 m/s.':'');
   const controls=compare&&!revealed?button('Choose '+s.mass+' kg cart','predictLoad',s.mass)+button('Choose '+s.mass*2+' kg cart','predictLoad',s.mass*2):index===3&&!balanced?button('Make both pushes '+s.right+' N','left',s.right):'';
-  return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p>${detail?`<p>${e(detail)}</p>`:''}<svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${compare&&s.loadPrediction!=null?'<p>You predicted '+s.loadPrediction+' kg.</p>':''}${outcome?note(outcome):''}${controls}</section>`;
+  return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p>${detail?`<p>${e(detail)}</p>`:''}<svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${compare&&s.loadPrediction!=null?'<p>You predicted '+s.loadPrediction+' kg.</p>':''}${outcome?note(outcome):''}${compare&&revealed?cartRace(s.mass,net):''}${controls}</section>`;
  }
  function render(lesson,session){const c=config(lesson);if(!c)return '';const index=Math.min(session.teachIndex||0,3),s=modelFor(lesson,session);
   if(c.family==='forces')return garageScreen(index,s);
@@ -381,5 +436,5 @@
  }const v=view(c,s||initial(lesson,index));const text=[stages[index],c.mission,c.goal,index===0?c.terms.map(x=>x.join('. ')).join('. '):'',index===1?c.steps.slice(0,s?.revealed||1).join(' '):'',index===2?c.tryIt:'',index===3?c.transfer:'',window.LEVEL_UP_REPAIR?.narration(lesson,index,originalTeaching[lesson.id])||'',v.summary,window.LEVEL_UP_PROGRESSION?.describe(lesson,index,s)||'',index===0?v.explanation:''].filter(Boolean).map(x=>String(x).trim().replace(/[.!?]+$/,'')).join('. ');return window.LEVEL_UP_REPAIR?.spokenText(text)||text;}
  // Give earlier compact science lessons the same four-part teaching sequence.
  for(const lesson of C.science||[]){const c=config(lesson);if(c&&!lesson.stagedTeach){lesson.teach=stages.map((stage,i)=>[stage,[c.goal,c.steps.join(' '),c.tryIt,c.transfer][i]]);lesson.stagedTeach=true;}}
- window.LEVEL_UP_VISUAL_TEACHING={version:1,originalTeaching,configs,config,supported,initial,modelFor,reduce,results,render,readText,previewDocument};
+ window.LEVEL_UP_VISUAL_TEACHING={version:1,originalTeaching,configs,config,supported,initial,modelFor,reduce,results,render,readText,previewDocument,cartRace,runCartRace};
 })();
