@@ -703,5 +703,6 @@ footer{margin:22px 0;color:#8496ad;font-size:12px;text-align:center}
 .race-cart{position:absolute;bottom:5px;left:0;width:11%;max-width:58px;height:19px;border-radius:5px;background:#56d5ea}
 .race-lane:nth-of-type(2) .race-cart{background:#f5ba66;box-shadow:inset 0 6px #ab7231}
 .race-cart::after{content:"";position:absolute;bottom:-4px;left:15%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:13px 0 #fff}
+.cart-race[data-experiment="load"] .race-lane:nth-of-type(2) .race-cart::before{content:"";position:absolute;width:12px;height:9px;left:12px;top:-8px;border:1px solid #713f12;border-radius:2px;background:#fbbf24}
 .cart-race button{min-height:44px}
 .cart-race [data-race-meaning]:not(:empty){margin-top:8px}
