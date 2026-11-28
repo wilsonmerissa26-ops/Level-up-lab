@@ -123,3 +123,15 @@ Use the observed class sequence to guide the original, reusable lesson catalog. 
 Use I Show, We Try and independent application within the existing lesson. If placement is unclear, use the existing Science Gap checks with a fresh, uncoached task before instruction and keep the supported response separate. Existing instruction and practice records retain their evidence status. Record the support and task type in the learner profile. Video quiz scores and interactive model changes support instruction planning. Independent explanation, unfamiliar application and delayed retention are separate evidence.
 
 Keep class-specific assignment links and records in the schoolwork workflow. Reusable workshop content uses fictional contexts and original numbers. Local videos, student scores, names, and assignment records are excluded from the new lesson content. Version changed assessment items so earlier answers retain their original meaning.
+
+### Current schoolwork priority
+
+| Priority | Platform lesson | Classroom application |
+| --- | --- | --- |
+| 1 | Newton’s second law. Identify the unknown, show why F = m × a and m = F ÷ a, and practice three of each with different values. | Week 15 Day 9 worksheet |
+| 2 | Racing Garage force diagrams. Identify one object, show direction and relative force using arrows, combine opposing forces, then describe zero net force on a moving object. | Week 15 Day 8 force-diagram work |
+| 3 | Newton’s third law. Label the two interacting objects and draw equal, opposite forces on their respective objects. | Week 15 Day 10 worksheet |
+| 4 | Motion quantities, both motion graphs and lab reasoning. Compare slope meanings, elapsed intervals and evidence from actual trials. | Week 14 graph work and Week 15 acceleration/free-fall lab |
+| 5 | Generator recovery. The existing induction workshop leads to the teacher’s DLD #2 notes and virtual lab. The approved Blackout Generator Parts A and B specification is needed to build those two parts as agreed. | Digital Learning Day #2 |
+
+The start-of-lesson check samples the skills without examples or hints. Correct, self-reported unassisted answers can route to schoolwork. Teaching remains available from the check and its result. When the force calculation is correct and the mass calculation is incorrect, open at the rearrangement. Placement responses are saved separately from lesson practice and do not change formal Track A mastery. Existing reviews remain available. Work and machines and additional waves, Ohm’s law and circuits work are on hold pending scope confirmation. Existing circuits teaching covers paths, voltage/current/resistance, rearrangement, and series/parallel circuits.

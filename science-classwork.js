@@ -1,0 +1,98 @@
+// Original workshop content and informal placement prompts for current Physical Science.
+(() => {
+  const C=window.LEVEL_UP_CONTENT;
+  const second='SCI.MOTION.NEWTON_2', third='SCI.MOTION.NEWTON_3';
+  const classRoot='https://classroom.google.com/c/ODY4MDAzODQwNDg4/a/';
+  const assignment=(title,id,task)=>({title,url:classRoot+id+'/details',task});
+  const graph=assignment('Week 14 Day 3 · Wind-up toy graph investigation','ODk4ODk4MzU5MTc5','Use your actual lab data. Label both axes with units, compare the slopes, and show your acceleration calculation.');
+  const activities={
+    [second]:{
+      assignment:assignment('Week 15 Day 9 · Newton’s Second Law worksheet','ODI2OTE2NDEyNzY3','Open the worksheet. For each problem, circle the unknown. Show the rearranged equation, substitution and units.'),
+      prompts:[['A 7 kg robot accelerates at 3 m/s² east. Enter its net force in newtons.','21'],['A cart accelerates at 4 m/s² under 36 N of net force. Enter its mass in kilograms.','9']]
+    },
+    'SCI.MOTION.FORCES':{
+      assignment:assignment('Week 15 Day 8 · Force diagrams','OTAwMjM2MjE3NDM3','On the class worksheet, choose one object, label each force arrow, then show the net force and what it means for motion.'),
+      prompts:[['Right is positive. A cart has 9 N right and 14 N left. Enter its signed horizontal net force in newtons.','-5'],['A cart already moves at a steady 4 m/s on a straight track. Enter its net force in newtons.','0'],['Which force acts downward on the cart: weight or normal force?','weight']]
+    },
+    [third]:{
+      assignment:assignment('Week 15 Day 10 · Newton’s Third Law worksheet','OTAwNzA3NDIzNzcy','On your worksheet, label both objects in every interaction. Write who pushes whom and mark both force directions.'),
+      prompts:[['A skater pushes a wall with 17 N. Enter the magnitude of the wall’s push on the skater in newtons.','17'],['Object A pulls object B. Which object feels the matching force from B? Type A or B.','a'],['A sled pushes a hand left. Which way does the hand push the sled? Type left or right.','right']]
+    },
+    'SCI.MOTION.POSITION_GRAPH':{assignment:graph,prompts:[['On a cumulative distance–time graph, distance changes from 3 m at 2 s to 15 m at 6 s. Enter speed in m/s.','3'],['The graph is flat from 6 s to 9 s. Enter the distance traveled during those three seconds in meters.','0']]},
+    'SCI.MOTION.VELOCITY_GRAPH':{assignment:graph,prompts:[['A velocity–time graph rises from 2 m/s at 5 s to 14 m/s at 8 s. Enter acceleration in m/s².','4'],['The line stays flat at 6 m/s. Enter acceleration in m/s².','0']]},
+    'SCI.MOTION.DISTANCE':{assignment:graph,prompts:[['Walk 10 m east and 4 m west. Enter the total distance in meters.','14'],['For the same trip, east is positive. Enter the signed displacement in meters.','6']]},
+    'SCI.MOTION.ACCELERATION':{assignment:graph,prompts:[['A cart goes from +12 m/s at 3 s to +4 m/s at 7 s. Enter its signed acceleration in m/s².','-2'],['Another cart moves at constant velocity. Enter its acceleration in m/s².','0']]},
+    'SCI.MOTION.LAB':{assignment:graph,additionalAssignment:assignment('Week 15 Day 6 · Acceleration and Free Fall Lab','ODk5Nzg1NTExMDg2','Check the lab itself and use your own measurements for the calculation and explanation.'),prompts:[['Three trials measure 12, 15 and 21 cm at the same time. Enter the mean in centimeters.','16'],['Enter the elapsed time in seconds between a 12-second reading and a 19-second reading.','7']]},
+    'SCI.MOTION.MAGNETS':{
+      assignment:assignment('DLD #2 · Electricity & Magnetism','ODk3MjEyMjg0MzU3','Open the teacher’s notes and Generators Virtual Lab. Record your actual observations and check the submission status.'),
+      prompts:[['A steady magnet stays still beside a stationary coil. Enter the induced voltage in volts in this ideal setup.','0'],['Which device changes mechanical energy into electrical energy: motor or generator?','generator']]
+    }
+  };
+  const example=(id,q,free,why,stage)=>({id,q,free,why,stage,performanceMode:'CALCULATION_APPLICATION'});
+  const explanation=(id,q,rubric)=>({id,q,rubric,why:rubric.join(' '),stage:'GENERALIZE',performanceMode:'EXPLANATION'});
+  C.science.push({
+    id:second,title:'Newton’s Second Law: Find Force or Mass',schoolTag:'Motion & Forces',stagedTeach:true,
+    targetIds:['SCI.S8P3C.FORCE_MASS_ACCELERATION_EVIDENCE'],
+    teach:[
+      ['Name the quantities','Net force is the combined force on one object, in newtons (N). Mass is measured in kilograms (kg). Acceleration is the change in velocity per second, in m/s². In F = ma, F means net force.'],
+      ['I show · find force','A 5 kg cart accelerates at 2 m/s² east. The unknown is net force. Multiply mass by acceleration: F = 5 × 2 = 10 N east.'],
+      ['We try · find mass','An unknown cart accelerates at 3 m/s² east under 24 N east. Start with F = ma. Divide both sides by a: F ÷ a = m. Here, 24 ÷ 3 = 8 kg. Multiply 8 × 3 to check the answer.'],
+      ['You explain · choose the operation','If force is missing, multiply m × a. If mass is missing, divide F ÷ a using a nonzero acceleration. Force and acceleration point in the same direction. Mass is a positive quantity.']
+    ],
+    checks:[
+      example('NEWTON2-F-guided-v1','A 4 kg buggy accelerates at 3 m/s². Enter the magnitude of net force in newtons.','12','F = 4 × 3 = 12 N.','GUIDED_PRACTICE'),
+      example('NEWTON2-M-fade-v1','A buggy accelerates at 5 m/s² under 35 N. Enter its mass in kilograms.','7','m = 35 ÷ 5 = 7 kg.','FADE_HELP'),
+      example('NEWTON2-F-independent-v1','A 9 kg rover accelerates at 4 m/s². Enter the magnitude of net force in newtons.','36','F = 9 × 4 = 36 N.','INDEPENDENT_CHECK'),
+      example('NEWTON2-M-independent-v1','A rover accelerates at 6 m/s² under 48 N. Enter its mass in kilograms.','8','m = 48 ÷ 6 = 8 kg.','INDEPENDENT_CHECK'),
+      example('NEWTON2-F-mixed-v1','An 11 kg equipment cart accelerates at 2 m/s². Enter the magnitude of net force in newtons.','22','F = 11 × 2 = 22 N.','MIX_OLD_AND_NEW'),
+      example('NEWTON2-M-mixed-v1','An equipment cart accelerates at 7 m/s² under 42 N. Enter its mass in kilograms.','6','m = 42 ÷ 7 = 6 kg.','MIX_OLD_AND_NEW'),
+      explanation('NEWTON2-transfer-v1','A rescue sled accelerates at 7 m/s² west under 63 N west. Show how you find mass, include the unit, and verify by finding the net force again.',['Divide both sides of F = ma by a.','63 ÷ 7 = 9 kg.','9 × 7 = 63 N west.'])
+    ]
+  },{
+    id:third,title:'Newton’s Third Law: Two Objects, One Interaction',schoolTag:'Motion & Forces',stagedTeach:true,
+    targetIds:['SCI.S8P3B.NEWTON_LAWS'],
+    teach:[
+      ['Name both objects','Forces from an interaction come in pairs. If object A pushes or pulls on B, then B pushes or pulls on A with equal force in the opposite direction at the same time.'],
+      ['I show · label both arrows','Draw a skater left of a wall. The skater pushes the wall to the right. Put the rightward arrow on the wall. The wall pushes the skater to the left. Put the leftward arrow on the skater.'],
+      ['We try · identify the partner','A paddle pushes water backward. Point to the paddle and water. Name which object feels the opposite force. Water pushes the paddle forward. The pair acts on two objects.'],
+      ['You explain · separate the laws','The two forces in a third-law pair belong to different objects. To find one object’s net force, collect forces acting on that object. Equal forces can cause different accelerations when the two objects have different masses.']
+    ],
+    checks:[
+      example('NEWTON3-guided-v1','A hand presses a spring. What pushes back on the hand? Type one word.','spring','The spring pushes on the hand.','GUIDED_PRACTICE'),
+      example('NEWTON3-fade-v1','A swimmer pushes the pool wall. What pushes back on the swimmer? Type wall or water for this interaction.','wall','The matching force comes from the wall.','FADE_HELP'),
+      example('NEWTON3-independent-v1','A boot pushes the ground with 26 N. Enter the magnitude of the ground’s force on the boot in newtons.','26','The forces are equal in magnitude.','INDEPENDENT_CHECK'),
+      explanation('NEWTON3-transfer-v1','A tow rope pulls a crate forward. Name and draw the matching force. Which object feels each force? Explain why both arrows belong on different diagrams.',['Rope pulls the crate forward.','Crate pulls the rope backward with equal magnitude.','The two forces act on different objects and belong on different free-body diagrams.'])
+    ]
+  });
+  const lessons=C.science.filter(lesson=>[second,third].includes(lesson.id));
+  lessons.forEach(lesson=>{
+    lesson.minutes='Work at your pace';
+    lesson.unit='SCI.SCHOOL.MOTION';
+  });
+
+  const priorities=[second,'SCI.MOTION.FORCES',third,'SCI.MOTION.DISTANCE','SCI.MOTION.ACCELERATION',
+    'SCI.MOTION.POSITION_GRAPH','SCI.MOTION.VELOCITY_GRAPH','SCI.MOTION.LAB','SCI.MOTION.MAGNETS'];
+  const normalize=value=>String(value??'').trim().toLowerCase().replace(/^−/,'-').replace(/^(?:object )?([ab])[.]?$/,'$1');
+  const correct=(answer,expected)=>{
+    const value=normalize(answer).replace(/[.!]$/,'');
+    return /^-?\d+$/.test(expected)?/^[+-]?\d+(?:\.\d+)?$/.test(value)&&Number(value)===Number(expected):value===expected;
+  };
+  const check=(prompts,answers)=>prompts.map(([,expected],index)=>correct(answers[index],expected));
+  function delayedChecks(lesson,windowLabel){
+    const n=({'Day 2':3,'Day 7':5,'Day 21':7})[windowLabel]||3;
+    const item=(q,free,why,transfer=false)=>({q,free:String(free),why,transfer});
+    return lesson.id===second?[
+      item(`A ${n+10} kg delivery bot accelerates at 6 m/s². Find the magnitude of net force in newtons.`,(n+10)*6,'Multiply mass by acceleration.'),
+      item(`A mine cart accelerates at ${n} m/s² west under ${n*12} N west. Find its mass in kilograms.`,12,'Divide magnitude of net force by acceleration.',true)
+    ]:[
+      item(`A cyclist pushes on a wall with ${n*9} N. What is the magnitude of the wall’s push, in newtons?`,n*9,'The two interaction forces have equal magnitudes.'),
+      item(`In trial ${n}, a dock pushes a boat east. Which way does the boat push the dock? Type east or west.`,'west','The two forces act on different objects and point in opposite directions.',true)
+    ];
+  }
+  function diagram(id){
+    if(id===second)return '<div class="teacher"><strong>Choose the unknown first</strong><p>Find net force: F = m × a</p><p>Find mass: start with F = m × a. Divide both sides by a, so F ÷ a = m.</p></div>';
+    if(id===third)return '<figure class="motion-figure"><svg viewBox="0 0 450 120" role="img" aria-label="The wall pushes the skater left. The skater pushes the wall right. The arrows have equal lengths and act on different objects."><g fill="currentColor" text-anchor="middle"><text x="110" y="95">Skater</text><text x="340" y="95">Wall</text></g><path d="M150 50H60m16-12L60 50l16 12M300 50h90m-16-12l16 12-16 12" stroke="currentColor" fill="none" stroke-width="5"/></svg><figcaption>Equal-length arrows. The receiving object is named below each arrow.</figcaption></figure>';
+    return '';
+  }
+  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,lessons,delayedChecks,diagram};
+})();

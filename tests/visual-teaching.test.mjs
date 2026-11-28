@@ -68,4 +68,45 @@ await ctx.MLUL.advanceScienceTeach();assert.equal(T.current().session.teach_acce
 ctx.location.hash='#science-gap';T.state().scienceGapActiveSession={status:'ACTIVE'};ctx.MLUL.readCurrentPage();assert(spoken.join(' ').includes('directions only'));assert(!spoken.join(' ').includes('battery terminals'));assert(T.shell('').includes('Read instructions'));
 T.state().scienceGapActiveSession=null;ctx.location.hash='#dashboard';elements.delete('teachAccess');elements.set('learningPage',{innerText:'Your daily directions: start a science lesson.'});ctx.MLUL.readCurrentPage();assert(spoken.join(' ').includes('Your daily directions'));
 assert(ctx.LEVEL_UP_STATE_INTEGRITY.validateCurrentState(T.state()));
+// Current classwork placement stays separate from formal mastery and prior-instruction evidence.
+vm.runInNewContext(read('science-classwork.js'),ctx,{filename:'science-classwork.js'});
+vm.runInNewContext(read('review-engine.js'),ctx,{filename:'review-engine.js'});
+const secondLaw='SCI.MOTION.NEWTON_2';
+const thirdLaw='SCI.MOTION.NEWTON_3';
+const classwork=ctx.LEVEL_UP_SCIENCE_CLASSWORK;
+assert.equal(classwork.priorities[0],secondLaw);
+assert.equal(classwork.priorities[2],thirdLaw);
+assert.equal(classwork.lessons.find(lesson=>lesson.id===secondLaw).checks.filter(check=>check.free).length,6);
+for(const lesson of classwork.lessons){
+  const reviews=['Day 2','Day 7','Day 21'].flatMap(w=>ctx.LEVEL_UP_REVIEW_ENGINE.generateReview(lesson.id,w,w));
+  assert.equal(new Set(reviews.map(item=>item.q)).size,6);
+  assert(reviews.every(item=>!lesson.checks.some(check=>check.q===item.q)));
+}
+T.reset();
+await ctx.MLUL.startLesson(secondLaw,'science');
+assert.equal(T.current().session.instructionDelivered,false);
+assert.match(elements.get('app').innerHTML,/Quick check · 1 of 2/);
+elements.set('freeAnswer',{value:'21'});
+elements.set('selfReportNoHelp',{checked:true});
+await ctx.MLUL.routeSciencePlacement('answer');
+T.reload();
+assert.equal(T.current().session.placement.attempts.length,1);
+elements.set('freeAnswer',{value:'9'});
+await ctx.MLUL.routeSciencePlacement('answer');
+assert.match(elements.get('app').innerHTML,/Week 15 Day 9/);
+assert.match(elements.get('app').innerHTML,/Open teaching/);
+assert.equal(Object.keys(T.state().trackASkillState).length,0);
+assert.equal(T.state().evidence.length,0);
+await ctx.MLUL.routeSciencePlacement('finish');
+assert.equal(T.state().activeSession,null);
+assert.equal(T.state().lessonState[secondLaw],undefined);
+T.reset();
+await ctx.MLUL.startLesson(secondLaw,'science');
+elements.set('freeAnswer',{value:'21'});
+await ctx.MLUL.routeSciencePlacement('answer');
+elements.set('freeAnswer',{value:'8'});
+await ctx.MLUL.routeSciencePlacement('answer');
+assert.equal(T.current().session.teachIndex,2);
+assert.equal(T.current().session.instructionDelivered,true);
+assert.match(elements.get('app').innerHTML,/Divide both sides/);
 console.log('Visual teaching: 48 lessons, four-stage visuals, physics oracles, coding sandbox, saved model/recovery, universal reading and diagnostic access PASS');

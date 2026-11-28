@@ -350,6 +350,9 @@
       if(code){draft.teachingCode=code.value;draft.teachIndex=session.teachIndex||0;}
       draft.access_condition=validAccessCondition(teachAccess?.value??session.teach_access_condition);
       draft.access_condition_source=teachAccess?accessSourceFor(teachAccess,draft.access_condition):(session.teach_access_condition_source||"UNRECORDED");
+    }else if(session.phase==="LESSON_PLACEMENT"){
+      draft.freeAnswer=document.getElementById("freeAnswer")?.value??"";
+      draft.selfReportNoHelp=document.getElementById("selfReportNoHelp")?.checked===true;
     }else if(session.phase==="CHECK_AFTER_TEACH" || session.phase==="CHECK_ONLY" || session.phase==="RETRIEVAL"){
       const free=document.getElementById("freeAnswer");
       const selected=document.querySelector("input[name=answer]:checked");
@@ -449,7 +452,7 @@
       const review=reviewById(session.reviewId);if(!review||!REVIEW_ENGINE){alert("The preserved review cannot be reconstructed safely.");current=null;return}
       const reviewItems=buildReviewItems(review,session);current={lesson,session,review,reviewItems};renderReviewQuestion();
     }else{
-      current={lesson,session};if(session.phase==="TEACH")renderLessonTeach();else renderQuestion();
+      current={lesson,session};if(session.phase==="TEACH")renderLessonTeach();else if(session.phase?.startsWith("LESSON_PLACEMENT"))renderSciencePlacement();else renderQuestion();
     }
   }
 
@@ -553,6 +556,10 @@
     // A silent-reading diagnostic cannot covertly become an audio-access item.
     if(getRoute()==="science-gap"&&(state?.scienceGapActiveSession?.status==="ACTIVE"||state?.scienceGapActiveRetention)){
       speak("Read the question and choices silently. Choose your answer, then select Submit. Take the time you need. This button reads directions only during this controlled check.");return;
+    }
+    if(current?.session.phase==="LESSON_PLACEMENT"){
+      current.session.placement.readAloudItems=[...new Set([...(current.session.placement.readAloudItems||[]),current.session.placement.attempts.length])];
+      speak(current.session.placement.prompts[current.session.placement.attempts.length][0]);return;
     }
     if(current?.session.phase==="TEACH"&&(document.getElementById("studentLesson")||document.getElementById("teachAccess")))return readTeach();
     if(current&&(document.getElementById("studentLesson")||document.getElementById("itemAccessCondition")))return current.session.mode==="REVIEW"?readReviewQuestion():readQuestion();
@@ -922,7 +929,7 @@
     return `<div class="lesson-card ${usable?"":"locked"}"><h3>${escapeHTML(l.title)}</h3><div class="row"><span class="pill purple">${escapeHTML(l.schoolTag)}</span><span class="pill">${l.minutes}</span>${pill}${explanationPill}</div><div class="lesson-actions"><button class="btn ${st.status==="COMPLETED"?"good":"primary"}" ${usable?"":"disabled"} onclick="window.MLUL.startLesson('${l.id}','${subject}')">${!studentRuntimeAllowed()?"Open audited app":st.status==="COMPLETED"?"Review lesson":"Start lesson"}</button></div></div>`
   }
 
-  async function startLesson(id,subject){
+  async function startLesson(id,subject,openTeaching=false){
     if(!evidenceSessionAllowed())return;
     if(state.scienceGapActiveSession?.status==="ACTIVE"){alert("Finish the active Science Gap session before starting new teaching, so its baseline stays interpretable.");return;}
     if(recoverableSession()){alert("Resume or end the preserved lesson before starting another one.");return;}
@@ -932,17 +939,84 @@
     const ok=await persistenceHealthCheck();renderSaveStatus();
     if(!ok){alert("The app cannot verify persistence, so the lesson will not start.");return}
     const session={id:`sess_${Date.now()}`,mode:"LESSON",track:"B",subject,lessonId:id,startedAt:now(),phase:"TEACH",instructionDelivered:lesson.stagedTeach===true,teachIndex:0,targetIds:[...(lesson.targetIds||[])],itemIndex:0,responses:[],access_policy:{allowed_access_conditions:[...ACCESS_CONDITIONS],extra_processing_available:true,parent_verbatim_available:true},teach_access_condition:null,teach_access_condition_source:"UNRECORDED",status:"ACTIVE"};
+    const classwork=window.LEVEL_UP_SCIENCE_CLASSWORK?.get(id);
+    if(classwork&&!openTeaching){
+      session.phase="LESSON_PLACEMENT";
+      session.instructionDelivered=false;
+      session.placement={version:"2026-11-28-v1",prompts:classwork.prompts,attempts:[],purpose:"LESSON_ROUTING_ONLY",masteryEvidence:false};
+    }
     session.questionSnapshot=JSON.parse(JSON.stringify(lesson.checks));session.questionBankVersion="2026-11-27-review-r3";
     state.activeSession=session;upsertSessionRecord(session);
     if(!await save("start lesson"))return;
-    current={lesson,session};renderLessonTeach();
+    current={lesson,session};
+    if(session.placement)renderSciencePlacement();else renderLessonTeach();
+  }
+
+  function classworkHandoff(lessonId){
+    const classwork=window.LEVEL_UP_SCIENCE_CLASSWORK?.get(lessonId);
+    if(!classwork)return "";
+    const items=[classwork.assignment,classwork.additionalAssignment].filter(Boolean);
+    return `<section class="card"><h3>Apply it to your classwork</h3>${items.map(item=>`<p>${escapeHTML(item.task)}</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a>`).join("")}</section>`;
+  }
+
+  function renderSciencePlacement(){
+    const {lesson,session}=current, placement=session.placement;
+    const onResult=session.phase==="LESSON_PLACEMENT_RESULT";
+    const position=placement.attempts.length;
+    const body=onResult
+      ? `<h3>Ready to try your classwork</h3><p>You answered the check questions and reported working without hints. You can still open the teaching.</p>${classworkHandoff(lesson.id)}<button class="btn" onclick="window.MLUL.routeSciencePlacement('teach')">Open teaching</button><button class="btn" onclick="window.MLUL.routeSciencePlacement('finish')">Finish this check</button>`
+      : `<h3>Quick check · ${position+1} of ${placement.prompts.length}</h3><p>Try it before opening the example.</p><label for="freeAnswer">${escapeHTML(placement.prompts[position][0])}</label><input type="text" id="freeAnswer" maxlength="120"><label class="homework-check"><input type="checkbox" id="selfReportNoHelp">I worked this out without hints.</label><button class="btn primary" onclick="window.MLUL.routeSciencePlacement('answer')">Submit answer</button><button class="btn" onclick="window.MLUL.routeSciencePlacement('teach')">Show me how</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save &amp; Exit</button>`;
+    document.getElementById("app").innerHTML=shell(`<section class="card"><h2>${escapeHTML(lesson.title)}</h2>${body}</section>`);
+    renderSaveStatus();restoreDraftToUI();bindDraftAutosave();
+  }
+
+  let placementSaving=false;
+  async function routeSciencePlacement(action){
+    if(placementSaving||!current||!saveHealthy||!evidenceSessionAllowed())return;
+    const {session}=current;
+    if(!["LESSON_PLACEMENT","LESSON_PLACEMENT_RESULT"].includes(session.phase))return;
+    const placement=session.placement;
+    if(action==="answer"){
+      if(session.phase!=="LESSON_PLACEMENT")return;
+      const response=document.getElementById("freeAnswer")?.value.trim();
+      if(!response){alert("Enter your answer, or select Show me how.");return;}
+      const selfReportedNoHelp=document.getElementById("selfReportNoHelp")?.checked===true;
+      const index=placement.attempts.length;
+      const correct=window.LEVEL_UP_SCIENCE_CLASSWORK.check([placement.prompts[index]],[response])[0];
+      placement.attempts.push({response,correct,selfReportedNoHelp,access:placement.readAloudItems?.includes(index)?"SYSTEM_READ_ALOUD":null,at:now()});
+      if(placement.attempts.length===placement.prompts.length){
+        if(placement.attempts.every(item=>item.correct&&item.selfReportedNoHelp))session.phase="LESSON_PLACEMENT_RESULT";
+        else action="teach";
+      }
+    }
+    if(action==="teach"){
+      session.phase="TEACH";
+      session.instructionDelivered=true;
+      if(current.lesson.id==="SCI.MOTION.NEWTON_2"&&placement.attempts[0]?.correct&&placement.attempts[0].selfReportedNoHelp&&placement.attempts[1]&&!placement.attempts[1].correct){
+        session.teachIndex=2;
+      }
+    }else if(action==="finish"&&session.phase==="LESSON_PLACEMENT_RESULT"){
+      session.completedAt=now();
+      session.status="COMPLETED";
+    }
+    clearTimeout(draftSaveTimer);
+    session.draft=null;
+    state.activeSession=session.status==="COMPLETED"?null:session;
+    upsertSessionRecord(session);
+    placementSaving=true;
+    try{
+      if(!await save("save lesson placement"))return;
+      if(session.status==="COMPLETED"){current=null;location.hash="track-b";render();}
+      else if(session.phase==="TEACH")renderLessonTeach();
+      else renderSciencePlacement();
+    }finally{placementSaving=false;}
   }
 
   function renderLessonTeach(){
     const {lesson,session}=current,staged=lesson.stagedTeach===true,index=Math.min(session.teachIndex||0,lesson.teach.length-1),last=!staged||index===lesson.teach.length-1;
     const blocks=staged?[lesson.teach[index]]:lesson.teach;
     const teaching=blocks.map((t,i)=>`<div class="teacher"><strong>${escapeHTML(staged?t[0]:'Teach '+(i+1))}</strong><p>${escapeHTML(staged?t[1]:t.join(' '))}</p></div>`).join('');
-    const diagram=staged&&index===1?(lesson.motionDiagram?window.LEVEL_UP_MOTION?.diagram(lesson.motionDiagram):lesson.academicDiagram?window.LEVEL_UP_SCHOOL_ACADEMICS?.diagram(lesson.academicDiagram):window.LEVEL_UP_SCHOOL_SCIENCE?.diagram(lesson.diagram)):'';
+    const diagram=staged&&index===1?(lesson.motionDiagram?window.LEVEL_UP_MOTION?.diagram(lesson.motionDiagram):lesson.academicDiagram?window.LEVEL_UP_SCHOOL_ACADEMICS?.diagram(lesson.academicDiagram):(window.LEVEL_UP_SCIENCE_CLASSWORK?.diagram(lesson.id)||window.LEVEL_UP_SCHOOL_SCIENCE?.diagram(lesson.diagram))):'';
     const model=VISUAL_TEACHING?.supported(lesson)?VISUAL_TEACHING.render(lesson,session):(diagram||'')+teaching;
     const access=window.LEVEL_UP_REPAIR?'':`<label>How was this block accessed?</label><select id="teachAccess" onchange="window.MLUL.markAccessObserved(this)">${accessOptions(session.teach_access_condition)}</select>`;
     const response=last?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
@@ -1097,7 +1171,7 @@
     await finishLesson();
   }
 
-  async function reteachLesson(id,subject){if(current)return;return startLesson(id,subject);}
+  async function reteachLesson(id,subject){if(current)return;return startLesson(id,subject,true);}
 
   async function finishLesson(){
     const r=current.session.responses;const scored=r.filter(x=>typeof x.isCorrect==="boolean");const pending=r.filter(x=>x.requires_review).length;const correct=scored.filter(x=>x.isCorrect).length;const total=scored.length;const score=total?Math.round(correct/total*100):null;
@@ -1110,7 +1184,7 @@
     if(!await save("finish lesson"))return;
     if(window.LEVEL_UP_REPAIR){
       const lesson=current.lesson,subject=current.session.subject;
-      document.getElementById("app").innerHTML=shell(`<div class="card"><h2>${score!==null&&score<67?"Let's go back over this":"Your practice is saved"}</h2><p>${correct} of ${total} scored questions correct.</p><p>${score!==null&&score<67?"Open the example again. Change one thing in the model and explain what happens.":"Explain one idea in your own words. Use it again later to see what sticks."}</p><p>${pending?"Your explanation is saved for an adult to review.":""}</p><button class="btn primary" onclick="window.MLUL.reteachLesson('${escapeHTML(lesson.id)}','${escapeHTML(subject)}')">Go back over this</button><button class="btn" onclick="location.hash='dashboard'">Go to Today</button></div>`);renderSaveStatus();current=null;return;
+      document.getElementById("app").innerHTML=shell(`<div class="card"><h2>${score!==null&&score<67?"Let's go back over this":"Your practice is saved"}</h2><p>${correct} of ${total} scored questions correct.</p><p>${score!==null&&score<67?"Open the example again. Change one thing in the model and explain what happens.":"Explain one idea in your own words. Use it again later to see what sticks."}</p><p>${pending?"Your explanation is saved for an adult to review.":""}</p><button class="btn primary" onclick="window.MLUL.reteachLesson('${escapeHTML(lesson.id)}','${escapeHTML(subject)}')">Go back over this</button><button class="btn" onclick="location.hash='dashboard'">Go to Today</button></div>${classworkHandoff(lesson.id)}`);renderSaveStatus();current=null;return;
     }
     document.getElementById("app").innerHTML=shell(`<div class="card center"><span class="pill good">Lesson complete</span><h2 style="margin-top:12px">${current.lesson.title}</h2><div class="big">${correct}/${total}</div><p class="muted">Immediate Track B check</p><p class="small">Independent items: <strong>${indep.length?indepCorrect+"/"+indep.length:"none"}</strong> · Supported items (guided or less help) are included in the total above but are not independent evidence.</p><p class="small">${pending?pending+" explanation saved for parent or teacher review; excluded from this score.":""}</p><div class="callout"><strong>This is not mastery and does not write a canonical lifecycle state.</strong> Track B immediate-check result: ${trackBProgressFromScore(score)}. Memory remains FRAGILE until delayed retrieval shows it sticks.</div><div class="callout warn" style="margin-top:14px"><strong>Portable backup due now.</strong> Download the learner backup before ending this local-only pilot session.</div><div class="row" style="justify-content:center"><button class="btn primary" onclick="window.MLUL.exportBackup()">Download backup now</button><button class="btn" onclick="location.hash='track-b'">Back to Track B</button></div></div>`);renderSaveStatus();current=null;
   }
@@ -2367,7 +2441,7 @@
     render();
   }
 
-  const appApi={showAcademicHow,recordSupportReview,respondAcademicActivity,setNarrationRate,reteachLesson,readCurrentPage,speechControl,changeTeachingModel,saveDailyTasks,saveHomeworkResource,addHomeworkTask,saveHomeworkTask,playHomeworkGame,homeworkGameHint,advanceScienceTeach,refreshPSATBridge,startScienceGap,submitScienceGapCold,submitScienceGapProbe,beginScienceGapTransfer,submitScienceGapTransfer,startNextScienceGapRetention,submitScienceGapRetention,exportScienceGapCSV,readSchoolPlan,refreshSchoolPlan,schoolQuestAccess,getSchoolQuestProgress,schoolQuestStudyContext,saveSchoolQuestProgress,beginSchoolQuestItems,recordSchoolQuestAttempt,recordSchoolQuestAccess,endSchoolQuestStudySession,startLesson,readTeach,beginChecks,readQuestion,submitAnswer,nextQuestion,startReview,readReviewQuestion,submitReviewAnswer,startTrackADiagnostic,readTrackAQuestion,submitTrackAAnswer,startTrackARepair,readTrackARepairTeach,beginTrackARepairChecks,readTrackARepairQuestion,submitTrackARepairAnswer,nextTrackARepairCheck,startTrackAVerification,readTrackAVerificationQuestion,submitTrackAVerificationAnswer,initializeTrackAMastery,startTrackAMasteryTask,readTrackAMasteryQuestion,submitTrackAMasteryAnswer,replaceTrackAMasteryTask,finalizeTrackAMastery,resumeTrackAPath,resumeTrackADiagnostic,saveAndExitTrackA,endTrackAPath,endTrackADiagnostic,manualSave,saveAndExit,resumeInterruptedSession,endPreservedSession,exportBackup,importBackup,checkPersistenceUI,requestPersistentStorage,connectLocalDurableFile,reconnectLocalDurableFile,syncLocalDurableFile,checkLocalDurableFileUI,checkSharedPersistenceUI,acknowledgeRedundancyOverride,createNewLearnerRecord,resolveMirrorAhead,restoreMirrorAsAuthoritative,markAccessObserved,__audit:{RUNTIME_ENABLED,STATE_KEY,PROBE_KEY,ASSISTANCE_LEVELS,ACCESS_CONDITIONS,isValidLearnerState,assistanceLevelForSession,validAccessCondition,accessSourceFor,recoverableSession,captureDraftFromUI,upsertSessionRecord,answersMatch,memoryStrengthForReview,reviewOutcomeFromScore,trackAPriorInstruction,trackAPromptIsFresh,trackAActiveRecoverable,trackARouteForSkill,ensureTrackAMasterySchedule,masteryRouteInfo,maybeFinalizeTrackAMastery,sameOriginRedundancyDegraded,runtimeGateStatus,studentRuntimeAllowed,runtimeBlockMessage,sharedPersistenceStatus:()=>sharedPersistenceStatus,localDurableStatus:()=>localDurableStatus}};
+  const appApi={showAcademicHow,recordSupportReview,respondAcademicActivity,setNarrationRate,reteachLesson,readCurrentPage,routeSciencePlacement,speechControl,changeTeachingModel,saveDailyTasks,saveHomeworkResource,addHomeworkTask,saveHomeworkTask,playHomeworkGame,homeworkGameHint,advanceScienceTeach,refreshPSATBridge,startScienceGap,submitScienceGapCold,submitScienceGapProbe,beginScienceGapTransfer,submitScienceGapTransfer,startNextScienceGapRetention,submitScienceGapRetention,exportScienceGapCSV,readSchoolPlan,refreshSchoolPlan,schoolQuestAccess,getSchoolQuestProgress,schoolQuestStudyContext,saveSchoolQuestProgress,beginSchoolQuestItems,recordSchoolQuestAttempt,recordSchoolQuestAccess,endSchoolQuestStudySession,startLesson,readTeach,beginChecks,readQuestion,submitAnswer,nextQuestion,startReview,readReviewQuestion,submitReviewAnswer,startTrackADiagnostic,readTrackAQuestion,submitTrackAAnswer,startTrackARepair,readTrackARepairTeach,beginTrackARepairChecks,readTrackARepairQuestion,submitTrackARepairAnswer,nextTrackARepairCheck,startTrackAVerification,readTrackAVerificationQuestion,submitTrackAVerificationAnswer,initializeTrackAMastery,startTrackAMasteryTask,readTrackAMasteryQuestion,submitTrackAMasteryAnswer,replaceTrackAMasteryTask,finalizeTrackAMastery,resumeTrackAPath,resumeTrackADiagnostic,saveAndExitTrackA,endTrackAPath,endTrackADiagnostic,manualSave,saveAndExit,resumeInterruptedSession,endPreservedSession,exportBackup,importBackup,checkPersistenceUI,requestPersistentStorage,connectLocalDurableFile,reconnectLocalDurableFile,syncLocalDurableFile,checkLocalDurableFileUI,checkSharedPersistenceUI,acknowledgeRedundancyOverride,createNewLearnerRecord,resolveMirrorAhead,restoreMirrorAsAuthoritative,markAccessObserved,__audit:{RUNTIME_ENABLED,STATE_KEY,PROBE_KEY,ASSISTANCE_LEVELS,ACCESS_CONDITIONS,isValidLearnerState,assistanceLevelForSession,validAccessCondition,accessSourceFor,recoverableSession,captureDraftFromUI,upsertSessionRecord,answersMatch,memoryStrengthForReview,reviewOutcomeFromScore,trackAPriorInstruction,trackAPromptIsFresh,trackAActiveRecoverable,trackARouteForSkill,ensureTrackAMasterySchedule,masteryRouteInfo,maybeFinalizeTrackAMastery,sameOriginRedundancyDegraded,runtimeGateStatus,studentRuntimeAllowed,runtimeBlockMessage,sharedPersistenceStatus:()=>sharedPersistenceStatus,localDurableStatus:()=>localDurableStatus}};
   window.LEVEL_UP_APP=appApi;
   window.MLUL=appApi; // compatibility alias for the current Michael pilot UI
   init();
