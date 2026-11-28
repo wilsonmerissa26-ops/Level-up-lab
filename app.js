@@ -443,6 +443,12 @@
     if(!recoverableSession()){alert("There is no preserved session to resume.");return}
     const baseLesson=lessonById(session.lessonId);
     const lesson=baseLesson?{...baseLesson,checks:session.questionSnapshot||window.LEVEL_UP_REPAIR?.legacyChecks?.[baseLesson.id]||baseLesson.checks}:baseLesson;
+    if(session.lessonId==="SCI.MOTION.FORCES" && session.phase?.startsWith("LESSON_PLACEMENT")){
+      session.phase="TEACH";
+      session.instructionDelivered=true;
+      session.teachIndex=0;
+      session.draft=null;
+    }
     session.status="ACTIVE";
     session.resumedAt=now();
     state.activeSession=session;
@@ -936,7 +942,8 @@
     if(!studentRuntimeAllowed()){blockStudentRuntime();return}
     const lesson=lessonById(id);if(!lesson)return;
     if(!isReady(lesson)){alert("Finish the prerequisite first.");return}
-    if(!openTeaching&&window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(state,id)){
+    const usePlacement = !openTeaching && id !== "SCI.MOTION.FORCES";
+    if(usePlacement&&window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(state,id)){
       document.getElementById("app").innerHTML=shell(`<section class="card"><h2>${escapeHTML(lesson.title)}</h2><p>Your earlier quick check is saved.</p>${classworkHandoff(id)}<button class="btn" onclick="window.MLUL.reteachLesson('${id}','science')">Open teaching</button></section>`);
       renderSaveStatus();return;
     }
@@ -944,7 +951,7 @@
     if(!ok){alert("The app cannot verify persistence, so the lesson will not start.");return}
     const session={id:`sess_${Date.now()}`,mode:"LESSON",track:"B",subject,lessonId:id,startedAt:now(),phase:"TEACH",instructionDelivered:lesson.stagedTeach===true,teachIndex:0,targetIds:[...(lesson.targetIds||[])],itemIndex:0,responses:[],access_policy:{allowed_access_conditions:[...ACCESS_CONDITIONS],extra_processing_available:true,parent_verbatim_available:true},teach_access_condition:null,teach_access_condition_source:"UNRECORDED",status:"ACTIVE"};
     const classwork=window.LEVEL_UP_SCIENCE_CLASSWORK?.get(id);
-    if(classwork&&!openTeaching){
+    if(classwork&&usePlacement){
       session.phase="LESSON_PLACEMENT";
       session.instructionDelivered=false;
       session.placement={version:"2026-11-28-v1",prompts:classwork.prompts,attempts:[],purpose:"LESSON_ROUTING_ONLY",masteryEvidence:false};
@@ -953,7 +960,7 @@
     state.activeSession=session;upsertSessionRecord(session);
     if(!await save("start lesson"))return;
     current={lesson,session};
-    if(session.placement)renderSciencePlacement();else renderLessonTeach();
+    if(session.phase==="LESSON_PLACEMENT")renderSciencePlacement();else renderLessonTeach();
   }
 
   function classworkHandoff(lessonId){
