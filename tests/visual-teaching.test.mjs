@@ -36,6 +36,29 @@ const velocity=C.science.find(l=>l.id==='SCI.MOTION.VELOCITY_GRAPH');let vel=V.r
 const base=V.initial('SCI.MOTION.GRAVITY');const g=V.results('gravity',base);assert.equal(V.results('gravity',{...base,r:8}).force,g.force/4);assert.equal(V.results('gravity',{...base,m1:50,m2:50}).force,g.force*4);
 for(const mass of [1,3,6])for(const right of [0,10,24])for(const left of [0,4,24]){const r=V.results('forces',{mass,right,left});assert.equal(r.acceleration,(right-left)/mass);}
 const garage=ctx.LEVEL_UP_CONTENT.science.find(lesson=>lesson.id==='SCI.MOTION.FORCES');
+// Run the animation clock deterministically and inspect the speedometers and positions.
+const raceCarts=[{style:{}},{style:{}}];
+const raceSpeeds=[{},{}];
+const raceTime={},raceMeaning={},raceAfter={hidden:true};
+const racePanel={
+  dataset:{lightMass:3,netForce:9},isConnected:true,
+  querySelectorAll:key=>key==='.race-cart'?raceCarts:raceSpeeds,
+  querySelector:key=>({'[data-race-time]':raceTime,'[data-race-meaning]':raceMeaning,'[data-race-after]':raceAfter})[key]
+};
+let raceFrame;
+ctx.performance={now:()=>0};
+ctx.requestAnimationFrame=callback=>{raceFrame=callback;return 1;};
+ctx.cancelAnimationFrame=()=>{};
+V.runCartRace({closest:()=>racePanel});
+for(let second=0;second<=4;second++){
+  raceFrame(second*1000);
+  assert.equal(raceTime.textContent,second+' s');
+  assert.equal(raceSpeeds[0].textContent,second*3+' m/s');
+  assert.equal(raceSpeeds[1].textContent,second*1.5+' m/s');
+}
+assert(parseFloat(raceCarts[0].style.left)>parseFloat(raceCarts[1].style.left));
+assert.equal(raceAfter.hidden,false);
+assert.match(raceMeaning.textContent,/3 m\/s every second/);
 const garageReadout=(right,left)=>V.render(garage,{teachIndex:2,teachingLab:{steps:{2:{mass:3,right,left}}}});
 assert.match(garageReadout(10,4),/Two carts with equal horizontal pushes and different masses/);
 assert.doesNotMatch(garageReadout(10,4),/Acceleration:|friction|concept-repair/);
@@ -94,13 +117,13 @@ assert.match(elements.get('app').innerHTML,/\+10 − 4 = \+6 N/);
 T.reset();
 await ctx.MLUL.startLesson(secondLaw,'science');
 assert.equal(T.current().session.phase,'TEACH');
-assert.match(elements.get('app').innerHTML,/more mass means less acceleration/);
+assert.match(elements.get('app').innerHTML,/Run both carts/);
 await ctx.MLUL.advanceScienceTeach();
-assert.match(elements.get('app').innerHTML,/five groups of 2 newtons/);
+assert.match(elements.get('app').innerHTML,/gains 2 m\/s every second/);
 await ctx.MLUL.scienceTeachingAction('reveal');
 assert.match(elements.get('app').innerHTML,/5 × 2 = 10 N east/);
 await ctx.MLUL.advanceScienceTeach();
-assert.match(elements.get('app').innerHTML,/groups of 3/);
+assert.match(elements.get('app').innerHTML,/24 = m × 3/);
 await ctx.MLUL.scienceTeachingAction('reveal');
 assert.match(elements.get('app').innerHTML,/Divide both sides by a to leave m alone/);
 assert.equal(T.state().evidence.length,0);
