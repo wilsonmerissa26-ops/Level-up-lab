@@ -1029,10 +1029,11 @@
     const response=last&&!rebuilt?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
     const activity=window.LEVEL_UP_PROGRESSION?.activity(lesson,session);
     const participation=activity?.applies?`<p class="model-result" role="status">${escapeHTML(activity.message)}</p>`:'';
-    const nextLabel=VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
+    const nextLabel=lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
     const reveal=secondLaw&&index>0&&index<5&&!session.secondLawRevealed?.[index];
-    const next=reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?'<button class="btn primary" onclick="window.MLUL.beginChecks()">Continue to supported practice</button>':`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
-    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${secondLaw?teaching:""}${model}${rebuilt?scienceTeachingHelp():window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${rebuilt&&index>0?'<button class="btn" onclick="window.MLUL.scienceTeachingAction(\'back\')">Back</button>':''}${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
+    const choiceButtons=index===3?[["Force","force"],["Mass","mass"]]:[["Acceleration","acceleration"],["Force","force"]];
+    const next=reveal&&index>=3?choiceButtons.map(([label,choice])=>`<button class="btn primary" onclick="window.MLUL.scienceTeachingAction('${choice}')">${label}</button>`).join(""):reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?'<button class="btn primary" onclick="window.MLUL.beginChecks()">Continue to supported practice</button>':`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
+    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${secondLaw?teaching:""}${model}${secondLaw&&session.secondLawChoices?.[index]?`<p>${index===3?'Force is unknown.':'Acceleration is the divisor.'}</p>`:""}${rebuilt?scienceTeachingHelp():window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${rebuilt&&index>0?'<button class="btn" onclick="window.MLUL.scienceTeachingAction(\'back\')">Back</button>':''}${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
     renderSaveStatus();restoreDraftToUI();bindDraftAutosave();window.scrollTo({top:0,behavior:'smooth'});
   }
 
@@ -1045,6 +1046,11 @@
     const {session,lesson}=current;
     if(!["SCI.MOTION.FORCES","SCI.MOTION.NEWTON_2"].includes(lesson.id))return;
     const index=session.teachIndex||0;
+    const choosing=lesson.id==="SCI.MOTION.NEWTON_2"&&((index===3&&["force","mass"].includes(action))||(index===4&&["acceleration","force"].includes(action)));
+    if(choosing){
+      session.secondLawChoices={...session.secondLawChoices,[index]:action};
+      action="reveal";
+    }
     if(action==="reveal")session.secondLawRevealed={...session.secondLawRevealed,[index]:true};
     else if(action==="back")session.teachIndex=Math.max(index-1,0);
     else session.scienceTeachingHelp=[...(session.scienceTeachingHelp||[]),{step:index,reason:Number(action),at:now(),assistance_level:"HINTED",masteryEvidence:false}];

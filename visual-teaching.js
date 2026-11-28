@@ -210,6 +210,10 @@
  const range=(n,min,max)=>{n=Number(n);if(!Number.isFinite(n)||n<min||n>max)throw new Error('Value outside the teaching model range.');return n;};
  function reduce(lesson,index,old,action,value){const c=config(lesson);if(!c)throw new Error('Unknown teaching workshop.');const s={...initial(lesson,index),...old};
   const allowed={circuit:['voltage','r1','r2','arrangement','closed','returnWire','branch2','highlight','copperRole','rubberRole'],energy:['device'],trip:['out','back','time','tripFrame'],acceleration:['v0','v1','duration'],positionGraph:['pattern'],velocityGraph:['pattern','v0','v1','duration'],forces:['mass','right','left'],weight:['world','released','fallTime'],gravity:['m1','m2','r'],magnet:['poles','magnetMove'],mechanical:['rampStep','friction'],heatTransfer:['heatMode'],particles:['warm','particleFrame'],wave:['waveKind','frequency','amplitude','waveFrame'],rays:['rayMode','angle'],interference:['opposite'],medium:['medium'],spectrum:['band','illumination'],seismic:['layer','arrival'],doppler:['source'],calorimetry:['sampleMass','specificHeat','initialTemp','finalTemp'],codeGame:['collect','restart','rule','goal'],sprite:['paint','pixel','playerX'],web:['webCode']};
+  if(action==='predictLoad'&&c.family==='forces'&&index===2&&[s.mass,s.mass*2].includes(value)){
+   if(s.loadPrediction==null){s.loadPrediction=value;s.revealed=2;}
+   return s;
+  }
   if(action==='reveal'){s.revealed=Math.min(c.steps.length,(s.revealed||1)+1);return s;}
   if(action==='reset')return initial(lesson,index);
   if(!allowed[c.family]?.includes(action))throw new Error('Action is not part of this teaching workshop.');
@@ -343,20 +347,21 @@
   const net=s.right-s.left, signed=n=>n>0?'+'+f(n):f(n);
   const cart=(x,m)=>`<rect x="${x-45}" y="105" width="90" height="58" rx="10" fill="#9bd5dc" stroke="#334155" stroke-width="3"/>`+
    text(x-27,140,m+' kg',22)+circle(x-27,164,9,'#334155')+circle(x+27,164,9,'#334155')+
-   (s.right?arrow(x+45,133,x+45+s.right*3,133,'#006b70',s.right+' N'):'')+
-   (s.left?arrow(x-45,133,x-45-s.left*3,133,'#8b3fc4',s.left+' N'):'');
+   (s.right?arrow(x+48,133,x+48+s.right*4,133,'#006b70')+text(x+52,112,s.right+' N',16):'')+
+   (s.left?arrow(x-48,133,x-48-s.left*4,133,'#8b3fc4')+text(x-87,112,s.left+' N',16):'');
   const compare=index===2, revealed=s.revealed>1, balanced=net===0;
   const x=compare?160:320;
-  const vertical=arrow(x,105,x,48)+text(x+13,55,'Normal',18)+arrow(x,163,x,220)+text(x+13,218,'Weight',18);
-  const pair=(cx,length)=>arrow(cx,105,cx,105-length)+text(cx+10,98-length,'Normal',15)+arrow(cx,163,cx,163+length)+text(cx+10,171+length,'Weight',15);
-  const picture=cart(x,s.mass)+(compare?pair(x,27)+cart(480,s.mass*2)+pair(480,54):vertical);
+  const vertical=arrow(x,105,x,48,'#475569')+text(x+13,55,'Normal',18)+arrow(x,163,x,220,'#475569')+text(x+13,218,'Weight',18);
+  const pair=(cx,length)=>arrow(cx,105,cx,105-length,'#475569')+text(cx+10,98-length,'Normal',15)+arrow(cx,163,cx,163+length,'#475569')+text(cx+10,171+length,'Weight',15);
+  const velocity=index===3?text(32,38,balanced?'After balancing: +4 m/s':'Before balancing: +4 m/s',21):'';
+  const picture=velocity+cart(x,s.mass)+(compare?pair(x,27)+cart(480,s.mass*2)+pair(480,54):vertical);
   const direction=net<0?' left':net>0?' right':'';
   const result=compare&&revealed?`At ${s.mass} kg, acceleration = ${f(Math.abs(net/s.mass))} m/s²${direction}. At ${s.mass*2} kg under the same horizontal pushes, acceleration = ${f(Math.abs(net/(s.mass*2)))} m/s²${direction}.`:'';
   const displayed=compare&&revealed?`Acceleration: ${signed(net/s.mass)} and ${signed(net/(s.mass*2))} m/s²`:'';
   const prompt=['Choose the cart as your object. Each arrow shows a force on it.','Right is positive. Add the rightward and leftward pushes.','Which cart accelerates more under the same pushes? Make a prediction before you compare.','The cart is already rolling. Make the opposing pushes equal.'][index];
-  const outcome=index===1&&revealed?`+${s.right} − ${s.left} = ${signed(net)} N`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration · +4 m/s velocity before and after.':'');
-  const controls=index===1&&!revealed?button('Show net force','reveal',null):compare&&!revealed?button('Predict 3 kg','reveal',null)+button('Predict 6 kg','reveal',null):index===3&&!balanced?button('Balance the pushes','left',s.right):'';
-  return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p><svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${outcome?note(outcome):''}${controls}</section>`;
+  const outcome=index===1&&revealed?`+${s.right} − ${s.left} = ${signed(net)} N`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration. The cart keeps its speed.':'');
+  const controls=index===1&&!revealed?button('Show net force','reveal',null):compare&&!revealed?button('Predict '+s.mass+' kg','predictLoad',s.mass)+button('Predict '+s.mass*2+' kg','predictLoad',s.mass*2):index===3&&!balanced?button('Balance the pushes','left',s.right):'';
+  return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p><svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${compare&&s.loadPrediction!=null?'<p>You predicted '+s.loadPrediction+' kg.</p>':''}${outcome?note(outcome):''}${controls}</section>`;
  }
  function render(lesson,session){const c=config(lesson);if(!c)return '';const index=Math.min(session.teachIndex||0,3),s=modelFor(lesson,session);
   if(c.family==='forces')return garageScreen(index,s);
