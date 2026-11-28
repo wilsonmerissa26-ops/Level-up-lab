@@ -1029,7 +1029,7 @@
     const response=last&&!rebuilt?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
     const activity=window.LEVEL_UP_PROGRESSION?.activity(lesson,session);
     const participation=activity?.applies&&activity.message?`<p class="model-result" role="status">${escapeHTML(activity.message)}</p>`:'';
-    const nextLabel=secondLaw?["Next: find force","Next: find mass","Next: use larger numbers","Next: find the larger mass","Next: choose the operation"][index]:lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
+    const nextLabel=secondLaw?["Next: find force","Next: find mass","Next: use larger numbers","Next: find mass with big numbers","Next: choose the operation"][index]:lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
     const reveal=secondLaw&&index>0&&index<5&&!session.secondLawRevealed?.[index];
     const choiceButtons=index===3?[["Force","force"],["Mass","mass"]]:[["Acceleration","acceleration"],["Force","force"]];
     const next=reveal&&index>=3?choiceButtons.map(([label,choice])=>`<button class="btn primary" onclick="window.MLUL.scienceTeachingAction('${choice}')">${label}</button>`).join(""):reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.beginChecks()">Continue to supported practice</button>`:`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
@@ -1110,12 +1110,15 @@
     session.teachingLab.actions=[...session.teachingLab.actions.slice(-99),{at:now(),step:index,action,changed:JSON.stringify(beforeModel)!==JSON.stringify(next),interaction_purpose:"PRACTICE",masteryEvidence:false}];
     if(action==="webCode"||action==="reset"){if(session.draft)delete session.draft.teachingCode;}
     state.activeSession=session;upsertSessionRecord(session);
+    // Queue speech within the prediction tap, before the asynchronous save.
+    if(action==="predictLoad"&&beforeModel.loadPrediction==null&&"speechSynthesis" in window){
+      speak("Same net force: double the load, half the acceleration.");
+    }
     if(!await save("visual teaching model change")){
       if(current?.session){if(previous)current.session.teachingLab=previous;else delete current.session.teachingLab;upsertSessionRecord(current.session);}
       alert("That change was not saved. Your last saved model is preserved.");return false;
     }
     const scroll=window.scrollY||0;renderLessonTeach();window.scrollTo({top:scroll,behavior:"instant"});
-    if(action==="predictLoad"&&beforeModel.loadPrediction==null) ("speechSynthesis" in window)&&speak("Same net force: double the load, half the acceleration.");
     return true;
   }
 
