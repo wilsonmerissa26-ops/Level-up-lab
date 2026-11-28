@@ -343,23 +343,25 @@
   return {picture:svg('Star collector game: score '+s.score+', target '+s.goal+'.',b),summary:`Event trace: ${s.trace.join(' → ')}. On collect: ${s.rule==='add'?'change score by 1':'set score to 1'}. ${s.score>=s.goal?'The goal condition is true.':'The goal condition is not yet true.'}`,controls:button('★ Collect a star','collect',null)+button('Restart game','restart',null)+choice('Choose the event rule','rule',[['add','Change score by 1'],['set','Set score to 1']],s)+slider('Goal score','goal',s,3,8,1),explanation:'Setup sets score to zero once. The collection handler runs each time the event happens. “Change by 1” uses the previous value; “set to 1” overwrites it. Real sprite overlap events may repeat while touching—remove or separate the collectible to prevent duplicate scoring.'};
  }
  function view(c,s){if(c.family==='circuit')return circuitView(s,c);if(['positionGraph','velocityGraph'].includes(c.family))return graphView(c.family,s);if(['trip','acceleration','forces','weight','gravity','magnet'].includes(c.family))return motionView(c.family,s);if(['energy','mechanical','heatTransfer','particles','calorimetry'].includes(c.family))return energyView(c.family,s);if(['codeGame','sprite','web'].includes(c.family))return codingView(c.family,s);return waveView(c.family,s);}
- function cartRace(lightMass=3,netForce=9,afterRun=""){
-  return `<section class="cart-race" data-light-mass="${lightMass}" data-net-force="${netForce}" aria-label="Cart motion experiment">
-   <h3>Same net force. Different loads.</h3>
-   <p>Both carts start at rest. Each gets ${f(Math.abs(netForce))} N${netForce<0?' to the left':netForce>0?' to the right':''}.</p>
+ function cartRace(lightMass=3,netForce=9,afterRun="",experiment=false){
+  return `<section class="cart-race" data-light-mass="${lightMass}" data-net-force="${netForce}" ${experiment?'data-experiment="load"':''} aria-label="Cart motion experiment">
+   <h3>${experiment?"Cart experiment":"Same net force. Different loads."}</h3>
+   <p data-race-setup>Both carts start at rest. Each gets ${f(Math.abs(netForce))} N${netForce<0?' to the left':netForce>0?' to the right':''}.</p>
    <p>Time <output data-race-time>0 s</output></p>
    ${[lightMass,lightMass*2].map(mass=>`<div class="race-lane">
-     <div>${mass} kg <output data-race-speed>0 m/s</output></div>
+     <div><span data-race-cart-label>${experiment?(mass===lightMass?"Empty cart":"Cart with a crate"):mass+" kg"}</span> <output data-race-speed>0 m/s</output></div>
      <div class="race-track"><span class="race-cart" aria-hidden="true"></span></div>
    </div>`).join('')}
-   <div class="row"><button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Run both carts</button>
+   <div class="row">${experiment?`<button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,false,'load')">Add a crate and race</button>
+   <button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,false,'push')">Double the push and race</button>
+   <button type="button" class="btn" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Replay</button>`:`<button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Run both carts</button>`}
    <button type="button" class="btn" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,true)">Step one second</button></div>
    <p data-race-meaning aria-live="polite"></p>
    ${afterRun?`<div data-race-after hidden>${afterRun}</div>`:""}
    </section>`;
  }
  const raceRuns=new WeakMap();
- function runCartRace(button,step=false){
+ function runCartRace(button,step=false,experiment){
   const panel=button.closest('.cart-race');
   const previous=raceRuns.get(panel);
   if(previous?.frame)cancelAnimationFrame(previous.frame);
@@ -367,6 +369,18 @@
   const run={time:step?(lastTick%4)+1:0};
   raceRuns.set(panel,run);
   const acceleration=Number(panel.dataset.netForce)/Number(panel.dataset.lightMass);
+  const interactive=Boolean(panel.dataset.experiment);
+  if(experiment)panel.dataset.experiment=experiment;
+  const strongerPush=panel.dataset.experiment==='push';
+  const secondAcceleration=strongerPush?acceleration*2:acceleration/2;
+  if(interactive){
+   const labels=panel.querySelectorAll('[data-race-cart-label]');
+   labels[0].textContent=strongerPush?'Empty cart · regular push':'Empty cart';
+   labels[1].textContent=strongerPush?'Empty cart · double push':'Cart with a crate';
+   panel.querySelector('[data-race-setup]').textContent=strongerPush
+    ?'Both carts have the same mass. The second cart gets twice the push.'
+    :'Both carts get the same push. The second cart has an extra crate.';
+  }
   const carts=panel.querySelectorAll('.race-cart');
   const speeds=panel.querySelectorAll('[data-race-speed]');
   const clock=panel.querySelector('[data-race-time]');
@@ -376,14 +390,17 @@
    const tick=Math.floor(seconds);
    clock.textContent=tick+' s';
    carts.forEach((cart,index)=>{
-    const a=acceleration/(index+1);
-    const distanceFraction=(seconds/4)**2/(index+1);
+    const a=index===0?acceleration:secondAcceleration;
+    const distanceFraction=(seconds/4)**2*(acceleration===0?0:Math.abs(a/acceleration))/(interactive?2:1);
     cart.style.left=(a<0?88*(1-distanceFraction):a>0?88*distanceFraction:0)+'%';
     speeds[index].textContent=f(a*tick)+' m/s';
    });
    const after=panel.querySelector('[data-race-after]');
-   if(tick===4&&after)after.hidden=false;
-   if(announce)meaning.textContent='At '+tick+' s: '+speeds[0].textContent+' and '+speeds[1].textContent+'. '+(acceleration===0?'Neither cart changes velocity.':f(acceleration)+' m/s² means the lighter cart’s velocity changes by '+f(acceleration)+' m/s every second.');
+   if(after)after.hidden=tick!==4;
+   if(announce&&interactive)meaning.textContent=strongerPush
+    ?'Both carts have the same mass. The stronger push makes the second cart gain speed twice as fast.'
+    :'The crate adds mass. The same push has more mass to speed up, so the loaded cart gains less speed each second.';
+   else if(announce)meaning.textContent='At '+tick+' s: '+speeds[0].textContent+' and '+speeds[1].textContent+'. '+(acceleration===0?'Neither cart changes velocity.':f(acceleration)+' m/s² means the lighter cart’s velocity changes by '+f(acceleration)+' m/s every second.');
   };
   meaning.textContent='';
   if(step){draw(run.time,true);return;}

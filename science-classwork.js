@@ -31,7 +31,7 @@
   const example=(id,q,free,why,stage)=>({id,q,free,why,stage,performanceMode:'CALCULATION_APPLICATION'});
   const explanation=(id,q,rubric)=>({id,q,rubric,why:rubric.join(' '),stage:'GENERALIZE',performanceMode:'EXPLANATION'});
   const secondLawIntro = [
-    ['Watch the carts','Run both carts and watch their speeds at each second.'],
+    ['Watch the carts','Try adding a crate or doubling the push. Watch how much speed each cart gains.'],
     ['Newton’s Second Law','With the same push, the heavier cart speeds up less. Push the same cart harder and it speeds up more.'],
     ['Mass','Mass tells how much matter an object contains.'],
     ['Net force','Net force is the total push or pull after combining forces and their directions.']
@@ -149,7 +149,7 @@
   }
   const secondLawExampleIndex=index=>index===0?0:index-secondLawIntro.length+1;
   function secondLawScreen(index,revealed){
-    if(index===0)return window.LEVEL_UP_VISUAL_TEACHING.cartRace(3,9,'<details><summary>Name what you saw</summary><p>At 3 m/s², speed rises by 3 m/s every second: 0, 3, 6, 9, 12 m/s.</p><p>'+results[0]+'</p></details>');
+    if(index===0)return window.LEVEL_UP_VISUAL_TEACHING.cartRace(3,9,'<p>Acceleration tells how much velocity changes each second. A cart gaining 3 m/s each second has an acceleration of 3 m/s².</p>',true);
     const exampleIndex=secondLawExampleIndex(index);
     const picture=exampleIndex>0&&exampleIndex<5?diagram(second,exampleIndex):'';
     const readout=secondLawReadout(index,revealed);
