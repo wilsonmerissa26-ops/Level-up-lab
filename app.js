@@ -443,6 +443,12 @@
     if(!recoverableSession()){alert("There is no preserved session to resume.");return}
     const baseLesson=lessonById(session.lessonId);
     const lesson=baseLesson?{...baseLesson,checks:session.questionSnapshot||window.LEVEL_UP_REPAIR?.legacyChecks?.[baseLesson.id]||baseLesson.checks}:baseLesson;
+    if(scienceTeachesFirst(session.lessonId) && session.phase?.startsWith("LESSON_PLACEMENT")){
+      session.phase="TEACH";
+      session.instructionDelivered=true;
+      session.teachIndex=0;
+      session.draft=null;
+    }
     session.status="ACTIVE";
     session.resumedAt=now();
     state.activeSession=session;
@@ -929,6 +935,8 @@
     return `<div class="lesson-card ${usable?"":"locked"}"><h3>${escapeHTML(l.title)}</h3><div class="row"><span class="pill purple">${escapeHTML(l.schoolTag)}</span><span class="pill">${l.minutes}</span>${pill}${explanationPill}</div><div class="lesson-actions"><button class="btn ${st.status==="COMPLETED"?"good":"primary"}" ${usable?"":"disabled"} onclick="window.MLUL.startLesson('${l.id}','${subject}')">${!studentRuntimeAllowed()?"Open audited app":st.status==="COMPLETED"?"Review lesson":"Start lesson"}</button></div></div>`
   }
 
+  function scienceTeachesFirst(id){return id==="SCI.MOTION.FORCES"||id==="SCI.MOTION.NEWTON_2";}
+
   async function startLesson(id,subject,openTeaching=false){
     if(!evidenceSessionAllowed())return;
     if(state.scienceGapActiveSession?.status==="ACTIVE"){alert("Finish the active Science Gap session before starting new teaching, so its baseline stays interpretable.");return;}
@@ -936,7 +944,8 @@
     if(!studentRuntimeAllowed()){blockStudentRuntime();return}
     const lesson=lessonById(id);if(!lesson)return;
     if(!isReady(lesson)){alert("Finish the prerequisite first.");return}
-    if(!openTeaching&&window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(state,id)){
+    const usePlacement = !openTeaching && !scienceTeachesFirst(id);
+    if(usePlacement&&window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(state,id)){
       document.getElementById("app").innerHTML=shell(`<section class="card"><h2>${escapeHTML(lesson.title)}</h2><p>Your earlier quick check is saved.</p>${classworkHandoff(id)}<button class="btn" onclick="window.MLUL.reteachLesson('${id}','science')">Open teaching</button></section>`);
       renderSaveStatus();return;
     }
@@ -944,7 +953,7 @@
     if(!ok){alert("The app cannot verify persistence, so the lesson will not start.");return}
     const session={id:`sess_${Date.now()}`,mode:"LESSON",track:"B",subject,lessonId:id,startedAt:now(),phase:"TEACH",instructionDelivered:lesson.stagedTeach===true,teachIndex:0,targetIds:[...(lesson.targetIds||[])],itemIndex:0,responses:[],access_policy:{allowed_access_conditions:[...ACCESS_CONDITIONS],extra_processing_available:true,parent_verbatim_available:true},teach_access_condition:null,teach_access_condition_source:"UNRECORDED",status:"ACTIVE"};
     const classwork=window.LEVEL_UP_SCIENCE_CLASSWORK?.get(id);
-    if(classwork&&!openTeaching){
+    if(classwork&&usePlacement){
       session.phase="LESSON_PLACEMENT";
       session.instructionDelivered=false;
       session.placement={version:"2026-11-28-v1",prompts:classwork.prompts,attempts:[],purpose:"LESSON_ROUTING_ONLY",masteryEvidence:false};
@@ -953,7 +962,7 @@
     state.activeSession=session;upsertSessionRecord(session);
     if(!await save("start lesson"))return;
     current={lesson,session};
-    if(session.placement)renderSciencePlacement();else renderLessonTeach();
+    if(session.phase==="LESSON_PLACEMENT")renderSciencePlacement();else renderLessonTeach();
   }
 
   function classworkHandoff(lessonId){
@@ -1150,6 +1159,10 @@
     if(!("speechSynthesis" in window)){alert("Read-aloud is not supported in this browser.");return;}
     const blocks=current.lesson.stagedTeach?[current.lesson.teach[current.session.teachIndex||0]]:current.lesson.teach;
     let t=VISUAL_TEACHING?.supported(current.lesson)?VISUAL_TEACHING.readText(current.lesson,current.session.teachIndex||0,VISUAL_TEACHING.modelFor(current.lesson,current.session)):blocks.map(x=>x.join(" ")).join(" ");
+    if(current.lesson.id==="SCI.MOTION.NEWTON_2"){
+      const index=current.session.teachIndex||0;
+      t+=" "+window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawReadout(index,current.session.secondLawRevealed?.[index]);
+    }
     t+=" "+(window.LEVEL_UP_ACADEMIC_ACTIVITIES?.narration(current.lesson,current.session)||"");
     if(current.lesson.id==="SCI.MOTION.MAGNETS")t+=" "+(window.LEVEL_UP_REPAIR?.schoolwork(false)||"").replace(/<[^>]*>/g," ").replaceAll("&amp;","&");
     current.session.teach_access_condition="SYSTEM_READ_ALOUD";

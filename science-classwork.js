@@ -34,12 +34,12 @@
     id:second,title:'Newton’s Second Law: Find Force or Mass',schoolTag:'Motion & Forces',stagedTeach:true,
     targetIds:['SCI.S8P3C.FORCE_MASS_ACCELERATION_EVIDENCE'],
     teach:[
-      ['Name the quantities','In F = ma, F means net force.'],
-      ['Find force','Multiply mass by acceleration.'],
-      ['Find mass','Divide both sides by acceleration.'],
-      ['Bigger numbers · force','Choose the missing quantity.'],
-      ['Bigger numbers · mass','Choose what to divide by.'],
-      ['Choose the operation','Identify the unknown. Then choose the operation.']
+      ['Why the same push moves carts differently','Push an empty cart and a loaded cart equally hard. The empty cart gains speed faster. With the same net force, more mass means less acceleration. With the same mass, more net force means more acceleration.'],
+      ['Why finding force uses multiplication','Each kilogram needs 2 newtons to accelerate at 2 m/s². The cart has five kilograms, so it needs five groups of 2 newtons. Multiply to find the total net force.'],
+      ['Why finding mass uses division','We know the total force and the force needed per kilogram. At 3 m/s², each kilogram needs 3 newtons. Divide 24 newtons into groups of 3 to find how many kilograms.'],
+      ['Try a larger vehicle','The truck needs 4 newtons per kilogram to accelerate at 4 m/s². You know its mass. Which quantity are you finding?'],
+      ['Find the load from its motion','The truck needs 6 newtons per kilogram to accelerate at 6 m/s². You know the total net force. What do you divide by to find the mass?'],
+      ['Explain your choice','Ask what the problem gives you. Are you finding a total force or how many kilograms that force accelerates? Say why your operation fits before you calculate.']
     ],
     checks:[
       example('NEWTON2-F-guided-v1','A 4 kg buggy accelerates at 3 m/s². Enter the magnitude of net force in newtons.','12','F = 4 × 3 = 12 N.','GUIDED_PRACTICE'),
@@ -117,13 +117,17 @@
     if(id===third)return '<figure class="motion-figure"><svg viewBox="0 0 450 120" role="img" aria-label="The wall pushes the skater left. The skater pushes the wall right. The arrows have equal lengths and act on different objects."><g fill="currentColor" text-anchor="middle"><text x="110" y="95">Skater</text><text x="340" y="95">Wall</text></g><path d="M150 50H60m16-12L60 50l16 12M300 50h90m-16-12l16 12-16 12" stroke="currentColor" fill="none" stroke-width="5"/></svg><figcaption>Equal-length arrows. The receiving object is named below each arrow.</figcaption></figure>';
     return '';
   }
-  const results=['Net force (N) · Mass (kg) · Acceleration (m/s²)',
-    'F = 5 × 2 = 10 N east','F ÷ a = m. 24 ÷ 3 = 8 kg. Check: 8 × 3 = 24 N.',
+  const results=['F = m × a. Net force (F) is the combined push or pull. Mass (m) tells how much the cart resists a change in motion. Acceleration (a) tells how quickly velocity changes. Acceleration points in the direction of the net force.',
+    'F = 5 × 2 = 10 N east','F = m × a. Divide both sides by a to leave m alone. 24 ÷ 3 = 8 kg. Check: 8 × 3 = 24 N.',
     'F = 20,000 × 4 = 80,000 N','120,000 ÷ 6 = 20,000 kg. Check: 20,000 × 6 = 120,000 N.',
     'Find force: multiply m × a. Find mass: divide F ÷ a.'];
+  function secondLawReadout(index,revealed){
+    return revealed||index===0||index===5?results[index]:'';
+  }
   function secondLawScreen(index,revealed){
     const picture=index>0&&index<5?diagram(second,index):'';
-    return picture+(revealed||index===0||index===5?`<p class="model-result">${results[index]}</p>`:'');
+    const readout=secondLawReadout(index,revealed);
+    return picture+(readout?`<p class="model-result">${readout}</p>`:'');
   }
-  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram,secondLawScreen};
+  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram,secondLawScreen,secondLawReadout};
 })();
