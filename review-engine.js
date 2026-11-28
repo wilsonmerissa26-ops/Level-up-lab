@@ -2,6 +2,7 @@
   const SKILL_IDS = Object.freeze([
     ...(window.LEVEL_UP_SCHOOL_SCIENCE?.lessons||[]).map(l=>l.id),
     ...(window.LEVEL_UP_MOTION?.lessons||[]).map(l=>l.id),
+    ...(window.LEVEL_UP_SCIENCE_CLASSWORK?.lessons||[]).map(l=>l.id),
     ...(window.LEVEL_UP_CODING?.lessons||[]).map(l=>l.id),
     ...(window.LEVEL_UP_SCHOOL_ACADEMICS?.lessons||[]).map(l=>l.id),
     "SCI.SPS7A.ENERGY_FORMS",
@@ -235,6 +236,12 @@
       if(options?.legacyWeight&&source.contentVersion){q={...source,contentVersion:null};if(index===2){const n=({'Day 2':2,'Day 7':3,'Day 21':4})[w]??2;q.q=`For experiment ${n}, a helmet liner makes stopping take longer for the same momentum change. Average impact force…`;q.why='Average net force magnitude is momentum change / stopping time.';}}
       return choice(q.q,q.choices[q.answer],q.choices.filter((_,i)=>i!==q.answer),r,{why:q.why,transfer:q.transfer===true,contentVersion:q.contentVersion||null});
     });
+  }
+
+  const classwork=window.LEVEL_UP_SCIENCE_CLASSWORK;
+  for(const lesson of classwork?.lessons||[]){
+    generators[lesson.id]=(_,windowLabel)=>classwork.delayedChecks(lesson,windowLabel)
+      .map(q=>free(q.q,q.free,q.why,{transfer:q.transfer}));
   }
 
   function generateReview(skillId,windowLabel,reviewId,options={}){

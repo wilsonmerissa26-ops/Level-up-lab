@@ -35,6 +35,15 @@ assert.throws(()=>V.reduce(path,0,s,'r1',0));assert.throws(()=>V.reduce(path,0,s
 const velocity=C.science.find(l=>l.id==='SCI.MOTION.VELOCITY_GRAPH');let vel=V.reduce(velocity,2,V.initial(velocity),'pattern','negative');assert.equal(V.results('velocityGraph',vel).acceleration,-2);assert.match(V.render(velocity,{teachIndex:2,teachingLab:{steps:{2:vel}}}),/−?2|\-2/);
 const base=V.initial('SCI.MOTION.GRAVITY');const g=V.results('gravity',base);assert.equal(V.results('gravity',{...base,r:8}).force,g.force/4);assert.equal(V.results('gravity',{...base,m1:50,m2:50}).force,g.force*4);
 for(const mass of [1,3,6])for(const right of [0,10,24])for(const left of [0,4,24]){const r=V.results('forces',{mass,right,left});assert.equal(r.acceleration,(right-left)/mass);}
+const garage=ctx.LEVEL_UP_CONTENT.science.find(lesson=>lesson.id==='SCI.MOTION.FORCES');
+const garageReadout=(right,left)=>V.render(garage,{teachIndex:2,teachingLab:{steps:{2:{mass:3,right,left}}}});
+assert.match(garageReadout(10,4),/Two carts with equal horizontal pushes and different masses/);
+assert.doesNotMatch(garageReadout(10,4),/Acceleration:|friction|concept-repair/);
+const compareLoads=(right,left)=>V.render(garage,{teachIndex:2,teachingLab:{steps:{2:{mass:3,right,left,revealed:2}}}});
+assert.match(compareLoads(10,4),/Acceleration: \+2 and \+1/);
+assert.match(compareLoads(4,10),/Acceleration: -2 and -1/);
+assert.match(compareLoads(4,4),/Acceleration: 0 and 0/);
+
 for(const friction of [false,true])for(const rampStep of [0,1,2]){const r=V.results('mechanical',{friction,rampStep});assert(Math.abs(r.pe+r.ke+r.thermal-98)<1e-10);assert(r.ke>=0&&r.thermal>=0);}
 for(const finalTemp of [10,20,35,70])for(const sampleMass of [10,20,50]){const r=V.results('calorimetry',{finalTemp,initialTemp:20,sampleMass,specificHeat:4});assert.equal(r.Q,sampleMass*4*(finalTemp-20));}
 for(const frequency of [1,2,3,4]){const r=V.results('wave',{frequency});assert.equal(r.wavelength*frequency,12);}
@@ -62,4 +71,51 @@ await ctx.MLUL.advanceScienceTeach();assert.equal(T.current().session.teach_acce
 ctx.location.hash='#science-gap';T.state().scienceGapActiveSession={status:'ACTIVE'};ctx.MLUL.readCurrentPage();assert(spoken.join(' ').includes('directions only'));assert(!spoken.join(' ').includes('battery terminals'));assert(T.shell('').includes('Read instructions'));
 T.state().scienceGapActiveSession=null;ctx.location.hash='#dashboard';elements.delete('teachAccess');elements.set('learningPage',{innerText:'Your daily directions: start a science lesson.'});ctx.MLUL.readCurrentPage();assert(spoken.join(' ').includes('Your daily directions'));
 assert(ctx.LEVEL_UP_STATE_INTEGRITY.validateCurrentState(T.state()));
+// Current classwork placement stays separate from formal mastery and prior-instruction evidence.
+vm.runInNewContext(read('science-classwork.js'),ctx,{filename:'science-classwork.js'});
+vm.runInNewContext(read('review-engine.js'),ctx,{filename:'review-engine.js'});
+const secondLaw='SCI.MOTION.NEWTON_2';
+const thirdLaw='SCI.MOTION.NEWTON_3';
+const classwork=ctx.LEVEL_UP_SCIENCE_CLASSWORK;
+assert.equal(classwork.priorities[0],secondLaw);
+assert.equal(classwork.priorities[2],thirdLaw);
+assert.equal(classwork.lessons.find(lesson=>lesson.id===secondLaw).checks.filter(check=>check.free).length,6);
+for(const lesson of classwork.lessons){
+  const reviews=['Day 2','Day 7','Day 21'].flatMap(w=>ctx.LEVEL_UP_REVIEW_ENGINE.generateReview(lesson.id,w,w));
+  assert.equal(new Set(reviews.map(item=>item.q)).size,6);
+  assert(reviews.every(item=>!lesson.checks.some(check=>check.q===item.q)));
+}
+T.reset();
+await ctx.MLUL.startLesson(secondLaw,'science');
+assert.equal(T.current().session.instructionDelivered,false);
+assert.match(elements.get('app').innerHTML,/Quick check · 1 of 2/);
+elements.set('freeAnswer',{value:'21 newtons'});
+elements.set('selfReportNoHelp',{checked:true});
+await ctx.MLUL.routeSciencePlacement('answer');
+T.reload();
+assert.equal(T.current().session.placement.attempts.length,1);
+elements.set('freeAnswer',{value:'9 kg'});
+await ctx.MLUL.routeSciencePlacement('answer');
+assert.match(elements.get('app').innerHTML,/Week 15 Day 9/);
+assert.match(elements.get('app').innerHTML,/Open teaching/);
+assert.equal(Object.keys(T.state().trackASkillState).length,0);
+assert.equal(T.state().evidence.length,0);
+await ctx.MLUL.routeSciencePlacement('finish');
+assert.equal(T.state().activeSession,null);
+assert.equal(T.state().lessonState[secondLaw],undefined);
+assert(classwork.passed(T.state(),secondLaw));
+await ctx.MLUL.startLesson(secondLaw,'science');
+assert.match(elements.get('app').innerHTML,/earlier quick check is saved/);
+assert.equal(T.current(),null);
+assert.equal(classwork.correct('−5 N','-5','Enter net force in newtons.'),true);
+assert.equal(classwork.correct('21 kg','21','Enter net force in newtons.'),false);
+T.reset();
+await ctx.MLUL.startLesson(secondLaw,'science');
+elements.set('freeAnswer',{value:'21'});
+await ctx.MLUL.routeSciencePlacement('answer');
+elements.set('freeAnswer',{value:'8'});
+await ctx.MLUL.routeSciencePlacement('answer');
+assert.equal(T.current().session.teachIndex,2);
+assert.equal(T.current().session.instructionDelivered,true);
+assert.match(elements.get('app').innerHTML,/Divide both sides/);
 console.log('Visual teaching: 48 lessons, four-stage visuals, physics oracles, coding sandbox, saved model/recovery, universal reading and diagnostic access PASS');

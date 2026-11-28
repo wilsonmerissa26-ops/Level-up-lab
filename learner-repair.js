@@ -13,6 +13,19 @@
  ];
  for(const l of [...(C.science||[]),...(C.math||[]),...(C.ela||[]),...(C.coding||[])])l.teach=l.teach.map(block=>block.map(t=>shorter.reduce((text,[a,b])=>text.split(a).join(b),t)));
  const legacyChecks=Object.fromEntries([...(C.science||[]),...(C.math||[]),...(C.ela||[]),...(C.coding||[])].map(l=>[l.id,JSON.parse(JSON.stringify(l.checks))]));
+ const racingGarage=C.science.find(lesson=>lesson.id==='SCI.MOTION.FORCES');
+ const garageRubric=[
+  'Show 18 N east and 6 N west on the chosen sled. Label weight below and the balancing normal force above.',
+  'The net horizontal force is 12 N east for both. The 4 kg sled accelerates at 3 m/s² east and the 8 kg sled at 1.5 m/s² east.',
+  'For the same net force, doubling the mass halves the acceleration.'
+ ];
+ if(racingGarage)racingGarage.checks=racingGarage.checks.map(check=>check.id==='FORCES-explain'?{
+  ...check,
+  id:'FORCES-explain.v20261128r2',
+  q:'Two supply sleds move on level ice. Each receives an 18 N push east and a 6 N opposing push west. One sled has a mass of 4 kg and the other has a mass of 8 kg. Draw and label the forces on one sled, calculate both accelerations, and explain why they differ.',
+  rubric:garageRubric,
+  why:garageRubric.join(' ')
+ }:check);
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const gaps={
  'SCI.CIRCUITS.DATA':[['The factor you deliberately change is the independent variable. The measured response is the dependent variable.','Here, resistance is the independent variable. Current is the dependent variable. Keep voltage controlled.'],['Worked example: set voltage to 12 V and choose several resistances. Record the resulting current for each resistance.']],
@@ -63,8 +76,8 @@
 (() => {
  const R=window.LEVEL_UP_REPAIR,C=window.LEVEL_UP_CONTENT;
  const priorityIds=['SCI.MOTION.WEIGHT','SCI.MOTION.GRAVITY','SCI.MOTION.MAGNETS'];
- const scienceOrder=()=>[...priorityIds.map(id=>C.science.find(l=>l.id===id)).filter(Boolean),...C.science.filter(l=>!priorityIds.includes(l.id))];
- const scienceNext=state=>{const list=scienceOrder();return list.find(l=>state.lessonState?.[l.id]?.status!=='COMPLETED')||list[0];};
+ const scienceOrder=()=>{const order=window.LEVEL_UP_SCIENCE_CLASSWORK?.priorities||priorityIds;return [...order.map(id=>C.science.find(l=>l.id===id)).filter(Boolean),...C.science.filter(l=>!order.includes(l.id))];};
+ const scienceNext=state=>{const list=scienceOrder();return list.find(l=>state.lessonState?.[l.id]?.status!=='COMPLETED'&&!window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(state,l.id))||list[0];};
  function schoolwork(showLaunch=true){return `<section class="card"><h3>Bring this back to schoolwork</h3><p>Study priorities from the school records reviewed November 18: Lessons 6, 7, and 9. Check Classroom for newer directions.</p><h4>Electricity and magnetism recovery checklist</h4>${showLaunch?'<button class="btn" onclick="window.MLUL.startLesson(\'SCI.MOTION.MAGNETS\',\'science\')">Open Lesson 9 beside this checklist</button>':''}<p>Open “Week 13 Day 16 (Electricity &amp; Magnetism) DLD #2” in Google Classroom.</p><ol><li>Watch the videos attached to that assignment.</li><li>Complete Magnets Doodle Notes using the teacher’s directions.</li><li>Complete the Generators Virtual Lab using actual simulation observations.</li><li>Attach the required work and check the Classroom submission status.</li></ol><p>Check the current deadline and late-credit directions with your teacher. Completing app practice does not submit this assignment.</p><h4>For your motion and free-fall lab</h4><p>Check feedback on previously submitted labs before resubmitting work.</p><ul><li>Label time and the measured quantity with units on your graphs.</li><li>Average comparable trials: add their values, then divide by the number of valid trials.</li><li>Use the start and end times from your own lab. Practice example: 15 s to 25 s gives 10 s elapsed. Acceleration = change in velocity ÷ elapsed time.</li><li>Use actual measured values to explain slopes and measurement limits.</li><li>Keep gravitational weight separate from impact force during stopping.</li></ul><p>Missing observations must be recovered through the teacher’s approved procedure. Practice numbers are not your lab measurements.</p></section>`;}
  Object.assign(R,{scienceOrder,scienceNext,schoolwork,priorityIds});
 
@@ -86,8 +99,8 @@
 (() => {
  const R=window.LEVEL_UP_REPAIR,C=window.LEVEL_UP_CONTENT;
  const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function subject(s,key,allowed){const all=C[key]||[],list=key==='science'?R.scienceOrder():key==='math'?[...all.filter(l=>l.id.startsWith('MATH.SCHOOL.')),...all.filter(l=>!l.id.startsWith('MATH.SCHOOL.'))]:all,title={science:'Science missions',math:'Math missions',ela:'Reading and writing missions',coding:'Coding missions'}[key];const ready=l=>!l.prereq||s.lessonState?.[l.prereq]?.status==='COMPLETED',first=list.find(l=>ready(l)&&s.lessonState?.[l.id]?.status!=='COMPLETED')||list.find(ready);
- return `<section class="card"><h2>${title}</h2><p>${key==='science'?'Start with Lessons 6 and 7: mass, free fall, and gravity. Lesson 9 supports the electricity and magnetism recovery work.':key==='coding'?'Build something small. Test it. Explain what it does.':'See an example, try it, and explain your thinking.'}</p>${first?`<h3>${e(first.title)}</h3><button class="btn primary" ${allowed&&!s.activeSession?'':'disabled'} onclick="window.MLUL.startLesson('${first.id}','${key}')">Start this mission</button>`:''}<p>You can save and take a break.</p></section>${key==='science'?R.schoolwork():''}<section class="card student-missions"><h3>Choose a mission</h3>${list.map(l=>`<article class="lesson-card"><h4>${e(l.title)}</h4><p>${s.lessonState?.[l.id]?.status==='COMPLETED'?'Practiced before. You can revisit it.':ready(l)?'Ready when you are.':'Finish the earlier lesson first.'}</p><button class="btn" ${allowed&&ready(l)?'':'disabled'} onclick="window.MLUL.startLesson('${l.id}','${key}')">${s.lessonState?.[l.id]?.status==='COMPLETED'?'Go back over this':'Open mission'}</button></article>`).join('')}</section>`;
+ function subject(s,key,allowed){const all=C[key]||[],list=key==='science'?R.scienceOrder():key==='math'?[...all.filter(l=>l.id.startsWith('MATH.SCHOOL.')),...all.filter(l=>!l.id.startsWith('MATH.SCHOOL.'))]:all,title={science:'Science missions',math:'Math missions',ela:'Reading and writing missions',coding:'Coding missions'}[key];const ready=l=>!l.prereq||s.lessonState?.[l.prereq]?.status==='COMPLETED',first=list.find(l=>ready(l)&&s.lessonState?.[l.id]?.status!=='COMPLETED'&&(key!=='science'||!window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(s,l.id)))||list.find(ready);
+ return `<section class="card"><h2>${title}</h2><p>${key==='science'?'Start with Newton’s second law, then force diagrams, Newton’s third law, and motion graphs. Use the generator lesson for DLD #2.':key==='coding'?'Build something small. Test it. Explain what it does.':'See an example, try it, and explain your thinking.'}</p>${first?`<h3>${e(first.title)}</h3><button class="btn primary" ${allowed&&!s.activeSession?'':'disabled'} onclick="window.MLUL.startLesson('${first.id}','${key}')">Start this mission</button>`:''}<p>You can save and take a break.</p></section>${key==='science'?R.schoolwork():''}<section class="card student-missions"><h3>Choose a mission</h3>${list.map(l=>`<article class="lesson-card"><h4>${e(l.title)}</h4><p>${s.lessonState?.[l.id]?.status==='COMPLETED'?'Practiced before. You can revisit it.':ready(l)?'Ready when you are.':'Finish the earlier lesson first.'}</p><button class="btn" ${allowed&&ready(l)?'':'disabled'} onclick="window.MLUL.startLesson('${l.id}','${key}')">${s.lessonState?.[l.id]?.status==='COMPLETED'?'Go back over this':'Open mission'}</button></article>`).join('')}</section>`;
  }
  R.subject=subject;
 })();

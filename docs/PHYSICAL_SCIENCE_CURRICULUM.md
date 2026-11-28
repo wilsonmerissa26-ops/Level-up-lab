@@ -107,3 +107,31 @@ Future Science Track A must:
 8. Add curriculum-level Parent View progress by performance dimension
 
 No existing Michael evidence should be reset during these additions.
+
+## Teaching and learning plan for Motion & Forces
+
+Use the observed class sequence to guide the original, reusable lesson catalog. The class used distance and velocity graphs, a wind-up toy investigation, force diagrams, free fall, and Newton's laws. The standards spine above remains the Grade 8 curriculum. Course-specific equation depth and lab directions belong with the school extension.
+
+| Order | Teach and model | Independent performance |
+| --- | --- | --- |
+| 1. Motion quantities and graphs | Show the same trip as a route, table, distance or position plot, and velocity plot. Model axes, interval length and direction before introducing rate calculations. | Label a new graph, work out the slope over an interval and explain what it represents with units. |
+| 2. Racing Garage | Select one object, label its forces, find signed net force, and compare two masses under the same pushes. Change the push separately. Contrast constant velocity with acceleration. Teach third-law pairs across two objects. | Draw a force diagram for a supply sled, find both accelerations and explain the controlled comparison. Use later review for fresh force and acceleration contexts. |
+| 3. Mass, weight, free fall and gravity | Keep mass fixed while changing local gravity. Compare weights and fall accelerations. Explore mass and center separation one factor at a time. | Explain why two different masses in the same ideal free fall share an acceleration and defend a prediction from a new model. |
+| 4. Lab evidence | Model repeat trials, axes and units, mean, elapsed time, claim, evidence and limitation. | Use an unfamiliar dataset to show a calculation and connect a claim to specific values. Classroom lab work uses the learner's own observations. |
+| 5. Cumulative review | Retrieve energy transformations, circuits and generator induction, then waves and boundary behavior. Keep matter on the permanent course map. Check local scope before prioritizing machines and work. | Identify the relationship that applies in a different situation, explain the decision, and revisit the skill after a delay. |
+
+Use I Show, We Try and independent application within the existing lesson. If placement is unclear, use the existing Science Gap checks with a fresh, uncoached task before instruction and keep the supported response separate. Existing instruction and practice records retain their evidence status. Record the support and task type in the learner profile. Video quiz scores and interactive model changes support instruction planning. Independent explanation, unfamiliar application and delayed retention are separate evidence.
+
+Keep class-specific assignment links and records in the schoolwork workflow. Reusable workshop content uses fictional contexts and original numbers. Local videos, student scores, names, and assignment records are excluded from the new lesson content. Version changed assessment items so earlier answers retain their original meaning.
+
+### Current schoolwork priority
+
+| Priority | Platform lesson | Classroom application |
+| --- | --- | --- |
+| 1 | Newton’s second law. Identify the unknown, show why F = m × a and m = F ÷ a, and practice three of each with different values. | Week 15 Day 9 worksheet |
+| 2 | Racing Garage force diagrams. Identify one object, show direction and relative force using arrows, combine opposing forces, then describe zero net force on a moving object. | Week 15 Day 8 force-diagram work |
+| 3 | Newton’s third law. Label the two interacting objects and draw equal, opposite forces on their respective objects. | Week 15 Day 10 worksheet |
+| 4 | Motion quantities, both motion graphs and lab reasoning. Compare slope meanings, elapsed intervals and evidence from actual trials. | Week 14 graph work and Week 15 acceleration/free-fall lab |
+| 5 | Generator recovery. The existing induction workshop leads to the teacher’s DLD #2 notes and virtual lab. The approved Blackout Generator Parts A and B specification is needed to build those two parts as agreed. | Digital Learning Day #2 |
+
+The start-of-lesson check samples the skills without examples or hints. Correct, self-reported unassisted answers can route to schoolwork. Teaching remains available from the check and its result. When the force calculation is correct and the mass calculation is incorrect, open at the rearrangement. Placement responses are saved separately from lesson practice and do not change formal Track A mastery. Existing reviews remain available. Work and machines and additional waves, Ohm’s law and circuits work are on hold pending scope confirmation. Existing circuits teaching covers paths, voltage/current/resistance, rearrangement, and series/parallel circuits.

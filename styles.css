@@ -685,3 +685,12 @@ footer{margin:22px 0;color:#8496ad;font-size:12px;text-align:center}
 
 .annotation{display:block;text-align:left;background:#13263c;color:#edfaff;border:1px solid #54718b;border-radius:10px;padding:12px;margin:8px 0;line-height:1.6;width:100%}.annotation.selected{background:#12535a;border-color:#8bf2df}.concept-repair input[type=range]{width:100%;min-height:44px;accent-color:#79e7d8}.concept-repair svg{display:block;width:100%;max-width:600px;height:auto}
 .student-today #dailyTasks>button,.student-today #dailyTasks>label[for]{display:block;margin-top:14px;margin-bottom:12px}.academic-activity .practice-passage{padding:16px;border:1px solid #54718b;background:#172b43;line-height:1.8;border-radius:12px;margin-bottom:14px}.academic-activity table{width:100%;border-collapse:collapse;margin:12px 0}.academic-activity th,.academic-activity td{border:1px solid #54718b;padding:8px;text-align:center}.academic-graph{display:block;width:100%;max-width:640px;height:auto;margin:12px 0}
+
+@media (orientation: landscape) and (max-height: 820px) {
+  .science-rebuild .visual-workshop .teaching-picture { max-height: 168px !important; }
+  .science-rebuild .motion-figure { max-width: 410px; margin-block: 6px; padding: 5px; }
+  .science-rebuild .motion-figure svg { max-height: 136px; }
+  .science-rebuild .visual-workshop { line-height: 1.35; }
+  .science-rebuild p, .science-rebuild h3 { margin-block: 6px; }
+  .science-rebuild .model-result { padding: 7px 10px; }
+}
