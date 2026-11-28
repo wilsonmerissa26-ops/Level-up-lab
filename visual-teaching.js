@@ -357,7 +357,7 @@
   const picture=velocity+cart(x,s.mass)+(compare?pair(x,27)+cart(480,s.mass*2)+pair(480,54):vertical);
   const direction=net<0?' left':net>0?' right':'';
   const result=compare&&revealed?`At ${s.mass} kg, acceleration = ${f(Math.abs(net/s.mass))} m/s²${direction}. At ${s.mass*2} kg under the same horizontal pushes, acceleration = ${f(Math.abs(net/(s.mass*2)))} m/s²${direction}.`:'';
-  const displayed=compare&&revealed?`Acceleration: ${signed(net/s.mass)} and ${signed(net/(s.mass*2))} m/s²`:'';
+  const displayed=compare&&revealed?`Acceleration: ${signed(net/s.mass)} and ${signed(net/(s.mass*2))} m/s². Same net force: double the load, half the acceleration.`:'';
   const prompt=['Choose the cart as your object. Each arrow shows a force on it.','Right is positive. Add the rightward and leftward pushes.','Which cart accelerates more under the same pushes? Make a prediction before you compare.','The cart is already rolling. Make the opposing pushes equal.'][index];
   const outcome=index===1&&revealed?`+${s.right} − ${s.left} = ${signed(net)} N`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration. The cart keeps its speed.':'');
   const controls=index===1&&!revealed?button('Show net force','reveal',null):compare&&!revealed?button('Predict '+s.mass+' kg','predictLoad',s.mass)+button('Predict '+s.mass*2+' kg','predictLoad',s.mass*2):index===3&&!balanced?button('Balance the pushes','left',s.right):'';

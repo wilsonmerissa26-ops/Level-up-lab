@@ -1028,13 +1028,18 @@
     const access=window.LEVEL_UP_REPAIR?'':`<label>How was this block accessed?</label><select id="teachAccess" onchange="window.MLUL.markAccessObserved(this)">${accessOptions(session.teach_access_condition)}</select>`;
     const response=last&&!rebuilt?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
     const activity=window.LEVEL_UP_PROGRESSION?.activity(lesson,session);
-    const participation=activity?.applies?`<p class="model-result" role="status">${escapeHTML(activity.message)}</p>`:'';
-    const nextLabel=lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
+    const participation=activity?.applies&&activity.message?`<p class="model-result" role="status">${escapeHTML(activity.message)}</p>`:'';
+    const nextLabel=secondLaw?["Next: find force","Next: find mass","Next: use larger numbers","Next: find the larger mass","Next: choose the operation"][index]:lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
     const reveal=secondLaw&&index>0&&index<5&&!session.secondLawRevealed?.[index];
     const choiceButtons=index===3?[["Force","force"],["Mass","mass"]]:[["Acceleration","acceleration"],["Force","force"]];
-    const next=reveal&&index>=3?choiceButtons.map(([label,choice])=>`<button class="btn primary" onclick="window.MLUL.scienceTeachingAction('${choice}')">${label}</button>`).join(""):reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?'<button class="btn primary" onclick="window.MLUL.beginChecks()">Continue to supported practice</button>':`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
-    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${secondLaw?teaching:""}${model}${secondLaw&&session.secondLawChoices?.[index]?`<p>${index===3?'Force is unknown.':'Acceleration is the divisor.'}</p>`:""}${rebuilt?scienceTeachingHelp():window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${rebuilt&&index>0?'<button class="btn" onclick="window.MLUL.scienceTeachingAction(\'back\')">Back</button>':''}${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
+    const next=reveal&&index>=3?choiceButtons.map(([label,choice])=>`<button class="btn primary" onclick="window.MLUL.scienceTeachingAction('${choice}')">${label}</button>`).join(""):reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.beginChecks()">Continue to supported practice</button>`:`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
+    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card${rebuilt?" science-rebuild":""}"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${secondLaw?teaching:""}${model}${secondLaw&&session.secondLawChoices?.[index]?`<p>${secondLawChoiceFeedback(index,session.secondLawChoices[index])}</p>`:""}${rebuilt?scienceTeachingHelp():window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${rebuilt&&index>0?'<button class="btn" onclick="window.MLUL.scienceTeachingAction(\'back\')">Back</button>':''}${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
     renderSaveStatus();restoreDraftToUI();bindDraftAutosave();window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function secondLawChoiceFeedback(index,choice){
+    if(index===3)return choice==="force"?"You picked force. Mass and acceleration are given.":"You picked mass. It’s already given, so force is the unknown.";
+    return choice==="acceleration"?"You picked acceleration. Dividing by it leaves mass.":"You picked force. Divide by acceleration to leave mass on its own.";
   }
 
   function scienceTeachingHelp(){
@@ -1109,7 +1114,9 @@
       if(current?.session){if(previous)current.session.teachingLab=previous;else delete current.session.teachingLab;upsertSessionRecord(current.session);}
       alert("That change was not saved. Your last saved model is preserved.");return false;
     }
-    const scroll=window.scrollY||0;renderLessonTeach();window.scrollTo({top:scroll,behavior:"instant"});return true;
+    const scroll=window.scrollY||0;renderLessonTeach();window.scrollTo({top:scroll,behavior:"instant"});
+    if(action==="predictLoad"&&beforeModel.loadPrediction==null) ("speechSynthesis" in window)&&speak("Same net force: double the load, half the acceleration.");
+    return true;
   }
 
   async function advanceScienceTeach(){
@@ -1153,6 +1160,8 @@
   }
 
   async function beginChecks(){
+    const activity=window.LEVEL_UP_PROGRESSION?.activity(current?.lesson,current?.session);
+    if(activity?.applies&&!activity.ready)return;
     const sayBack=(document.getElementById("sayBack")?.value??"").trim();
     const teachSelector=document.getElementById("teachAccess");
     const teachAccess=validAccessCondition(teachSelector?.value||current.session.teach_access_condition);
