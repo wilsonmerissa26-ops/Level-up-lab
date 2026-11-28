@@ -357,11 +357,17 @@
   const picture=velocity+cart(x,s.mass)+(compare?pair(x,27)+cart(480,s.mass*2)+pair(480,54):vertical);
   const direction=net<0?' left':net>0?' right':'';
   const result=compare&&revealed?`At ${s.mass} kg, acceleration = ${f(Math.abs(net/s.mass))} m/s²${direction}. At ${s.mass*2} kg under the same horizontal pushes, acceleration = ${f(Math.abs(net/(s.mass*2)))} m/s²${direction}.`:'';
-  const displayed=compare&&revealed?`Acceleration: ${signed(net/s.mass)} and ${signed(net/(s.mass*2))} m/s². Same net force: double the load, half the acceleration.`:'';
-  const prompt=['Choose the cart as your object. Each arrow shows a force on it.','Right is positive. Add the rightward and leftward pushes.','Which cart accelerates more under the same pushes? Make a prediction before you compare.','The cart is already rolling. Make the opposing pushes equal.'][index];
-  const outcome=index===1&&revealed?`+${s.right} − ${s.left} = ${signed(net)} N`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration. The cart keeps its speed.':'');
-  const controls=index===1&&!revealed?button('Show net force','reveal',null):compare&&!revealed?button('Predict '+s.mass+' kg','predictLoad',s.mass)+button('Predict '+s.mass*2+' kg','predictLoad',s.mass*2):index===3&&!balanced?button('Balance the pushes','left',s.right):'';
-  return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p><svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${compare&&s.loadPrediction!=null?'<p>You predicted '+s.loadPrediction+' kg.</p>':''}${outcome?note(outcome):''}${controls}</section>`;
+  const displayed=compare&&revealed?`Acceleration: ${signed(net/s.mass)} and ${signed(net/(s.mass*2))} m/s², in left-to-right cart order. Same net force: double the load, half the acceleration.`:'';
+  const prompt=[
+   'A force is a push or a pull. The arrows show which way each force acts on this cart.',
+   'Net force is the combined push. Count right as positive and left as negative.',
+   'Acceleration is how quickly velocity changes. With the same net force, the heavier cart changes speed more slowly.',
+   'Equal pushes in opposite directions cancel. A cart already moving keeps its speed and direction when net force is zero.'
+  ][index];
+  const detail=index===0?'Gravity pulls down (weight). The floor pushes up (normal force). Those two balance, so we can focus on the sideways pushes.':index===1?`Start with the ${s.right} N rightward push. Subtract the ${s.left} N leftward push. A negative answer points left. A positive answer points right.`:index===2?'Both carts get the same pushes. Predict which cart’s speed will change more quickly.':balanced?'':'This cart is already moving right at 4 m/s. Make the pushes equal to see what happens.';
+  const outcome=index===1?`+${s.right} − ${s.left} = ${signed(net)} N. ${net===0?'The pushes balance.':`The net force points${direction}.`}`:displayed||(index===3&&balanced?'0 N net force · 0 m/s² acceleration. The cart keeps rolling right at 4 m/s.':'');
+  const controls=compare&&!revealed?button('Choose '+s.mass+' kg cart','predictLoad',s.mass)+button('Choose '+s.mass*2+' kg cart','predictLoad',s.mass*2):index===3&&!balanced?button('Make both pushes '+s.right+' N','left',s.right):'';
+  return `<section class="visual-workshop"><h3>${['One cart, four forces','Find the net force','Compare two loads','Balance the pushes'][index]}</h3><p>${e(prompt)}</p>${detail?`<p>${e(detail)}</p>`:''}<svg class="teaching-picture" style="max-height:300px" viewBox="0 0 640 260" role="img" aria-label="${e(compare?'Two carts with equal horizontal pushes and different masses. '+result:'Cart, mass, and force diagram.')}"><rect width="640" height="260" fill="#f1f8fa"/>${picture}</svg>${compare&&s.loadPrediction!=null?'<p>You predicted '+s.loadPrediction+' kg.</p>':''}${outcome?note(outcome):''}${controls}</section>`;
  }
  function render(lesson,session){const c=config(lesson);if(!c)return '';const index=Math.min(session.teachIndex||0,3),s=modelFor(lesson,session);
   if(c.family==='forces')return garageScreen(index,s);
