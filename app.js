@@ -936,6 +936,10 @@
     if(!studentRuntimeAllowed()){blockStudentRuntime();return}
     const lesson=lessonById(id);if(!lesson)return;
     if(!isReady(lesson)){alert("Finish the prerequisite first.");return}
+    if(!openTeaching&&window.LEVEL_UP_SCIENCE_CLASSWORK?.passed(state,id)){
+      document.getElementById("app").innerHTML=shell(`<section class="card"><h2>${escapeHTML(lesson.title)}</h2><p>Your earlier quick check is saved.</p>${classworkHandoff(id)}<button class="btn" onclick="window.MLUL.reteachLesson('${id}','science')">Open teaching</button></section>`);
+      renderSaveStatus();return;
+    }
     const ok=await persistenceHealthCheck();renderSaveStatus();
     if(!ok){alert("The app cannot verify persistence, so the lesson will not start.");return}
     const session={id:`sess_${Date.now()}`,mode:"LESSON",track:"B",subject,lessonId:id,startedAt:now(),phase:"TEACH",instructionDelivered:lesson.stagedTeach===true,teachIndex:0,targetIds:[...(lesson.targetIds||[])],itemIndex:0,responses:[],access_policy:{allowed_access_conditions:[...ACCESS_CONDITIONS],extra_processing_available:true,parent_verbatim_available:true},teach_access_condition:null,teach_access_condition_source:"UNRECORDED",status:"ACTIVE"};
@@ -1016,13 +1020,15 @@
     const {lesson,session}=current,staged=lesson.stagedTeach===true,index=Math.min(session.teachIndex||0,lesson.teach.length-1),last=!staged||index===lesson.teach.length-1;
     const blocks=staged?[lesson.teach[index]]:lesson.teach;
     const teaching=blocks.map((t,i)=>`<div class="teacher"><strong>${escapeHTML(staged?t[0]:'Teach '+(i+1))}</strong><p>${escapeHTML(staged?t[1]:t.join(' '))}</p></div>`).join('');
-    const diagram=staged&&index===1?(lesson.motionDiagram?window.LEVEL_UP_MOTION?.diagram(lesson.motionDiagram):lesson.academicDiagram?window.LEVEL_UP_SCHOOL_ACADEMICS?.diagram(lesson.academicDiagram):(window.LEVEL_UP_SCIENCE_CLASSWORK?.diagram(lesson.id)||window.LEVEL_UP_SCHOOL_SCIENCE?.diagram(lesson.diagram))):'';
+    const classworkDiagram=(index===1||index===2&&lesson.id==="SCI.MOTION.NEWTON_2")?window.LEVEL_UP_SCIENCE_CLASSWORK?.diagram(lesson.id,index):"";
+    const diagram=classworkDiagram||(staged&&index===1?(lesson.motionDiagram?window.LEVEL_UP_MOTION?.diagram(lesson.motionDiagram):lesson.academicDiagram?window.LEVEL_UP_SCHOOL_ACADEMICS?.diagram(lesson.academicDiagram):window.LEVEL_UP_SCHOOL_SCIENCE?.diagram(lesson.diagram)):'');
     const model=VISUAL_TEACHING?.supported(lesson)?VISUAL_TEACHING.render(lesson,session):(diagram||'')+teaching;
     const access=window.LEVEL_UP_REPAIR?'':`<label>How was this block accessed?</label><select id="teachAccess" onchange="window.MLUL.markAccessObserved(this)">${accessOptions(session.teach_access_condition)}</select>`;
     const response=last?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
     const activity=window.LEVEL_UP_PROGRESSION?.activity(lesson,session);
     const participation=activity?.applies?`<p class="model-result" role="status">${escapeHTML(activity.message)}</p>`:'';
-    const next=last?'<button class="btn primary" onclick="window.MLUL.beginChecks()">Continue to supported practice</button>':`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${['Follow the example','Try the model','Explain what changed'][index]||'Continue'}</button>`;
+    const nextLabel=VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
+    const next=last?'<button class="btn primary" onclick="window.MLUL.beginChecks()">Continue to supported practice</button>':`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
     document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${model}${window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
     renderSaveStatus();restoreDraftToUI();bindDraftAutosave();window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -1148,7 +1154,7 @@
   async function submitAnswer(){
     const q=current.lesson.checks[current.session.itemIndex];let raw="",correct=false;
     if(q.choices){const chosen=document.querySelector("input[name=answer]:checked");if(!chosen){alert("Choose your answer first.");return}const idx=Number(chosen.value);raw=q.choices[idx];correct=idx===q.answer}
-    else{const el=document.getElementById("freeAnswer");raw=el.value.trim();if(!raw){alert("Type your answer. 'I don't know' is allowed.");return}correct=q.rubric?null:answersMatch(raw,q.free)}
+    else{const el=document.getElementById("freeAnswer");raw=el.value.trim();if(!raw){alert("Type your answer. 'I don't know' is allowed.");return}correct=q.rubric?null:window.LEVEL_UP_SCIENCE_CLASSWORK?.get(current.lesson.id)?window.LEVEL_UP_SCIENCE_CLASSWORK.correct(raw,q.free,q.q):answersMatch(raw,q.free)}
     const selfReportNoHelp=document.getElementById("selfReportNoHelp")?.checked===true;
     const confidence=document.querySelector("input[name=confidence]:checked")?.value||"not_recorded";
     const accessSelector=document.getElementById("itemAccessCondition");

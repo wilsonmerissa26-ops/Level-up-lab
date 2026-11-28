@@ -37,9 +37,12 @@ const base=V.initial('SCI.MOTION.GRAVITY');const g=V.results('gravity',base);ass
 for(const mass of [1,3,6])for(const right of [0,10,24])for(const left of [0,4,24]){const r=V.results('forces',{mass,right,left});assert.equal(r.acceleration,(right-left)/mass);}
 const garage=ctx.LEVEL_UP_CONTENT.science.find(lesson=>lesson.id==='SCI.MOTION.FORCES');
 const garageReadout=(right,left)=>V.render(garage,{teachIndex:2,teachingLab:{steps:{2:{mass:3,right,left}}}});
-assert.match(garageReadout(10,4),/At 3 kg, acceleration = 2 m\/s² right\. At 6 kg under the same horizontal pushes, acceleration = 1 m\/s² right/);
-assert.match(garageReadout(4,10),/At 3 kg, acceleration = 2 m\/s² left\. At 6 kg under the same horizontal pushes, acceleration = 1 m\/s² left/);
-assert.match(garageReadout(4,4),/At 3 kg, acceleration = 0 m\/s²\. At 6 kg under the same horizontal pushes, acceleration = 0 m\/s²/);
+assert.match(garageReadout(10,4),/Two carts with equal horizontal pushes and different masses/);
+assert.doesNotMatch(garageReadout(10,4),/Acceleration:|friction|concept-repair/);
+const compareLoads=(right,left)=>V.render(garage,{teachIndex:2,teachingLab:{steps:{2:{mass:3,right,left,revealed:2}}}});
+assert.match(compareLoads(10,4),/Acceleration: \+2 and \+1/);
+assert.match(compareLoads(4,10),/Acceleration: -2 and -1/);
+assert.match(compareLoads(4,4),/Acceleration: 0 and 0/);
 
 for(const friction of [false,true])for(const rampStep of [0,1,2]){const r=V.results('mechanical',{friction,rampStep});assert(Math.abs(r.pe+r.ke+r.thermal-98)<1e-10);assert(r.ke>=0&&r.thermal>=0);}
 for(const finalTemp of [10,20,35,70])for(const sampleMass of [10,20,50]){const r=V.results('calorimetry',{finalTemp,initialTemp:20,sampleMass,specificHeat:4});assert.equal(r.Q,sampleMass*4*(finalTemp-20));}
@@ -86,12 +89,12 @@ T.reset();
 await ctx.MLUL.startLesson(secondLaw,'science');
 assert.equal(T.current().session.instructionDelivered,false);
 assert.match(elements.get('app').innerHTML,/Quick check · 1 of 2/);
-elements.set('freeAnswer',{value:'21'});
+elements.set('freeAnswer',{value:'21 newtons'});
 elements.set('selfReportNoHelp',{checked:true});
 await ctx.MLUL.routeSciencePlacement('answer');
 T.reload();
 assert.equal(T.current().session.placement.attempts.length,1);
-elements.set('freeAnswer',{value:'9'});
+elements.set('freeAnswer',{value:'9 kg'});
 await ctx.MLUL.routeSciencePlacement('answer');
 assert.match(elements.get('app').innerHTML,/Week 15 Day 9/);
 assert.match(elements.get('app').innerHTML,/Open teaching/);
@@ -100,6 +103,12 @@ assert.equal(T.state().evidence.length,0);
 await ctx.MLUL.routeSciencePlacement('finish');
 assert.equal(T.state().activeSession,null);
 assert.equal(T.state().lessonState[secondLaw],undefined);
+assert(classwork.passed(T.state(),secondLaw));
+await ctx.MLUL.startLesson(secondLaw,'science');
+assert.match(elements.get('app').innerHTML,/earlier quick check is saved/);
+assert.equal(T.current(),null);
+assert.equal(classwork.correct('−5 N','-5','Enter net force in newtons.'),true);
+assert.equal(classwork.correct('21 kg','21','Enter net force in newtons.'),false);
 T.reset();
 await ctx.MLUL.startLesson(secondLaw,'science');
 elements.set('freeAnswer',{value:'21'});

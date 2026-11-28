@@ -35,8 +35,8 @@
     targetIds:['SCI.S8P3C.FORCE_MASS_ACCELERATION_EVIDENCE'],
     teach:[
       ['Name the quantities','Net force is the combined force on one object, in newtons (N). Mass is measured in kilograms (kg). Acceleration is the change in velocity per second, in m/s². In F = ma, F means net force.'],
-      ['I show · find force','A 5 kg cart accelerates at 2 m/s² east. The unknown is net force. Multiply mass by acceleration: F = 5 × 2 = 10 N east.'],
-      ['We try · find mass','An unknown cart accelerates at 3 m/s² east under 24 N east. Start with F = ma. Divide both sides by a: F ÷ a = m. Here, 24 ÷ 3 = 8 kg. Multiply 8 × 3 to check the answer.'],
+      ['I show · find force','A 20,000 kg truck accelerates east at 4 m/s². Multiply F = 20,000 × 4 to get 80,000 N east.'],
+      ['We try · find mass','Divide both sides of F = ma by a. A truck with 120,000 N of net force and 6 m/s² of acceleration has mass 120,000 ÷ 6 = 20,000 kg.'],
       ['You explain · choose the operation','If force is missing, multiply m × a. If mass is missing, divide F ÷ a using a nonzero acceleration. Force and acceleration point in the same direction. Mass is a positive quantity.']
     ],
     checks:[
@@ -73,11 +73,28 @@
   const priorities=[second,'SCI.MOTION.FORCES',third,'SCI.MOTION.DISTANCE','SCI.MOTION.ACCELERATION',
     'SCI.MOTION.POSITION_GRAPH','SCI.MOTION.VELOCITY_GRAPH','SCI.MOTION.LAB','SCI.MOTION.MAGNETS'];
   const normalize=value=>String(value??'').trim().toLowerCase().replace(/^−/,'-').replace(/^(?:object )?([ab])[.]?$/,'$1');
-  const correct=(answer,expected)=>{
+  const units=[
+    [/newtons/i,/^(?:n|newtons?)$/],
+    [/kilograms/i,/^(?:kg|kilograms?)$/],
+    [/centimeters/i,/^(?:cm|centimeters?)$/],
+    [/m\/s²/i,/^(?:m\/s(?:²|\^?2)|meters per second squared)$/],
+    [/m\/s/i,/^(?:m\/s|meters per second)$/],
+    [/in meters/i,/^(?:m|meters?)$/],
+    [/in seconds/i,/^(?:s|sec|seconds?)$/],
+    [/in volts/i,/^(?:v|volts?)$/]
+  ];
+  const correct=(answer,expected,prompt)=>{
     const value=normalize(answer).replace(/[.!]$/,'');
-    return /^-?\d+$/.test(expected)?/^[+-]?\d+(?:\.\d+)?$/.test(value)&&Number(value)===Number(expected):value===expected;
+    if(!/^-?\d+$/.test(expected))return value===expected;
+    const match=/^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(.*)$/.exec(value);
+    if(!match||Number(match[1].replaceAll(',',''))!==Number(expected))return false;
+    return !match[2]||units.find(([questionUnit])=>questionUnit.test(prompt))?.[1].test(match[2])===true;
   };
-  const check=(prompts,answers)=>prompts.map(([,expected],index)=>correct(answers[index],expected));
+  const check=(prompts,answers)=>prompts.map(([prompt,expected],index)=>correct(answers[index],expected,prompt));
+  const passed=(state,id)=>(state.sessions||[]).some(session=>session.lessonId===id&&
+    session.phase==='LESSON_PLACEMENT_RESULT'&&session.status==='COMPLETED'&&
+    session.placement?.purpose==='LESSON_ROUTING_ONLY'&&session.placement.attempts?.length===activities[id]?.prompts.length&&
+    session.placement.attempts.every(attempt=>attempt.correct===true&&attempt.selfReportedNoHelp===true));
   function delayedChecks(lesson,windowLabel){
     const n=({'Day 2':3,'Day 7':5,'Day 21':7})[windowLabel]||3;
     const item=(q,free,why,transfer=false)=>({q,free:String(free),why,transfer});
@@ -89,10 +106,13 @@
       item(`In trial ${n}, a dock pushes a boat east. Which way does the boat push the dock? Type east or west.`,'west','The two forces act on different objects and point in opposite directions.',true)
     ];
   }
-  function diagram(id){
-    if(id===second)return '<div class="teacher"><strong>Choose the unknown first</strong><p>Find net force: F = m × a</p><p>Find mass: start with F = m × a. Divide both sides by a, so F ÷ a = m.</p></div>';
+  function diagram(id,index){
+    if(id===second){
+      const findMass=index===2;
+      return `<figure class="motion-figure"><svg width="560" height="180" viewBox="0 0 560 180" role="img" aria-label="${findMass?'The truck has unknown mass. Net force is 120,000 newtons east and acceleration is 6 meters per second squared east.':'The truck has a mass of 20,000 kilograms. Acceleration is 4 meters per second squared east.'}"><rect x="75" y="70" width="205" height="62" rx="8" fill="#0e7490"/><path d="M280 92h42l25 22v18h-67Z" fill="#0e7490"/><circle cx="116" cy="139" r="13" fill="#475569"/><circle cx="307" cy="139" r="13" fill="#475569"/><text x="178" y="108" fill="white" text-anchor="middle">${findMass?'Mass ?':'20,000 kg'}</text><g fill="none" stroke="currentColor" stroke-width="4"><path d="M350 107h155m-15-10l15 10-15 10"/><path d="M345 53h155m-15-10l15 10-15 10"/></g><g fill="currentColor" text-anchor="middle"><text x="420" y="34">${findMass?'a = 6 m/s²':'a = 4 m/s²'}</text><text x="425" y="89">${findMass?'F = 120,000 N':'Net force ?'}</text></g></svg></figure>`;
+    }
     if(id===third)return '<figure class="motion-figure"><svg viewBox="0 0 450 120" role="img" aria-label="The wall pushes the skater left. The skater pushes the wall right. The arrows have equal lengths and act on different objects."><g fill="currentColor" text-anchor="middle"><text x="110" y="95">Skater</text><text x="340" y="95">Wall</text></g><path d="M150 50H60m16-12L60 50l16 12M300 50h90m-16-12l16 12-16 12" stroke="currentColor" fill="none" stroke-width="5"/></svg><figcaption>Equal-length arrows. The receiving object is named below each arrow.</figcaption></figure>';
     return '';
   }
-  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,lessons,delayedChecks,diagram};
+  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram};
 })();

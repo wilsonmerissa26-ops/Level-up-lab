@@ -15,6 +15,7 @@
   }
   const s=V.modelFor(lesson,session),start=V.initial(lesson,2);
   if(lesson.id==='SCI.CIRCUITS.PATH'){const ready=s.closed&&s.returnWire&&s.copperRole==='conductor'&&s.rubberRole==='insulator';return {applies:true,ready,message:ready?'The beacon is lit and both materials are checked. Explain why it works.':'Close the switch, connect the return wire, and check copper and rubber before continuing.'};}
+  if(c.family==='forces')return {applies:true,ready:s.revealed>1,message:s.revealed>1?'Both results are visible. Compare the signed accelerations.':'Predict, then compare the accelerations.'};
   if(c.family==='codeGame')return {applies:true,ready:s.rule==='add'&&s.score>=s.goal,message:s.rule==='add'&&s.score>=s.goal?'Your event rule reached the goal. Explain the score changes.':'Use change score by 1, then collect enough stars to test your goal.'};
   const meaningful=(session.teachingLab?.actions||[]).some(a=>a.step===2&&a.changed===true&&fields[c.family]?.includes(a.action));
   const different=(fields[c.family]||[]).some(key=>JSON.stringify(s[key])!==JSON.stringify(start[key]));
