@@ -30,11 +30,32 @@
   };
   const example=(id,q,free,why,stage)=>({id,q,free,why,stage,performanceMode:'CALCULATION_APPLICATION'});
   const explanation=(id,q,rubric)=>({id,q,rubric,why:rubric.join(' '),stage:'GENERALIZE',performanceMode:'EXPLANATION'});
+  const secondLawIntro = [
+    ['Watch the carts','Run both carts and watch their speeds at each second.'],
+    ['Newton’s Second Law','With the same push, the heavier cart speeds up less. Push the same cart harder and it speeds up more.'],
+    ['Mass','Mass tells how much matter an object contains.'],
+    ['Net force','Net force is the total push or pull after combining forces and their directions.']
+  ];
+  const concept = (id,q,choices,answer,why) => ({id,q,choices,answer,why,stage:'INDEPENDENT_CHECK',performanceMode:'CONCEPT_APPLICATION'});
+  const secondLawConceptChecks = [
+    {...explanation('NEWTON2-own-words-v1','In your own words, what is Newton’s Second Law? Explain what happens when you push harder and when you make the cart heavier.',[
+      'With the same mass, a stronger net push makes the cart speed up faster.',
+      'With the same net push, a heavier cart speeds up more slowly.'
+    ]),parentReviewOnly:true},
+    concept('NEWTON2-same-push-v1','An empty cart and a loaded cart start together with the same net push. Which speeds up faster?',
+      ['The loaded cart','The empty cart','Both speed up at the same rate'],1,'The empty cart has less mass, so the same push speeds it up faster.'),
+    concept('NEWTON2-double-push-v1','You push the same cart twice as hard. What happens to how fast it speeds up?',
+      ['It speeds up at the same rate','It speeds up half as fast','It speeds up twice as fast'],2,'Doubling the net push doubles how fast the same cart speeds up.'),
+    {...explanation('NEWTON2-loaded-truck-v1','The same truck gets the same net push when it is empty and when it is loaded. Why does it take longer to reach highway speed with the load?',[
+      'The loaded truck has more mass.',
+      'The same net push produces less acceleration, so it gains speed more slowly.'
+    ]),parentReviewOnly:true}
+  ];
   C.science.push({
     id:second,title:'Newton’s Second Law: Find Force or Mass',schoolTag:'Motion & Forces',stagedTeach:true,
     targetIds:['SCI.S8P3C.FORCE_MASS_ACCELERATION_EVIDENCE'],
     teach:[
-      ['Watch the carts','Run both carts and watch their speeds at each second.'],
+      ...secondLawIntro,
       ['Find the net force','A 5 kg cart gains 2 m/s every second. Use F = m × a to find the net force that makes that happen.'],
       ['Find the mass','A 24 N net force makes the cart gain 3 m/s every second. In 24 = m × 3, what mass makes the equation true?'],
       ['Try a larger vehicle','You know the truck’s mass and how quickly it gains speed. Which quantity are you finding?'],
@@ -42,6 +63,7 @@
       ['Explain your choice','Ask what the problem gives you. Are you finding a total force or how many kilograms that force accelerates? Say why your operation fits before you calculate.']
     ],
     checks:[
+      ...secondLawConceptChecks,
       example('NEWTON2-F-guided-v1','A 4 kg buggy accelerates at 3 m/s². Enter the magnitude of net force in newtons.','12','F = 4 × 3 = 12 N.','GUIDED_PRACTICE'),
       example('NEWTON2-M-fade-v1','A buggy accelerates at 5 m/s² under 35 N. Enter its mass in kilograms.','7','m = 35 ÷ 5 = 7 kg.','FADE_HELP'),
       example('NEWTON2-F-independent-v1','A 9 kg rover accelerates at 4 m/s². Enter the magnitude of net force in newtons.','36','F = 9 × 4 = 36 N.','INDEPENDENT_CHECK'),
@@ -122,13 +144,16 @@
     'F = 20,000 × 4 = 80,000 N','120,000 ÷ 6 = 20,000 kg. Check: 20,000 × 6 = 120,000 N.',
     'Find force: multiply m × a. Find mass: divide F ÷ a.'];
   function secondLawReadout(index,revealed){
-    return revealed||index===0||index===5?results[index]:'';
+    const exampleIndex=secondLawExampleIndex(index);
+    return revealed||exampleIndex===5?results[exampleIndex]||'':'';
   }
+  const secondLawExampleIndex=index=>index===0?0:index-secondLawIntro.length+1;
   function secondLawScreen(index,revealed){
     if(index===0)return window.LEVEL_UP_VISUAL_TEACHING.cartRace(3,9,'<details><summary>Name what you saw</summary><p>At 3 m/s², speed rises by 3 m/s every second: 0, 3, 6, 9, 12 m/s.</p><p>'+results[0]+'</p></details>');
-    const picture=index>0&&index<5?diagram(second,index):'';
+    const exampleIndex=secondLawExampleIndex(index);
+    const picture=exampleIndex>0&&exampleIndex<5?diagram(second,exampleIndex):'';
     const readout=secondLawReadout(index,revealed);
     return picture+(readout?`<p class="model-result">${readout}</p>`:'');
   }
-  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram,secondLawScreen,secondLawReadout};
+  window.LEVEL_UP_SCIENCE_CLASSWORK={get:id=>activities[id],priorities,check,correct,passed,lessons,delayedChecks,diagram,secondLawExampleIndex,secondLawScreen,secondLawReadout};
 })();

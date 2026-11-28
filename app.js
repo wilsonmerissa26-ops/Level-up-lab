@@ -449,6 +449,12 @@
       session.teachIndex=0;
       session.draft=null;
     }
+    if(session.lessonId==="SCI.MOTION.NEWTON_2"&&session.phase==="TEACH"&&!session.secondLawConceptTeaching){
+      session.teachIndex=0;
+      session.questionSnapshot=JSON.parse(JSON.stringify(baseLesson.checks));
+      lesson.checks=session.questionSnapshot;
+      session.secondLawConceptTeaching=true;
+    }
     session.status="ACTIVE";
     session.resumedAt=now();
     state.activeSession=session;
@@ -958,6 +964,7 @@
       session.instructionDelivered=false;
       session.placement={version:"2026-11-28-v1",prompts:classwork.prompts,attempts:[],purpose:"LESSON_ROUTING_ONLY",masteryEvidence:false};
     }
+    if(id==="SCI.MOTION.NEWTON_2")session.secondLawConceptTeaching=true;
     session.questionSnapshot=JSON.parse(JSON.stringify(lesson.checks));session.questionBankVersion="2026-11-27-review-r3";
     state.activeSession=session;upsertSessionRecord(session);
     if(!await save("start lesson"))return;
@@ -1032,17 +1039,18 @@
     const classworkDiagram=(index===1||index===2&&lesson.id==="SCI.MOTION.NEWTON_2")?window.LEVEL_UP_SCIENCE_CLASSWORK?.diagram(lesson.id,index):"";
     const diagram=classworkDiagram||(staged&&index===1?(lesson.motionDiagram?window.LEVEL_UP_MOTION?.diagram(lesson.motionDiagram):lesson.academicDiagram?window.LEVEL_UP_SCHOOL_ACADEMICS?.diagram(lesson.academicDiagram):window.LEVEL_UP_SCHOOL_SCIENCE?.diagram(lesson.diagram)):'');
     const secondLaw=lesson.id==="SCI.MOTION.NEWTON_2";
+    const exampleIndex=secondLaw?window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawExampleIndex(index):null;
     const rebuilt=secondLaw||lesson.id==="SCI.MOTION.FORCES";
-    const model=secondLaw?window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawScreen(index,session.secondLawRevealed?.[index]):VISUAL_TEACHING?.supported(lesson)?VISUAL_TEACHING.render(lesson,session):(diagram||'')+teaching;
+    const model=secondLaw?window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawScreen(index,session.secondLawRevealed?.[exampleIndex]):VISUAL_TEACHING?.supported(lesson)?VISUAL_TEACHING.render(lesson,session):(diagram||'')+teaching;
     const access=window.LEVEL_UP_REPAIR?'':`<label>How was this block accessed?</label><select id="teachAccess" onchange="window.MLUL.markAccessObserved(this)">${accessOptions(session.teach_access_condition)}</select>`;
     const response=last&&!rebuilt?'<label for="sayBack">Your explanation (optional)</label><p>Explain the idea in your own words. A parent can type your exact words.</p><textarea id="sayBack" rows="3"></textarea>':'';
     const activity=window.LEVEL_UP_PROGRESSION?.activity(lesson,session);
     const participation=activity?.applies&&activity.message?`<p class="model-result" role="status">${escapeHTML(activity.message)}</p>`:'';
-    const nextLabel=secondLaw?["Next: find force","Next: find mass","Next: use larger numbers","Next: find mass with big numbers","Next: choose the operation"][index]:lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
-    const reveal=secondLaw&&index>0&&index<5&&!session.secondLawRevealed?.[index];
-    const choiceButtons=index===3?[["Force","force"],["Mass","mass"]]:[["Acceleration","acceleration"],["Force","force"]];
-    const next=reveal&&index>=3?choiceButtons.map(([label,choice])=>`<button class="btn primary" onclick="window.MLUL.scienceTeachingAction('${choice}')">${label}</button>`).join(""):reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.beginChecks()">Continue to supported practice</button>`:`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
-    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card${rebuilt?" science-rebuild":""}"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${secondLaw?teaching:""}${model}${secondLaw&&session.secondLawChoices?.[index]?`<p>${secondLawChoiceFeedback(index,session.secondLawChoices[index])}</p>`:""}${rebuilt?scienceTeachingHelp():window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${rebuilt&&index>0?'<button class="btn" onclick="window.MLUL.scienceTeachingAction(\'back\')">Back</button>':''}${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
+    const nextLabel=secondLaw?["Next: name the idea","Next: define mass","Next: define net force","Next: find force","Next: find mass","Next: use larger numbers","Next: find mass with big numbers","Next: choose the operation"][index]:lesson.id==="SCI.MOTION.FORCES"?["Next: find net force","Next: compare loads","Next: balance the pushes"][index]:VISUAL_TEACHING?.supported(lesson)?['Follow the example','Try the model','Explain what changed'][index]:['Follow the example','Try an example','Explain the rule'][index];
+    const reveal=secondLaw&&exampleIndex>0&&exampleIndex<5&&!session.secondLawRevealed?.[exampleIndex];
+    const choiceButtons=exampleIndex===3?[["Force","force"],["Mass","mass"]]:[["Acceleration","acceleration"],["Force","force"]];
+    const next=reveal&&exampleIndex>=3?choiceButtons.map(([label,choice])=>`<button class="btn primary" onclick="window.MLUL.scienceTeachingAction('${choice}')">${label}</button>`).join(""):reveal?'<button class="btn primary" onclick="window.MLUL.scienceTeachingAction(\'reveal\')">Show calculation</button>':last?`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.beginChecks()">Continue to supported practice</button>`:`<button class="btn primary" ${activity?.applies&&!activity.ready?'disabled':''} onclick="window.MLUL.advanceScienceTeach()">${nextLabel||'Continue'}</button>`;
+    document.getElementById('app').innerHTML=shell(`<div id="studentLesson" class="card${rebuilt?" science-rebuild":""}"><span class="pill purple">${escapeHTML(lesson.schoolTag)}</span><h2>${escapeHTML(lesson.title)}</h2><p>${staged?'Step '+(index+1)+' of '+lesson.teach.length:'Teaching'} · Work at your pace.</p>${secondLaw?teaching:""}${model}${secondLaw&&session.secondLawChoices?.[exampleIndex]?`<p>${secondLawChoiceFeedback(exampleIndex,session.secondLawChoices[exampleIndex])}</p>`:""}${rebuilt?scienceTeachingHelp():window.LEVEL_UP_REPAIR?.exercise(lesson,session)||''}${lesson.id==='SCI.MOTION.MAGNETS'?window.LEVEL_UP_REPAIR?.schoolwork(false)||'':''}${access}${response}${participation}<div class="row">${rebuilt&&index>0?'<button class="btn" onclick="window.MLUL.scienceTeachingAction(\'back\')">Back</button>':''}${next}<button class="btn" onclick="window.MLUL.manualSave()">Save</button><button class="btn" onclick="window.MLUL.saveAndExit()">Save & Exit</button></div></div>`);
     renderSaveStatus();restoreDraftToUI();bindDraftAutosave();window.scrollTo({top:0,behavior:'smooth'});
   }
 
@@ -1060,12 +1068,13 @@
     const {session,lesson}=current;
     if(!["SCI.MOTION.FORCES","SCI.MOTION.NEWTON_2"].includes(lesson.id))return;
     const index=session.teachIndex||0;
-    const choosing=lesson.id==="SCI.MOTION.NEWTON_2"&&((index===3&&["force","mass"].includes(action))||(index===4&&["acceleration","force"].includes(action)));
+    const exampleIndex=window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawExampleIndex(index);
+    const choosing=lesson.id==="SCI.MOTION.NEWTON_2"&&((exampleIndex===3&&["force","mass"].includes(action))||(exampleIndex===4&&["acceleration","force"].includes(action)));
     if(choosing){
-      session.secondLawChoices={...session.secondLawChoices,[index]:action};
+      session.secondLawChoices={...session.secondLawChoices,[exampleIndex]:action};
       action="reveal";
     }
-    if(action==="reveal")session.secondLawRevealed={...session.secondLawRevealed,[index]:true};
+    if(action==="reveal")session.secondLawRevealed={...session.secondLawRevealed,[exampleIndex]:true};
     else if(action==="back")session.teachIndex=Math.max(index-1,0);
     else session.scienceTeachingHelp=[...(session.scienceTeachingHelp||[]),{step:index,reason:Number(action),at:now(),assistance_level:"HINTED",masteryEvidence:false}];
     upsertSessionRecord(session);
@@ -1161,7 +1170,7 @@
     let t=VISUAL_TEACHING?.supported(current.lesson)?VISUAL_TEACHING.readText(current.lesson,current.session.teachIndex||0,VISUAL_TEACHING.modelFor(current.lesson,current.session)):blocks.map(x=>x.join(" ")).join(" ");
     if(current.lesson.id==="SCI.MOTION.NEWTON_2"){
       const index=current.session.teachIndex||0;
-      t+=" "+window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawReadout(index,current.session.secondLawRevealed?.[index]);
+      t+=" "+window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawReadout(index,current.session.secondLawRevealed?.[window.LEVEL_UP_SCIENCE_CLASSWORK.secondLawExampleIndex(index)]);
     }
     t+=" "+(window.LEVEL_UP_ACADEMIC_ACTIVITIES?.narration(current.lesson,current.session)||"");
     if(current.lesson.id==="SCI.MOTION.MAGNETS")t+=" "+(window.LEVEL_UP_REPAIR?.schoolwork(false)||"").replace(/<[^>]*>/g," ").replaceAll("&amp;","&");
@@ -1226,7 +1235,7 @@
     if(!await save("answer"))return;
     document.querySelectorAll("#learningPage input,#learningPage textarea,#learningPage select").forEach(x=>x.disabled=true);
     const submitButton=document.querySelector('button[onclick="window.MLUL.submitAnswer()"]');if(submitButton)submitButton.hidden=true;
-    const fb=document.getElementById("feedback");fb.className="feedback "+(correct?"good":"warn");fb.innerHTML=`<strong>${q.rubric?"Explanation saved for review":correct?"That fits the idea.":"Check this part:"}</strong><div class="small" style="margin-top:6px">${escapeHTML(q.why)}</div><div class="small muted" style="margin-top:6px">Read the explanation. Compare it with your answer.</div><button class="btn primary" style="margin-top:10px" onclick="window.MLUL.nextQuestion()">${current.session.itemIndex===current.lesson.checks.length-1?"Finish lesson":"Next"}</button>`;
+    const fb=document.getElementById("feedback");fb.className="feedback "+(correct||q.parentReviewOnly?"good":"warn");fb.innerHTML=`<strong>${q.rubric?"Explanation saved for review":correct?"That fits the idea.":"Check this part:"}</strong>${q.parentReviewOnly?"":`<div class="small" style="margin-top:6px">${escapeHTML(q.why)}</div><div class="small muted" style="margin-top:6px">Read the explanation. Compare it with your answer.</div>`}<button class="btn primary" style="margin-top:10px" onclick="window.MLUL.nextQuestion()">${current.session.itemIndex===current.lesson.checks.length-1?"Finish lesson":"Next"}</button>`;
   }
 
   async function nextQuestion(){
