@@ -86,6 +86,12 @@ for(const lesson of classwork.lessons){
   assert(reviews.every(item=>!lesson.checks.some(check=>check.q===item.q)));
 }
 T.reset();
+await ctx.MLUL.startLesson(garage.id,'science');
+assert.equal(T.current().session.phase,'TEACH');
+assert.match(elements.get('app').innerHTML,/A force is a push or a pull/);
+await ctx.MLUL.advanceScienceTeach();
+assert.match(elements.get('app').innerHTML,/\+10 − 4 = \+6 N/);
+T.reset();
 await ctx.MLUL.startLesson(secondLaw,'science');
 assert.equal(T.current().session.instructionDelivered,false);
 assert.match(elements.get('app').innerHTML,/Quick check · 1 of 2/);
