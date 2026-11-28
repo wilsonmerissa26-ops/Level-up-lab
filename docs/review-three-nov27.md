@@ -1,0 +1,27 @@
+# Third author response — November 27
+
+Draft updates only. No merge, deployment, or independent approval. Review PR 34 first and the stacked PR 35 separately.
+
+## Explicit changes
+
+- SENTENCES-0 no longer supplies the correct cause verbatim in its prompt. Changed immediate items have November 27 version IDs; the entire November 18 catalog is archived unchanged in content-reviews/question-catalog-20261118.json. Original learner evidence and pinned lesson questions are unchanged. DOMAIN_RANGE-2's keyed wording now says “Real x-values from 1 through 5, including the endpoints,” preserving its mathematical meaning with a new item version.
+- Author-reviewed distractor revisions preserve meaningful misconceptions rather than globally deleting words. Test scope is all 239 immediate multiple-choice questions (239 correct options, 478 incorrect options). The defined marker list is only, always, never, forever, endless, every, all, nothing, must, automatically. Marker-bearing correct options: 3/239 = 1.255%. Incorrect: 6/478 = 1.255%. Four incorrect “only if” options remain deliberately because they express misconceptions. Tests count the runtime options and compare rates with a tolerance of one incorrect option. This metric is a drift alarm, not proof that every distractor is pedagogically sound. Delayed reviews and Track A have separate banks and are not included in that denominator.
+- Numeric guided activities (inverse operations, slope, intercept) offer “Show me how, then try a new problem.” The app saves the worked problem's identity, prompt, solution, time and SHOW_ME_HOW/GUIDED record. It replaces that activity with a different problem and different answer, retains old attempts, clears the old input draft, and saves the transition before rendering. Another help request shows the current solution and creates another distinct problem. All retries remain supported practice, never independent or mastery evidence. Parent View lists requested worked examples.
+- New numeric retry IDs persist over reload. PR 35 evaluates the current variant rather than the original activity. The shown problem's answer cannot satisfy the new retry.
+- DLD #2's manual Classroom status check is first on Today, even when other saved tasks exist. The next launch opens Lesson 9. Its school checklist also appears within Lesson 9, so the model and assignment directions are on the same page. The app never claims to know Classroom submission status. Lessons 6 and 7 remain the first choices on the Science subject page.
+- Lab directions now explicitly use the learner's own start/end times. 15–25 seconds is labeled a practice example. No observed data or measurements are invented.
+- Weight narration says objects are ready to drop rather than “both fall 0 m in 0 s.” Gravity says “about 2.6 billionths of a newton, which is tiny” at starting values, and “the same as the starting force.” Spoken text expands mass subscripts, center-distance squared, and units. Mathematical slope variable m is not incorrectly renamed “meters.”
+- Priority lesson language avoids “spherically symmetric” and untaught momentum. For a fixed object and incoming speed, impact force is explained using how quickly the object stops. New weight review questions have a new content/template version. New review sessions pin exact questions/choices; already-started legacy reviews preserve their original question wording, IDs, and choice ordering. Legacy recovery text may contain the old term; it is not used by new teaching/review sessions.
+- The Move in state puts the magnet within the drawn coil. Meter labeling no longer crosses the return wire. The illustration is a qualitative induction model, not a numeric voltage prediction.
+
+## Developer verification
+
+All 42 core test files pass. Tests include the explicit option counts/rates, item version/snapshot integrity, numeric calculation oracles, twelve successive distinct help/retry transitions per numeric activity, help provenance, response clearing, persistence/reload, failed-save rollback, legacy/new review versions, priority narration strings, and assignment-first ordering. The original evidence/mastery rules are unchanged.
+
+The 70-lesson/297-question review matrix is regenerated. Spoken formula expansion creates longer sentences elsewhere in the matrix; do not interpret its keyword overlap as independent semantic approval.
+
+Actual sound quality, physical iPad/Safari/touch, and Michael's quiet try remain unverified. Neither PR should be approved until the reviewer has rechecked these fixes and Michael has been observed using a lesson without coaching.
+
+## Synthetic browser run on the stacked branch
+
+At 768 × 1024 iframe size, verified Today’s assignment-first order and Lesson 9 with the checklist on its teaching page. Completed all four teaching stages, moved the generator magnet, answered all four scored questions and submitted the explanation. The app saved 4/4 plus an explanation requiring review. Also ran the slope activity: wrong response, requested worked example, copied old answer rejected, different retry solved, page reloaded and resumed with the same retry and readiness. Parent View showed SHOW_ME_HOW as guided help. Checked the displayed gravity force wording and read-aloud status. No real student data was used. Actual sound, real iPad behavior, and Michael's quiet try remain unchecked. Generator read-aloud now includes the attached checklist; that added text is verified in the speech-text regression test.

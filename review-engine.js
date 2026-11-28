@@ -2,6 +2,7 @@
   const SKILL_IDS = Object.freeze([
     ...(window.LEVEL_UP_SCHOOL_SCIENCE?.lessons||[]).map(l=>l.id),
     ...(window.LEVEL_UP_MOTION?.lessons||[]).map(l=>l.id),
+    ...(window.LEVEL_UP_SCIENCE_CLASSWORK?.lessons||[]).map(l=>l.id),
     ...(window.LEVEL_UP_CODING?.lessons||[]).map(l=>l.id),
     ...(window.LEVEL_UP_SCHOOL_ACADEMICS?.lessons||[]).map(l=>l.id),
     "SCI.SPS7A.ENERGY_FORMS",
@@ -45,7 +46,7 @@
   function choice(prompt,correct,distractors,r,extra={}){
     const pool=[correct,...distractors].filter((v,i,a)=>a.indexOf(v)===i);
     const choices=shuffle(pool,r);
-    return {q:prompt,choices,answer:choices.indexOf(correct),why:extra.why||"",transfer:!!extra.transfer};
+    return {...(extra.contentVersion?{contentVersion:extra.contentVersion}:{}),q:prompt,choices,answer:choices.indexOf(correct),why:extra.why||"",transfer:!!extra.transfer};
   }
   function free(prompt,answer,why,extra={}){return {q:prompt,free:String(answer),why,transfer:!!extra.transfer}}
   function windowIndex(w){return ({"Day 2":0,"Day 7":1,"Day 21":2})[w]??0}
@@ -229,17 +230,28 @@
   }
 
   for(const module of [window.LEVEL_UP_MOTION,window.LEVEL_UP_CODING])for(const lesson of module?.lessons||[]){
-    generators[lesson.id]=(r,w)=>module.delayedChecks(lesson,w).map(q=>choice(q.q,q.choices[q.answer],q.choices.filter((_,i)=>i!==q.answer),r,{why:q.why,transfer:q.transfer===true}));
+    generators[lesson.id]=(r,w,reviewId,options)=>module.delayedChecks(lesson,w).map((source,index)=>{
+      let q=source;
+      // Preserve an already-started legacy review. New reviews use the plain-language template.
+      if(options?.legacyWeight&&source.contentVersion){q={...source,contentVersion:null};if(index===2){const n=({'Day 2':2,'Day 7':3,'Day 21':4})[w]??2;q.q=`For experiment ${n}, a helmet liner makes stopping take longer for the same momentum change. Average impact force…`;q.why='Average net force magnitude is momentum change / stopping time.';}}
+      return choice(q.q,q.choices[q.answer],q.choices.filter((_,i)=>i!==q.answer),r,{why:q.why,transfer:q.transfer===true,contentVersion:q.contentVersion||null});
+    });
   }
 
-  function generateReview(skillId,windowLabel,reviewId){
+  const classwork=window.LEVEL_UP_SCIENCE_CLASSWORK;
+  for(const lesson of classwork?.lessons||[]){
+    generators[lesson.id]=(_,windowLabel)=>classwork.delayedChecks(lesson,windowLabel)
+      .map(q=>free(q.q,q.free,q.why,{transfer:q.transfer}));
+  }
+
+  function generateReview(skillId,windowLabel,reviewId,options={}){
     const generator=generators[skillId];
     if(!generator)throw new Error(`No review generator for ${skillId}`);
     const r=rng(hash(`${skillId}|${windowLabel}|${reviewId}`));
-    const items=generator(r,windowLabel,reviewId);
+    const items=generator(r,windowLabel,reviewId,options);
     return items.map((item,index)=>({
       ...item,
-      id:`${reviewId}_item_${index+1}`,
+      id:`${reviewId}_item_${index+1}${item.contentVersion?'.'+item.contentVersion:''}`,
       skillId,
       reviewWindow:windowLabel,
       transfer:!!item.transfer

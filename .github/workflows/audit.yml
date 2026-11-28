@@ -119,3 +119,21 @@ jobs:
 
       - name: Visual teaching models and universal read-aloud
         run: node tests/visual-teaching.test.mjs
+
+      - name: Learner audit repair and evidence provenance
+        run: node tests/learner-repair.test.mjs
+
+      - name: Recorded science priorities and physics examples
+        run: node tests/science-school-priorities.test.mjs
+
+      - name: Review three cue rates and fresh supported retries
+        run: node tests/review-three.test.mjs
+
+      - name: Full cue vocabulary and fourth-review fixes
+        run: node tests/review-four.test.mjs
+
+      - name: Question content versions
+        run: node tests/question-content-versioning.test.mjs
+
+      - name: Required practice and fresh retry gate
+        run: node tests/learner-progression.test.mjs
