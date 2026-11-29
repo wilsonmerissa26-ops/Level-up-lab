@@ -34,7 +34,7 @@
     ['Watch the carts','Tap the first race button. Look at the speed next to each cart.'],
     ['Newton’s Second Law','With the same push, the heavier cart speeds up less. Push the same cart harder and it speeds up more.'],
     ['Mass','Mass tells how much matter an object contains.'],
-    ['Net force','Net force is the overall push or pull on one object. Opposite pushes partly or fully cancel.']
+    ['Net force','Net force is the overall push or pull after you combine all the forces on one object.']
   ];
   const concept = (id,q,choices,answer,why) => ({id,q,choices,answer,why,stage:'INDEPENDENT_CHECK',performanceMode:'CONCEPT_APPLICATION'});
   const secondLawConceptChecks = [
@@ -144,7 +144,7 @@
     'F = 20,000 × 4 = 80,000 N','120,000 ÷ 6 = 20,000 kg. Check: 20,000 × 6 = 120,000 N.',
     'Find force: multiply m × a. Find mass: divide F ÷ a.'];
   function secondLawReadout(index,revealed){
-    if(index===3)return 'On the same cart, 8 newtons right and 3 newtons left leave 5 newtons to the right. That’s the net force.';
+    if(index===3)return 'Imagine a cart that is standing still and two people who start pushing it. One pushes it to the right with 8 newtons of force, and the other pushes it to the left with 3 newtons of force. The push to the left cancels out 3 of the 8 newtons pushing to the right. That leaves a net force of 5 newtons to the right, so the cart starts moving to the right.';
     const exampleIndex=secondLawExampleIndex(index);
     return revealed||exampleIndex===5?results[exampleIndex]||'':'';
   }
