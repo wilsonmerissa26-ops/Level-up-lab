@@ -31,7 +31,7 @@
   const example=(id,q,free,why,stage)=>({id,q,free,why,stage,performanceMode:'CALCULATION_APPLICATION'});
   const explanation=(id,q,rubric)=>({id,q,rubric,why:rubric.join(' '),stage:'GENERALIZE',performanceMode:'EXPLANATION'});
   const secondLawIntro = [
-    ['Watch the carts','Try adding a crate or doubling the push. Watch how much speed each cart gains.'],
+    ['Watch the carts','Tap the first race button. Look at the speed next to each cart.'],
     ['Newton’s Second Law','With the same push, the heavier cart speeds up less. Push the same cart harder and it speeds up more.'],
     ['Mass','Mass tells how much matter an object contains.'],
     ['Net force','Net force is the total push or pull after combining forces and their directions.']
