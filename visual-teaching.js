@@ -346,16 +346,16 @@
  function cartRace(lightMass=3,netForce=9,afterRun="",experiment=false){
   return `<section class="cart-race" data-light-mass="${lightMass}" data-net-force="${netForce}" ${experiment?'data-experiment="load"':''} aria-label="Cart motion experiment">
    <h3>${experiment?"Cart experiment":"Same net force. Different loads."}</h3>
-   <p data-race-setup>Both carts start at rest. Each gets ${f(Math.abs(netForce))} N${netForce<0?' to the left':netForce>0?' to the right':''}.</p>
+   <p data-race-setup>${experiment?'Start with the same push on both carts. Watch which cart gains speed faster.':`Both carts start at rest. Each gets ${f(Math.abs(netForce))} N${netForce<0?' to the left':netForce>0?' to the right':''}.`}</p>
    <p>Time <output data-race-time>0 s</output></p>
    ${[lightMass,lightMass*2].map(mass=>`<div class="race-lane">
      <div><span data-race-cart-label>${experiment?(mass===lightMass?"Empty cart":"Cart with a crate"):mass+" kg"}</span> <output data-race-speed>0 m/s</output></div>
      <div class="race-track"><span class="race-cart" aria-hidden="true"></span></div>
    </div>`).join('')}
-   <div class="row">${experiment?`<button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,false,'load')">Add a crate and race</button>
-   <button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,false,'push')">Double the push and race</button>
-   <button type="button" class="btn" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Replay</button>`:`<button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Run both carts</button>`}
-   <button type="button" class="btn" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,true)">Step one second</button></div>
+   <div class="row">${experiment?`<button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,false,'load')">1. Race with a crate</button>
+   <button type="button" class="btn primary" data-race-next hidden onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,false,'push')">2. Race with double the push</button>
+   <button type="button" class="btn" data-race-replay hidden onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Replay this race</button>`:`<button type="button" class="btn primary" onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this)">Run both carts</button>`}
+   <button type="button" class="btn" ${experiment?'data-race-step hidden':''} onclick="window.LEVEL_UP_VISUAL_TEACHING.runCartRace(this,true)">Step one second</button></div>
    <p data-race-meaning aria-live="polite"></p>
    ${afterRun?`<div data-race-after hidden>${afterRun}</div>`:""}
    </section>`;
@@ -378,8 +378,8 @@
    labels[0].textContent=strongerPush?'Empty cart · regular push':'Empty cart';
    labels[1].textContent=strongerPush?'Empty cart · double push':'Cart with a crate';
    panel.querySelector('[data-race-setup]').textContent=strongerPush
-    ?'Both carts have the same mass. The second cart gets twice the push.'
-    :'Both carts get the same push. The second cart has an extra crate.';
+    ?'Both carts are empty. Watch the speed of the cart getting double the push.'
+    :'Both carts get the same push. Compare the speed of the empty cart and the cart with a crate.';
   }
   const carts=panel.querySelectorAll('.race-cart');
   const speeds=panel.querySelectorAll('[data-race-speed]');
@@ -397,12 +397,15 @@
    });
    const after=panel.querySelector('[data-race-after]');
    if(after)after.hidden=tick!==4;
+   if(interactive&&tick===4){
+    for(const control of panel.querySelectorAll('[data-race-next], [data-race-replay], [data-race-step]'))control.hidden=false;
+   }
    if(announce&&interactive)meaning.textContent=strongerPush
     ?'Both carts have the same mass. The stronger push makes the second cart gain speed twice as fast.'
     :'The crate adds mass. The same push has more mass to speed up, so the loaded cart gains less speed each second.';
    else if(announce)meaning.textContent='At '+tick+' s: '+speeds[0].textContent+' and '+speeds[1].textContent+'. '+(acceleration===0?'Neither cart changes velocity.':f(acceleration)+' m/s² means the lighter cart’s velocity changes by '+f(acceleration)+' m/s every second.');
   };
-  meaning.textContent='';
+  meaning.textContent=interactive&&!step?'Racing. Watch the speed numbers change.':'';
   if(step){draw(run.time,true);return;}
   draw(0);
   const start=performance.now();
