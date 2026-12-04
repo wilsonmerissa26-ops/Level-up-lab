@@ -347,6 +347,10 @@
   return `<section class="cart-race" data-light-mass="${lightMass}" data-net-force="${netForce}" ${experiment?'data-experiment="load"':''} aria-label="Cart motion experiment">
    <h3>${experiment?"Cart experiment":"Same net force. Different loads."}</h3>
    <p data-race-setup>${experiment?'Start with the same push on both carts. Watch which cart gains speed faster.':`Both carts start at rest. Each gets ${f(Math.abs(netForce))} N${netForce<0?' to the left':netForce>0?' to the right':''}.`}</p>
+   ${experiment?`<fieldset data-race-prediction><legend>Which cart will gain speed faster?</legend>
+   <div class="row"><label><input type="radio" name="race-prediction" value="empty"> The empty cart</label>
+   <label><input type="radio" name="race-prediction" value="loaded"> The cart with a crate</label>
+   <label><input type="radio" name="race-prediction" value="same"> Both at the same rate</label></div></fieldset>`:""}
    <p>Time <output data-race-time>0 s</output></p>
    ${[lightMass,lightMass*2].map(mass=>`<div class="race-lane">
      <div><span data-race-cart-label>${experiment?(mass===lightMass?"Empty cart":"Cart with a crate"):mass+" kg"}</span> <output data-race-speed>0 m/s</output></div>
