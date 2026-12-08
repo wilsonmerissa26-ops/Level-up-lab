@@ -88,13 +88,32 @@
       explanation('NEWTON3-transfer-v1','A tow rope pulls a crate forward. Name and draw the matching force. Which object feels each force? Explain why both arrows belong on different diagrams.',['Rope pulls the crate forward.','Crate pulls the rope backward with equal magnitude.','The two forces act on different objects and belong on different free-body diagrams.'])
     ]
   });
-  const lessons=C.science.filter(lesson=>[second,third].includes(lesson.id));
+  const ramps='SCI.MOTION.MECHANICAL_ADVANTAGE';
+  C.science.push({
+    id:ramps,title:'Mechanical Advantage: Choose a Ramp',schoolTag:'Force, Motion, and Simple Machines',stagedTeach:true,
+    targetIds:[],
+    teach:[
+      ['Choose a route','Imagine loading the same heavy box into a truck. Which would take less pushing force: a short, steep ramp or a long, gentle ramp? Make a prediction.'],
+      ['I show · trade force for distance','Both ramps lift the box to the same height. If we ignore friction, the longer ramp takes less pushing force because you apply that force over a longer distance.'],
+      ['I show · use the ramp’s dimensions','A ramp is 6 meters long and rises 2 meters. Divide the distance you push along the ramp by the distance the box rises: 6 ÷ 2 = 3. That is the ideal mechanical advantage. Meters divided by meters cancel, so the answer has no unit.'],
+      ['We try · compare the forces','You push with 20 newtons, and the machine delivers 60 newtons of output force. Divide output force by input force: 60 ÷ 20 = 3. That means the machine delivers three times the force you put in.']
+    ],
+    checks:[
+      example('MA-ramp-guided-v1','A ramp is 8 meters long and rises 2 meters. Divide the ramp length by the vertical rise. What is its ideal mechanical advantage?','4','You push the box 8 meters along the ramp to raise it 2 meters. Divide 8 by 2 to get 4, with no unit.','GUIDED_PRACTICE'),
+      example('MA-force-independent-v1','A machine delivers 72 newtons of output force when you put in 24 newtons. What is its mechanical advantage?','3','Divide the output force by the input force. 72 ÷ 24 = 3, and the newtons cancel.','INDEPENDENT_CHECK'),
+      explanation('MA-ramp-transfer-v1','A stage crew can roll a speaker up either a short ramp or a long ramp to reach the same stage. Ignore friction. Which ramp takes less pushing force, and what does the crew have to do more of?',[
+        'The longer ramp takes less pushing force.',
+        'The crew pushes the speaker over a longer distance to reach the same height.'
+      ])
+    ]
+  });
+  const lessons=C.science.filter(lesson=>[second,third,ramps].includes(lesson.id));
   lessons.forEach(lesson=>{
     lesson.minutes='Work at your pace';
     lesson.unit='SCI.SCHOOL.MOTION';
   });
 
-  const priorities=[second,'SCI.MOTION.FORCES',third,'SCI.MOTION.DISTANCE','SCI.MOTION.ACCELERATION',
+  const priorities=[second,'SCI.MOTION.FORCES',third,ramps,'SCI.MOTION.DISTANCE','SCI.MOTION.ACCELERATION',
     'SCI.MOTION.POSITION_GRAPH','SCI.MOTION.VELOCITY_GRAPH','SCI.MOTION.LAB','SCI.MOTION.MAGNETS'];
   const normalize=value=>String(value??'').trim().toLowerCase().replace(/^−/,'-').replace(/^(?:object )?([ab])[.]?$/,'$1');
   const units=[
@@ -122,6 +141,10 @@
   function delayedChecks(lesson,windowLabel){
     const n=({'Day 2':3,'Day 7':5,'Day 21':7})[windowLabel]||3;
     const item=(q,free,why,transfer=false)=>({q,free:String(free),why,transfer});
+    if(lesson.id===ramps)return [
+      item(`A ramp is ${n*3} meters long and rises 3 meters. What is its ideal mechanical advantage?`,n,'Divide the ramp length by the vertical rise. The meters cancel.'),
+      item(`A machine delivers ${n*40} newtons when you put in ${n*10} newtons. What is its mechanical advantage?`,4,'Divide output force by input force. The newtons cancel.',true)
+    ];
     return lesson.id===second?[
       item(`A ${n+10} kg delivery bot accelerates at 6 m/s². Find the magnitude of net force in newtons.`,(n+10)*6,'Multiply mass by acceleration.'),
       item(`A mine cart accelerates at ${n} m/s² west under ${n*12} N west. Find its mass in kilograms.`,12,'Divide magnitude of net force by acceleration.',true)
