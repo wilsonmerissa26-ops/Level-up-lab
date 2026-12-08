@@ -31,7 +31,7 @@
   const example=(id,q,free,why,stage)=>({id,q,free,why,stage,performanceMode:'CALCULATION_APPLICATION'});
   const explanation=(id,q,rubric)=>({id,q,rubric,why:rubric.join(' '),stage:'GENERALIZE',performanceMode:'EXPLANATION'});
   const secondLawIntro = [
-    ['Watch the carts','Tap the first race button. Look at the speed next to each cart.'],
+    ['Watch the carts','Make a prediction, then run the race. Watch how much speed each cart gains.'],
     ['Newton’s Second Law','With the same push, the heavier cart speeds up less. Push the same cart harder and it speeds up more.'],
     ['Mass','Mass tells how much matter an object contains.'],
     ['Net force','Net force is the overall push or pull after you combine all the forces on one object.']
@@ -56,7 +56,7 @@
     targetIds:['SCI.S8P3C.FORCE_MASS_ACCELERATION_EVIDENCE'],
     teach:[
       ...secondLawIntro,
-      ['Find the net force','A 5 kg cart gains 2 m/s every second. Use F = m × a to find the net force that makes that happen.'],
+      ['Find the net force','A 5 kg cart gains 2 m/s every second as it moves east. We know the cart’s mass and acceleration, and we want to find the net force.'],
       ['Find the mass','A 24 N net force makes the cart gain 3 m/s every second. In 24 = m × 3, what mass makes the equation true?'],
       ['Try a larger vehicle','You know the truck’s mass and how quickly it gains speed. Which quantity are you finding?'],
       ['Find the load from its motion','You know the total net force and how quickly the truck gains speed. What do you divide by to leave mass alone?'],
@@ -140,7 +140,7 @@
     return '';
   }
   const results=['F = m × a. With the same net force, a heavier cart accelerates less. F is net force, m is mass, and a is the change in velocity each second.',
-    'F = 5 × 2 = 10 N east','F = m × a. Divide both sides by a to leave m alone. 24 ÷ 3 = 8 kg. Check: 8 × 3 = 24 N.',
+    'Newton’s law says that net force equals mass times acceleration. Multiply the mass of 5 kilograms by the acceleration of 2 meters per second squared. F = 5 × 2 = 10 N east. The net force points east because the cart is gaining speed in that direction.','The net force is 24 newtons, and the acceleration is 3 meters per second squared. So the mass times 3 must equal 24. Divide both sides by a to leave m alone. The mass is 8 kilograms because 24 divided by 3 is 8. To check, multiply 8 by 3 to get 24 newtons.',
     'F = 20,000 × 4 = 80,000 N','120,000 ÷ 6 = 20,000 kg. Check: 20,000 × 6 = 120,000 N.',
     'Find force: multiply m × a. Find mass: divide F ÷ a.'];
   function secondLawReadout(index,revealed){
